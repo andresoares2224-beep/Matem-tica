@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Banco de Questões — Geometria &amp; Álgebra</title>
+  <title>Banco de Questões</title>
+  <!-- Biblioteca PDF.js para extração de texto de arquivos .pdf no navegador -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     /* =====================================================================
        1. DESIGN TOKENS — DARK NEON EUPHORIA & MODO CLARO
@@ -22,6 +24,8 @@
       --grad-euphoria: linear-gradient(135deg, #8A069E 0%, #FF1E8A 100%);
       --accent-pink: #FF1E8A;
       --accent-purple: #8A069E;
+      --success: #10B981;
+      --danger: #EF4444;
     }
 
     html[data-theme="light"] {
@@ -53,7 +57,7 @@
     }
 
     /* =====================================================================
-       2. TOPO COM 3 PILARES SEMPRE LADO A LADO
+       2. TOPO COM 3 PILARES LADO A LADO
        ===================================================================== */
     .top-shell {
       max-width: 1180px;
@@ -74,7 +78,7 @@
       border: 1px solid var(--border-neon);
       box-shadow: var(--glow-soft);
       border-radius: 18px;
-      padding: 24px 12px;
+      padding: 24px 16px;
       min-width: 0;
       cursor: pointer;
       display: flex;
@@ -104,34 +108,14 @@
     }
 
     .pillar-label {
-      font-size: 1.06rem;
+      font-size: 1.08rem;
       font-weight: 700;
       letter-spacing: 0.01em;
       text-align: center;
-      overflow-wrap: break-word;
-    }
-
-    @media (max-width: 520px) {
-      .top-shell {
-        padding: 20px 12px 14px;
-      }
-      .pillars-nav {
-        gap: 8px;
-      }
-      .pillar-btn {
-        padding: 16px 6px;
-        border-radius: 14px;
-      }
-      .pillar-icon {
-        font-size: 1.4rem;
-      }
-      .pillar-label {
-        font-size: 0.82rem;
-      }
     }
 
     /* =====================================================================
-       3. CONTAINER PRINCIPAL E VIEWS
+       3. CONTAINER PRINCIPAL E SEÇÕES
        ===================================================================== */
     .main-container {
       max-width: 1180px;
@@ -343,7 +327,6 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      align-items: center;
     }
 
     .q-answer-box {
@@ -403,7 +386,7 @@
     }
 
     /* =====================================================================
-       6. LISTAS SALVAS E MONTAGEM NO FINAL
+       6. LISTAS SALVAS E PRÉVIA DE PDF
        ===================================================================== */
     .saved-lists-bar {
       display: flex;
@@ -412,7 +395,7 @@
       margin-bottom: 16px;
     }
 
-    .saved-list-chip {
+    .saved-list-pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -436,8 +419,45 @@
       flex-shrink: 0;
     }
 
+    .pdf-preview-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+    }
+
+    .pdf-preview-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pdf-preview-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pdf-draft-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-neon);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .pdf-draft-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
     /* =====================================================================
-       7. BARRA INFERIOR FIXA MINIMALISTA
+       7. BOTÕES FIXOS INFERIORES, MODAL, ÁRVORE E TOAST
        ===================================================================== */
     .floating-theme-btn {
       position: fixed;
@@ -484,9 +504,6 @@
       transform: translateY(-2px);
     }
 
-    /* =====================================================================
-       8. MODAL, ABAS, ÁRVORE MULTINÍVEL E IMPRESSÃO / TOAST
-       ===================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -509,7 +526,7 @@
       box-shadow: var(--glow-neon);
       border-radius: 20px;
       width: 100%;
-      max-width: 780px;
+      max-width: 820px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 24px;
@@ -549,14 +566,14 @@
       display: block;
     }
 
-    .tree-root-box {
+    .topic-group-box {
       margin-bottom: 16px;
       padding: 12px;
       border: 1px solid var(--border-neon);
       border-radius: 12px;
     }
 
-    .tree-root-header {
+    .topic-group-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -587,38 +604,28 @@
       gap: 6px;
     }
 
-    .inline-tree-form {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 6px 0 8px 16px;
-      padding: 8px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-strong);
-      border-radius: 9px;
-    }
-
-    .toast-msg {
+    .toast-banner {
       position: fixed;
-      bottom: 76px;
-      right: 20px;
-      z-index: 300;
-      background: var(--grad-euphoria);
-      color: #FFFFFF;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.9rem;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
       box-shadow: var(--glow-neon);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
       opacity: 0;
-      transform: translateY(10px);
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 300;
     }
 
-    .toast-msg.show {
+    .toast-banner.show {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateX(-50%) translateY(0);
     }
 
     @media print {
@@ -632,7 +639,8 @@
       .floating-theme-btn,
       .floating-add-btn,
       .modal-backdrop,
-      .toast-msg {
+      .toast-banner,
+      .no-print {
         display: none !important;
       }
       #printArea {
@@ -643,6 +651,25 @@
 
     #printArea {
       display: none;
+    }
+
+    @media (max-width: 520px) {
+      .top-shell {
+        padding: 20px 12px 14px;
+      }
+      .pillars-nav {
+        gap: 8px;
+      }
+      .pillar-btn {
+        padding: 16px 8px;
+        border-radius: 14px;
+      }
+      .pillar-icon {
+        font-size: 1.45rem;
+      }
+      .pillar-label {
+        font-size: 0.85rem;
+      }
     }
   </style>
 </head>
@@ -666,7 +693,7 @@
     </nav>
   </header>
 
-  <!-- CONTEÚDO PRINCIPAL (INICIA OCULTO ATÉ CLICAR EM UM DOS 3 TÓPICOS) -->
+  <!-- CONTEÚDO PRINCIPAL (INICIA LIMPO ATÉ CLICAR EM UM DOS 3 TÓPICOS) -->
   <main class="main-container">
 
     <!-- 1. BANCO DE QUESTÕES + LISTAS -->
@@ -709,7 +736,7 @@
         </div>
       </div>
 
-      <!-- QUESTÕES DISPONÍVEIS -->
+      <!-- QUESTÕES FILTRADAS -->
       <div class="card">
         <div class="section-header">
           <h3 class="section-title">Questões Disponíveis</h3>
@@ -718,7 +745,7 @@
         <div id="bancoQuestionsList" class="questions-list"></div>
       </div>
 
-      <!-- FINAL DA PÁGINA: LISTAS DE EXERCÍCIOS, COMENTÁRIO E DOWNLOAD -->
+      <!-- MONTADOR DE LISTAS E DOWNLOAD PDF / WORD NO FINAL -->
       <div class="card" id="listBuilderCard">
         <div class="section-header">
           <div>
@@ -788,9 +815,9 @@
   <div id="printArea"></div>
 
   <!-- TOAST DE NOTIFICAÇÃO -->
-  <div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
 
-  <!-- BARRA INFERIOR FIXA MINIMALISTA -->
+  <!-- BOTÕES FIXOS INFERIORES -->
   <button type="button" id="themeToggleBtn" class="floating-theme-btn" onclick="toggleTheme()">
     ☀️ Modo Claro
   </button>
@@ -799,7 +826,7 @@
     + Adicionar Questão
   </button>
 
-  <!-- MODAL DE + ADICIONAR QUESTÃO (3 ABAS) -->
+  <!-- MODAL DE ADICIONAR QUESTÃO / IMPORTAR PDF & JSON / ESTRUTURA DE TÓPICOS -->
   <div id="addModalBackdrop" class="modal-backdrop" onclick="if(event.target === this) closeAddModal()">
     <div class="modal-box">
       <div class="section-header">
@@ -812,14 +839,14 @@
           + Nova Questão
         </button>
         <button type="button" class="modal-tab" data-tab="tab-import" onclick="switchModalTab('tab-import')">
-          📥 Importar / Backup JSON
+          📄 Importar PDF / JSON
         </button>
         <button type="button" class="modal-tab" data-tab="tab-topics" onclick="switchModalTab('tab-topics')">
           🌳 Tópicos &amp; Subtópicos
         </button>
       </div>
 
-      <!-- ABA 1: NOVA QUESTÃO -->
+      <!-- ABA 1: CADASTRO INDIVIDUAL -->
       <div id="tab-single" class="tab-pane active">
         <form id="questionForm" onsubmit="handleSaveQuestion(event)">
           <input type="hidden" id="editingQuestionId" value="" />
@@ -891,22 +918,48 @@
         </form>
       </div>
 
-      <!-- ABA 2: IMPORTAR / BACKUP JSON -->
+      <!-- ABA 2: IMPORTAR PDF, JSON & BACKUP -->
       <div id="tab-import" class="tab-pane">
-        <p class="muted" style="margin-bottom: 12px;">
-          <strong>Exportar Backup:</strong> baixa um arquivo <code>.json</code> com todas as suas questões, tópicos e listas para guardar em segurança.<br />
-          <strong>Importar / Colar JSON:</strong> cole abaixo um lote de questões em JSON ou carregue um arquivo de backup para mesclar ao seu banco sem apagar o que já existe.
+        <p class="muted" style="margin-bottom: 14px;">
+          <strong>Importar PDF:</strong> selecione um arquivo <code>.pdf</code> com texto para extrair o conteúdo e separar as questões automaticamente.<br />
+          <strong>Backup &amp; JSON:</strong> exporte seu backup completo em <code>.json</code> ou importe arquivos/lotes JSON sem apagar o que já existe.
         </p>
 
+        <div class="filters-grid" style="margin-bottom: 14px;">
+          <div>
+            <label for="pdfDefaultTopicSelect">Frente padrão para questões do PDF</label>
+            <select id="pdfDefaultTopicSelect" onchange="populatePdfSubtopics()"></select>
+          </div>
+          <div>
+            <label for="pdfDefaultSubtopicSelect">Subtópico padrão do PDF</label>
+            <select id="pdfDefaultSubtopicSelect">
+              <option value="">Geral da frente</option>
+            </select>
+          </div>
+          <div>
+            <label for="pdfDefaultSourceInput">Fonte / Vestibular padrão do PDF</label>
+            <input type="text" id="pdfDefaultSourceInput" placeholder="Ex.: ENEM, FUVEST ou Vozes na minha cabeça" />
+          </div>
+        </div>
+
         <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
-          <button type="button" class="btn btn-primary" onclick="exportFullBackup()">⬇️ Exportar Backup (.json)</button>
+          <label class="btn btn-primary" style="margin: 0; cursor: pointer;">
+            📕 Selecionar Arquivo PDF (.pdf)
+            <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" style="display: none;" onchange="handlePdfFileUpload(event)" />
+          </label>
+          <button type="button" class="btn" onclick="exportFullBackup()">⬇️ Exportar Backup (.json)</button>
           <label class="btn" style="margin: 0; cursor: pointer;">
-            📂 Carregar Arquivo (.json)
-            <input type="file" accept=".json" style="display: none;" onchange="handleBackupFileUpload(event)" />
+            📂 Carregar Backup (.json)
+            <input type="file" accept=".json,application/json" style="display: none;" onchange="handleBackupFileUpload(event)" />
           </label>
         </div>
 
-        <label for="bulkJsonTextarea">Colar JSON de Questões em Massa</label>
+        <p class="muted" id="pdfStatusText" style="margin-bottom: 10px;"></p>
+        <div id="pdfExtractedPreview"></div>
+
+        <hr style="border: none; border-top: 1px solid var(--border-neon); margin: 18px 0;" />
+
+        <label for="bulkJsonTextarea">Ou cole JSON de Questões em Massa</label>
         <textarea id="bulkJsonTextarea" placeholder="Cole aqui o JSON das questões..."></textarea>
 
         <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px;">
@@ -914,7 +967,7 @@
         </div>
       </div>
 
-      <!-- ABA 3: TÓPICOS & SUBTÓPICOS MULTINÍVEL -->
+      <!-- ABA 3: ÁRVORE DE TÓPICOS E SUBTÓPICOS -->
       <div id="tab-topics" class="tab-pane">
         <div style="display: flex; gap: 8px; margin-bottom: 14px;">
           <input type="text" id="newRootTopicInput" placeholder="Nova frente / tópico principal..." />
@@ -929,9 +982,19 @@
     const STORAGE_KEY = 'bq_euphoria_v4_data';
     const THEME_KEY = 'bq_euphoria_theme';
 
+    // Configura o worker do PDF.js quando disponível
+    if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
     /* =====================================================================
        UTILITÁRIOS DOM PUROS (ZERO STRINGS COM TAGS HTML NO SCRIPT)
        ===================================================================== */
+    function uid(prefix = 'id') {
+      return prefix + '_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36);
+    }
+
     function el(tag, className, text) {
       const node = document.createElement(tag);
       if (className) node.className = className;
@@ -939,29 +1002,33 @@
       return node;
     }
 
-    function clearNode(node) {
+    function clearElement(node) {
       while (node.firstChild) {
         node.removeChild(node.firstChild);
       }
     }
 
-    function uid(prefix) {
-      const p = prefix || 'id';
-      return p + '_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36);
+    function addOption(selectEl, value, text) {
+      const opt = document.createElement('option');
+      opt.value = value;
+      opt.textContent = text;
+      selectEl.appendChild(opt);
     }
 
+    let toastTimer = null;
     function showToast(msg) {
-      const toast = document.getElementById('toastMsg');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(function () {
-        toast.classList.remove('show');
+      const banner = document.getElementById('toastBanner');
+      if (!banner) return;
+      banner.textContent = msg;
+      banner.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        banner.classList.remove('show');
       }, 2800);
     }
 
     /* =====================================================================
-       GRADE PRÉ-CARREGADA: 30 SUBTÓPICOS DE ÁLGEBRA + 30 DE GEOMETRIA
+       GRADE INICIAL: 30 SUBTÓPICOS DE ÁLGEBRA + 30 DE GEOMETRIA
        ===================================================================== */
     function buildDefaultCurriculum() {
       const algebraSubs = [
@@ -1034,21 +1101,17 @@
         {
           id: 'topic_algebra',
           name: 'Álgebra',
-          subtopics: algebraSubs.map(function (name, idx) {
-            return { id: 'alg_' + (idx + 1), name: name, children: [] };
-          })
+          subtopics: algebraSubs.map((name, idx) => ({ id: 'alg_' + (idx + 1), name, children: [] }))
         },
         {
           id: 'topic_geometria',
           name: 'Geometria',
-          subtopics: geometriaSubs.map(function (name, idx) {
-            return { id: 'geo_' + (idx + 1), name: name, children: [] };
-          })
+          subtopics: geometriaSubs.map((name, idx) => ({ id: 'geo_' + (idx + 1), name, children: [] }))
         }
       ];
     }
 
-    const state = {
+    let state = {
       topics: buildDefaultCurriculum(),
       questions: [],
       lists: [],
@@ -1060,9 +1123,7 @@
       },
       activeView: null,
       selectedVestibular: null,
-      pendingDeleteQuestionId: null,
-      pendingDeleteListId: null,
-      pendingAddSubNode: null
+      pendingPdfQuestions: []
     };
 
     function loadState() {
@@ -1084,12 +1145,17 @@
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        topics: state.topics,
-        questions: state.questions,
-        lists: state.lists,
-        workingList: state.workingList
-      }));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          topics: state.topics,
+          questions: state.questions,
+          lists: state.lists,
+          workingList: state.workingList
+        }));
+      } catch (e) {
+        console.error('Erro ao salvar dados locais:', e);
+        showToast('Erro ao salvar no navegador.');
+      }
     }
 
     /* =====================================================================
@@ -1112,10 +1178,10 @@
        ===================================================================== */
     function openView(viewName) {
       state.activeView = viewName;
-      document.querySelectorAll('.pillar-btn').forEach(function (btn) {
+      document.querySelectorAll('.pillar-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.view === viewName);
       });
-      document.querySelectorAll('.view-section').forEach(function (sec) {
+      document.querySelectorAll('.view-section').forEach(sec => {
         sec.classList.toggle('active', sec.id === 'view-' + viewName);
       });
 
@@ -1132,11 +1198,10 @@
     /* =====================================================================
        HELPERS DA ÁRVORE DE SUBTÓPICOS
        ===================================================================== */
-    function flattenSubtopics(nodes, prefix) {
-      const p = prefix || '';
+    function flattenSubtopics(nodes, prefix = '') {
       let result = [];
-      (nodes || []).forEach(function (node) {
-        const label = p ? (p + ' › ' + node.name) : node.name;
+      (nodes || []).forEach(node => {
+        const label = prefix ? prefix + ' › ' + node.name : node.name;
         result.push({ id: node.id, label: label, name: node.name });
         if (node.children && node.children.length) {
           result = result.concat(flattenSubtopics(node.children, label));
@@ -1147,19 +1212,17 @@
 
     function findSubtopicLabel(topicId, subtopicId) {
       if (!subtopicId) return '';
-      const topic = state.topics.find(function (t) { return t.id === topicId; });
+      const topic = state.topics.find(t => t.id === topicId);
       if (!topic) return '';
       const flat = flattenSubtopics(topic.subtopics);
-      const found = flat.find(function (s) { return s.id === subtopicId; });
+      const found = flat.find(s => s.id === subtopicId);
       return found ? found.label : '';
     }
 
     function getDescendantSubtopicIds(nodes, targetId) {
-      const list = nodes || [];
-      for (let i = 0; i < list.length; i++) {
-        const node = list[i];
+      for (const node of (nodes || [])) {
         if (node.id === targetId) {
-          return [node.id].concat(flattenSubtopics(node.children).map(function (c) { return c.id; }));
+          return [node.id].concat(flattenSubtopics(node.children).map(c => c.id));
         }
         const deep = getDescendantSubtopicIds(node.children, targetId);
         if (deep.length) return deep;
@@ -1173,51 +1236,32 @@
     function populateFilterTopics() {
       const topicSel = document.getElementById('filterTopic');
       const currentVal = topicSel.value;
-      clearNode(topicSel);
-
-      const allOpt = document.createElement('option');
-      allOpt.value = '';
-      allOpt.textContent = 'Todas as frentes';
-      topicSel.appendChild(allOpt);
-
-      state.topics.forEach(function (t) {
-        const opt = document.createElement('option');
-        opt.value = t.id;
-        opt.textContent = t.name;
-        topicSel.appendChild(opt);
-      });
-
+      clearElement(topicSel);
+      addOption(topicSel, '', 'Todas as frentes');
+      state.topics.forEach(t => addOption(topicSel, t.id, t.name));
       topicSel.value = currentVal;
       onFilterTopicChange(false);
     }
 
-    function onFilterTopicChange(shouldRender) {
-      const renderFlag = shouldRender === undefined ? true : shouldRender;
+    function onFilterTopicChange(shouldRender = true) {
       const topicId = document.getElementById('filterTopic').value;
       const subSel = document.getElementById('filterSubtopic');
       const prevSub = subSel.value;
-      clearNode(subSel);
-
-      const allSubOpt = document.createElement('option');
-      allSubOpt.value = '';
-      allSubOpt.textContent = 'Todos os subtópicos';
-      subSel.appendChild(allSubOpt);
+      clearElement(subSel);
+      addOption(subSel, '', 'Todos os subtópicos');
 
       const topicsToList = topicId
-        ? state.topics.filter(function (t) { return t.id === topicId; })
+        ? state.topics.filter(t => t.id === topicId)
         : state.topics;
 
-      topicsToList.forEach(function (t) {
-        flattenSubtopics(t.subtopics).forEach(function (sub) {
-          const opt = document.createElement('option');
-          opt.value = sub.id;
-          opt.textContent = topicId ? sub.label : (t.name + ' › ' + sub.label);
-          subSel.appendChild(opt);
+      topicsToList.forEach(t => {
+        flattenSubtopics(t.subtopics).forEach(sub => {
+          addOption(subSel, sub.id, topicId ? sub.label : t.name + ' › ' + sub.label);
         });
       });
 
       subSel.value = prevSub;
-      if (renderFlag) renderBancoQuestions();
+      if (shouldRender) renderBancoQuestions();
     }
 
     function clearBancoFilters() {
@@ -1227,94 +1271,6 @@
       document.getElementById('filterSubtopic').value = '';
       document.getElementById('filterDifficulty').value = '';
       renderBancoQuestions();
-    }
-
-    function createQuestionCardElement(q, allowListToggle) {
-      const topicObj = state.topics.find(function (t) { return t.id === q.topicId; });
-      const topicName = topicObj ? topicObj.name : 'Sem frente';
-      const subLabel = findSubtopicLabel(q.topicId, q.subtopicId);
-      const inList = state.workingList.questionIds.indexOf(q.id) >= 0;
-      const isConfirmingDel = state.pendingDeleteQuestionId === q.id;
-
-      const article = el('article', 'question-card' + (inList ? ' selected-in-list' : ''));
-
-      const meta = el('div', 'q-meta');
-      meta.appendChild(el('span', 'badge badge-grad', topicName));
-      if (subLabel) {
-        meta.appendChild(el('span', 'badge', subLabel));
-      }
-      if (q.source) {
-        meta.appendChild(el('span', 'badge', '🏛️ ' + q.source));
-      }
-      meta.appendChild(el('span', 'badge', q.difficulty || 'Média'));
-      article.appendChild(meta);
-
-      const stmt = el('div', 'q-statement', q.statement);
-      article.appendChild(stmt);
-
-      const actions = el('div', 'q-actions');
-      const leftGroup = el('div', 'q-actions-left');
-
-      let ansBox = null;
-      if (q.answer) {
-        ansBox = el('div', 'q-answer-box', q.answer);
-        const toggleAnsBtn = el('button', 'btn btn-sm', '👁️ Ver Gabarito / Resolução');
-        toggleAnsBtn.type = 'button';
-        toggleAnsBtn.addEventListener('click', function () {
-          ansBox.classList.toggle('open');
-        });
-        leftGroup.appendChild(toggleAnsBtn);
-      }
-
-      const editBtn = el('button', 'btn btn-sm', '✏️ Editar');
-      editBtn.type = 'button';
-      editBtn.addEventListener('click', function () {
-        editQuestion(q.id);
-      });
-      leftGroup.appendChild(editBtn);
-
-      if (isConfirmingDel) {
-        const confirmDelBtn = el('button', 'btn btn-sm btn-danger', 'Confirmar exclusão');
-        confirmDelBtn.type = 'button';
-        confirmDelBtn.addEventListener('click', function () {
-          confirmDeleteQuestion(q.id);
-        });
-        leftGroup.appendChild(confirmDelBtn);
-
-        const cancelDelBtn = el('button', 'btn btn-sm', 'Cancelar');
-        cancelDelBtn.type = 'button';
-        cancelDelBtn.addEventListener('click', function () {
-          cancelDeleteQuestion();
-        });
-        leftGroup.appendChild(cancelDelBtn);
-      } else {
-        const delBtn = el('button', 'btn btn-sm btn-danger', '🗑️ Excluir');
-        delBtn.type = 'button';
-        delBtn.addEventListener('click', function () {
-          requestDeleteQuestion(q.id);
-        });
-        leftGroup.appendChild(delBtn);
-      }
-
-      actions.appendChild(leftGroup);
-
-      if (allowListToggle) {
-        const listBtn = el(
-          'button',
-          'btn btn-sm' + (inList ? ' btn-primary' : ''),
-          inList ? '✓ Na Lista' : '+ Adicionar à Lista'
-        );
-        listBtn.type = 'button';
-        listBtn.addEventListener('click', function () {
-          toggleQuestionInList(q.id);
-        });
-        actions.appendChild(listBtn);
-      }
-
-      article.appendChild(actions);
-      if (ansBox) article.appendChild(ansBox);
-
-      return article;
     }
 
     function renderBancoQuestions() {
@@ -1328,8 +1284,8 @@
 
       let allowedSubIds = [];
       if (subtopicId) {
-        for (let i = 0; i < state.topics.length; i++) {
-          const ids = getDescendantSubtopicIds(state.topics[i].subtopics, subtopicId);
+        for (const t of state.topics) {
+          const ids = getDescendantSubtopicIds(t.subtopics, subtopicId);
           if (ids.length) {
             allowedSubIds = ids;
             break;
@@ -1337,13 +1293,13 @@
         }
       }
 
-      const filtered = state.questions.filter(function (q) {
+      const filtered = state.questions.filter(q => {
         if (topicId && q.topicId !== topicId) return false;
-        if (subtopicId && allowedSubIds.indexOf(q.subtopicId) < 0) return false;
+        if (subtopicId && !allowedSubIds.includes(q.subtopicId)) return false;
         if (diff && q.difficulty !== diff) return false;
         if (search) {
           const hay = (q.statement + ' ' + (q.source || '') + ' ' + (q.answer || '')).toLowerCase();
-          if (hay.indexOf(search) < 0) return false;
+          if (!hay.includes(search)) return false;
         }
         return true;
       });
@@ -1352,45 +1308,77 @@
         filtered.length + (filtered.length === 1 ? ' exibida' : ' exibidas');
 
       const container = document.getElementById('bancoQuestionsList');
-      clearNode(container);
+      clearElement(container);
 
       if (!filtered.length) {
-        const emptyP = el('p', 'muted');
-        emptyP.appendChild(document.createTextNode('Nenhuma questão encontrada. Clique em '));
-        emptyP.appendChild(el('strong', null, '+ Adicionar Questão'));
-        emptyP.appendChild(document.createTextNode(' no canto inferior direito para cadastrar ou importar.'));
-        container.appendChild(emptyP);
+        const emptyMsg = el('p', 'muted', 'Nenhuma questão encontrada. Clique em + Adicionar Questão no canto inferior direito para cadastrar ou importar PDF/JSON.');
+        container.appendChild(emptyMsg);
         return;
       }
 
-      filtered.forEach(function (q) {
+      filtered.forEach(q => {
         container.appendChild(createQuestionCardElement(q, true));
       });
     }
 
-    function requestDeleteQuestion(qId) {
-      state.pendingDeleteQuestionId = qId;
-      if (state.activeView === 'banco') renderBancoQuestions();
-      if (state.activeView === 'vestibulares') renderVestibularesView();
-    }
+    function createQuestionCardElement(q, allowListToggle = true) {
+      const topicObj = state.topics.find(t => t.id === q.topicId);
+      const topicName = topicObj ? topicObj.name : 'Sem frente';
+      const subLabel = findSubtopicLabel(q.topicId, q.subtopicId);
+      const inList = state.workingList.questionIds.includes(q.id);
 
-    function cancelDeleteQuestion() {
-      state.pendingDeleteQuestionId = null;
-      if (state.activeView === 'banco') renderBancoQuestions();
-      if (state.activeView === 'vestibulares') renderVestibularesView();
-    }
+      const card = el('article', 'question-card' + (inList ? ' selected-in-list' : ''));
 
-    function confirmDeleteQuestion(qId) {
-      state.pendingDeleteQuestionId = null;
-      state.questions = state.questions.filter(function (q) { return q.id !== qId; });
-      state.workingList.questionIds = state.workingList.questionIds.filter(function (id) { return id !== qId; });
-      saveState();
-      if (state.activeView === 'banco') {
-        renderBancoQuestions();
-        renderWorkingList();
+      const meta = el('div', 'q-meta');
+      meta.appendChild(el('span', 'badge badge-grad', topicName));
+      if (subLabel) meta.appendChild(el('span', 'badge', subLabel));
+      if (q.source) meta.appendChild(el('span', 'badge', '🏛️ ' + q.source));
+      meta.appendChild(el('span', 'badge', q.difficulty || 'Média'));
+      card.appendChild(meta);
+
+      card.appendChild(el('div', 'q-statement', q.statement));
+
+      const actions = el('div', 'q-actions');
+      const leftActions = el('div', 'q-actions-left');
+
+      let ansBox = null;
+      if (q.answer) {
+        ansBox = el('div', 'q-answer-box', q.answer);
+        const toggleAnsBtn = el('button', 'btn btn-sm', '👁️ Ver Gabarito / Resolução');
+        toggleAnsBtn.type = 'button';
+        toggleAnsBtn.onclick = function() {
+          ansBox.classList.toggle('open');
+        };
+        leftActions.appendChild(toggleAnsBtn);
       }
-      if (state.activeView === 'vestibulares') renderVestibularesView();
-      showToast('Questão excluída.');
+
+      const editBtn = el('button', 'btn btn-sm', '✏️ Editar');
+      editBtn.type = 'button';
+      editBtn.onclick = function() { editQuestion(q.id); };
+      leftActions.appendChild(editBtn);
+
+      const delBtn = el('button', 'btn btn-sm btn-danger', '🗑️ Excluir');
+      delBtn.type = 'button';
+      delBtn.onclick = function() { deleteQuestion(q.id); };
+      leftActions.appendChild(delBtn);
+
+      actions.appendChild(leftActions);
+
+      if (allowListToggle) {
+        const listBtn = el(
+          'button',
+          'btn btn-sm' + (inList ? ' btn-primary' : ''),
+          inList ? '✓ Na Lista' : '+ Adicionar à Lista'
+        );
+        listBtn.type = 'button';
+        listBtn.onclick = function() { toggleQuestionInList(q.id); };
+        actions.appendChild(listBtn);
+      }
+
+      card.appendChild(actions);
+      if (ansBox) card.appendChild(ansBox);
+
+      return card;
     }
 
     /* =====================================================================
@@ -1398,28 +1386,21 @@
        ===================================================================== */
     function renderVestibularesView() {
       const counts = {};
-      state.questions.forEach(function (q) {
+      state.questions.forEach(q => {
         const src = (q.source || '').trim();
-        if (src) {
-          counts[src] = (counts[src] || 0) + 1;
-        }
+        if (src) counts[src] = (counts[src] || 0) + 1;
       });
 
-      const names = Object.keys(counts).sort(function (a, b) {
-        return a.localeCompare(b, 'pt-BR');
-      });
-
+      const names = Object.keys(counts).sort((a, b) => a.localeCompare(b, 'pt-BR'));
       const chipsContainer = document.getElementById('vestibularesChips');
       const listContainer = document.getElementById('vestibularQuestionsList');
-      clearNode(chipsContainer);
-      clearNode(listContainer);
+      clearElement(chipsContainer);
+      clearElement(listContainer);
 
       if (!names.length) {
-        const msg = el('p', 'muted');
-        msg.appendChild(document.createTextNode('Nenhum vestibular encontrado ainda. Adicione questões preenchendo o campo '));
-        msg.appendChild(el('strong', null, 'Fonte / Vestibular'));
-        msg.appendChild(document.createTextNode(' (como ENEM, FUVEST ou Vozes na minha cabeça) e eles aparecerão aqui automaticamente.'));
-        listContainer.appendChild(msg);
+        listContainer.appendChild(
+          el('p', 'muted', 'Nenhum vestibular encontrado ainda. Adicione questões preenchendo o campo Fonte / Vestibular (como ENEM, FUVEST ou Vozes na minha cabeça) e eles aparecerão aqui automaticamente.')
+        );
         return;
       }
 
@@ -1427,28 +1408,26 @@
         state.selectedVestibular = names[0];
       }
 
-      names.forEach(function (name) {
+      names.forEach(name => {
         const chip = el('button', 'vest-chip' + (state.selectedVestibular === name ? ' active' : ''));
         chip.type = 'button';
-        chip.appendChild(el('span', null, name));
+        chip.appendChild(el('span', '', name));
         chip.appendChild(el('span', 'badge', String(counts[name])));
-        chip.addEventListener('click', function () {
+        chip.onclick = function() {
           state.selectedVestibular = name;
           renderVestibularesView();
-        });
+        };
         chipsContainer.appendChild(chip);
       });
 
-      const matching = state.questions.filter(function (q) {
-        return (q.source || '').trim() === state.selectedVestibular;
-      });
-      matching.forEach(function (q) {
+      const matching = state.questions.filter(q => (q.source || '').trim() === state.selectedVestibular);
+      matching.forEach(q => {
         listContainer.appendChild(createQuestionCardElement(q, false));
       });
     }
 
     /* =====================================================================
-       LISTAS & EXPORTAÇÃO WORD / PDF (VIA DOM PURO)
+       LISTAS & EXPORTAÇÃO WORD / PDF
        ===================================================================== */
     function toggleQuestionInList(qId) {
       const idx = state.workingList.questionIds.indexOf(qId);
@@ -1467,7 +1446,6 @@
       document.getElementById('listTitleInput').value = '';
       document.getElementById('listCommentInput').value = '';
       saveState();
-      renderSavedListsBar();
       renderBancoQuestions();
       renderWorkingList();
     }
@@ -1477,11 +1455,9 @@
       document.getElementById('listCommentInput').value = state.workingList.comment || '';
 
       const container = document.getElementById('selectedListItems');
-      clearNode(container);
+      clearElement(container);
 
-      const validIds = state.workingList.questionIds.filter(function (id) {
-        return state.questions.some(function (q) { return q.id === id; });
-      });
+      const validIds = state.workingList.questionIds.filter(id => state.questions.some(q => q.id === id));
       state.workingList.questionIds = validIds;
 
       if (!validIds.length) {
@@ -1489,36 +1465,36 @@
         return;
       }
 
-      validIds.forEach(function (id, index) {
-        const q = state.questions.find(function (item) { return item.id === id; });
+      validIds.forEach((id, index) => {
+        const q = state.questions.find(item => item.id === id);
         const preview = q.statement.replace(/\s+/g, ' ').slice(0, 95);
 
         const row = el('div', 'selected-item-row');
-        const infoDiv = el('div');
-        infoDiv.appendChild(el('strong', null, 'Questão ' + (index + 1) + ': '));
-        infoDiv.appendChild(el('span', 'muted', preview + (q.statement.length > 95 ? '...' : '')));
-        row.appendChild(infoDiv);
+        const textWrap = el('div');
+        textWrap.appendChild(el('strong', '', 'Questão ' + (index + 1) + ': '));
+        textWrap.appendChild(el('span', 'muted', preview + (q.statement.length > 95 ? '...' : '')));
+        row.appendChild(textWrap);
 
-        const ctrls = el('div', 'selected-item-controls');
+        const controls = el('div', 'selected-item-controls');
 
         const upBtn = el('button', 'btn btn-sm', '↑');
         upBtn.type = 'button';
         upBtn.disabled = index === 0;
-        upBtn.addEventListener('click', function () { moveListItem(index, -1); });
-        ctrls.appendChild(upBtn);
+        upBtn.onclick = function() { moveListItem(index, -1); };
+        controls.appendChild(upBtn);
 
         const downBtn = el('button', 'btn btn-sm', '↓');
         downBtn.type = 'button';
         downBtn.disabled = index === validIds.length - 1;
-        downBtn.addEventListener('click', function () { moveListItem(index, 1); });
-        ctrls.appendChild(downBtn);
+        downBtn.onclick = function() { moveListItem(index, 1); };
+        controls.appendChild(downBtn);
 
-        const remBtn = el('button', 'btn btn-sm btn-danger', '✕');
-        remBtn.type = 'button';
-        remBtn.addEventListener('click', function () { toggleQuestionInList(id); });
-        ctrls.appendChild(remBtn);
+        const rmBtn = el('button', 'btn btn-sm btn-danger', '✕');
+        rmBtn.type = 'button';
+        rmBtn.onclick = function() { toggleQuestionInList(id); };
+        controls.appendChild(rmBtn);
 
-        row.appendChild(ctrls);
+        row.appendChild(controls);
         container.appendChild(row);
       });
     }
@@ -1546,12 +1522,12 @@
       }
 
       if (state.workingList.id) {
-        const idx = state.lists.findIndex(function (l) { return l.id === state.workingList.id; });
+        const idx = state.lists.findIndex(l => l.id === state.workingList.id);
         if (idx >= 0) {
           state.lists[idx] = {
             id: state.workingList.id,
-            title: title,
-            comment: comment,
+            title: state.workingList.title,
+            comment: state.workingList.comment,
             questionIds: state.workingList.questionIds.slice()
           };
         }
@@ -1560,8 +1536,8 @@
         state.workingList.id = newId;
         state.lists.push({
           id: newId,
-          title: title,
-          comment: comment,
+          title: state.workingList.title,
+          comment: state.workingList.comment,
           questionIds: state.workingList.questionIds.slice()
         });
       }
@@ -1572,7 +1548,7 @@
     }
 
     function loadSavedList(listId) {
-      const found = state.lists.find(function (l) { return l.id === listId; });
+      const found = state.lists.find(l => l.id === listId);
       if (!found) return;
       state.workingList = {
         id: found.id,
@@ -1581,19 +1557,12 @@
         questionIds: found.questionIds.slice()
       };
       saveState();
-      renderSavedListsBar();
       renderBancoQuestions();
       renderWorkingList();
     }
 
     function deleteSavedList(listId) {
-      if (state.pendingDeleteListId !== listId) {
-        state.pendingDeleteListId = listId;
-        renderSavedListsBar();
-        return;
-      }
-      state.pendingDeleteListId = null;
-      state.lists = state.lists.filter(function (l) { return l.id !== listId; });
+      state.lists = state.lists.filter(l => l.id !== listId);
       if (state.workingList.id === listId) {
         state.workingList = { id: null, title: '', comment: '', questionIds: [] };
       }
@@ -1606,38 +1575,36 @@
 
     function renderSavedListsBar() {
       const bar = document.getElementById('savedListsBar');
-      clearNode(bar);
+      clearElement(bar);
       if (!state.lists.length) return;
 
-      state.lists.forEach(function (l) {
-        const confirming = state.pendingDeleteListId === l.id;
-        const wrap = el('div', 'saved-list-chip');
-
-        const openBtn = el(
+      state.lists.forEach(l => {
+        const pill = el('div', 'saved-list-pill');
+        const loadBtn = el(
           'button',
           'btn btn-sm' + (state.workingList.id === l.id ? ' btn-primary' : ''),
           '📋 ' + l.title + ' (' + l.questionIds.length + ')'
         );
-        openBtn.type = 'button';
-        openBtn.addEventListener('click', function () { loadSavedList(l.id); });
-        wrap.appendChild(openBtn);
+        loadBtn.type = 'button';
+        loadBtn.onclick = function() { loadSavedList(l.id); };
 
-        const delBtn = el('button', 'btn btn-sm btn-danger', confirming ? 'Confirmar?' : '✕');
+        const delBtn = el('button', 'btn btn-sm btn-danger', '✕');
         delBtn.type = 'button';
         delBtn.title = 'Excluir lista';
-        delBtn.addEventListener('click', function () { deleteSavedList(l.id); });
-        wrap.appendChild(delBtn);
+        delBtn.onclick = function() { deleteSavedList(l.id); };
 
-        bar.appendChild(wrap);
+        pill.appendChild(loadBtn);
+        pill.appendChild(delBtn);
+        bar.appendChild(pill);
       });
     }
 
-    function buildExportDocumentNode() {
+    function buildExportDocumentElement() {
       const title = document.getElementById('listTitleInput').value.trim() || 'Lista de Exercícios';
       const comment = document.getElementById('listCommentInput').value.trim();
       const includeAnswers = document.getElementById('includeAnswersExport').checked;
       const items = state.workingList.questionIds
-        .map(function (id) { return state.questions.find(function (q) { return q.id === id; }); })
+        .map(id => state.questions.find(q => q.id === id))
         .filter(Boolean);
 
       if (!items.length) {
@@ -1647,42 +1614,38 @@
 
       const wrapper = document.createElement('div');
       wrapper.style.fontFamily = 'Arial, sans-serif';
-      wrapper.style.color = '#111111';
+      wrapper.style.color = '#111';
       wrapper.style.lineHeight = '1.55';
       wrapper.style.maxWidth = '780px';
       wrapper.style.margin = '0 auto';
 
-      const h1 = document.createElement('h1');
+      const h1 = el('h1', '', title);
       h1.style.fontSize = '20pt';
       h1.style.marginBottom = '6px';
-      h1.style.borderBottom = '2px solid #222222';
+      h1.style.borderBottom = '2px solid #222';
       h1.style.paddingBottom = '6px';
-      h1.textContent = title;
       wrapper.appendChild(h1);
 
       if (comment) {
-        const cmt = document.createElement('p');
-        cmt.style.fontStyle = 'italic';
-        cmt.style.color = '#333333';
-        cmt.style.marginBottom = '18px';
-        cmt.textContent = comment;
-        wrapper.appendChild(cmt);
+        const pComment = el('p', '', comment);
+        pComment.style.fontStyle = 'italic';
+        pComment.style.color = '#333';
+        pComment.style.marginBottom = '18px';
+        wrapper.appendChild(pComment);
       }
 
-      items.forEach(function (q, idx) {
+      items.forEach((q, idx) => {
         const qBlock = document.createElement('div');
         qBlock.style.marginBottom = '18px';
         qBlock.style.pageBreakInside = 'avoid';
 
-        const qHeader = document.createElement('p');
-        qHeader.style.fontWeight = 'bold';
-        qHeader.style.marginBottom = '4px';
-        qHeader.textContent = 'Questão ' + (idx + 1) + (q.source ? ' (' + q.source + ')' : '');
-        qBlock.appendChild(qHeader);
+        const qTitle = el('p', '', 'Questão ' + (idx + 1) + (q.source ? ' (' + q.source + ')' : ''));
+        qTitle.style.fontWeight = 'bold';
+        qTitle.style.marginBottom = '4px';
+        qBlock.appendChild(qTitle);
 
-        const qBody = document.createElement('div');
+        const qBody = el('div', '', q.statement);
         qBody.style.whiteSpace = 'pre-wrap';
-        qBody.textContent = q.statement;
         qBlock.appendChild(qBody);
 
         wrapper.appendChild(qBlock);
@@ -1690,34 +1653,27 @@
 
       if (includeAnswers) {
         const withAns = items
-          .map(function (q, idx) { return { q: q, num: idx + 1 }; })
-          .filter(function (x) { return Boolean(x.q.answer); });
+          .map((q, idx) => ({ q: q, num: idx + 1 }))
+          .filter(x => x.q.answer);
 
         if (withAns.length) {
           const hr = document.createElement('hr');
           hr.style.margin = '26px 0';
           wrapper.appendChild(hr);
 
-          const h2 = document.createElement('h2');
+          const h2 = el('h2', '', 'Gabarito e Resoluções');
           h2.style.fontSize = '15pt';
           h2.style.marginBottom = '10px';
-          h2.textContent = 'Gabarito e Resoluções';
           wrapper.appendChild(h2);
 
-          withAns.forEach(function (entry) {
-            const ansBlock = document.createElement('div');
-            ansBlock.style.marginBottom = '10px';
-
-            const strong = document.createElement('strong');
-            strong.textContent = 'Questão ' + entry.num + ':';
-            ansBlock.appendChild(strong);
-
-            const ansText = document.createElement('div');
+          withAns.forEach(entry => {
+            const ansRow = document.createElement('div');
+            ansRow.style.marginBottom = '10px';
+            ansRow.appendChild(el('strong', '', 'Questão ' + entry.num + ':'));
+            const ansText = el('div', '', entry.q.answer);
             ansText.style.whiteSpace = 'pre-wrap';
-            ansText.textContent = entry.q.answer;
-            ansBlock.appendChild(ansText);
-
-            wrapper.appendChild(ansBlock);
+            ansRow.appendChild(ansText);
+            wrapper.appendChild(ansRow);
           });
         }
       }
@@ -1726,31 +1682,35 @@
     }
 
     function exportListWord() {
-      const docData = buildExportDocumentNode();
+      const docData = buildExportDocumentElement();
       if (!docData) return;
 
-      const htmlDoc = document.implementation.createHTMLDocument(docData.title);
-      const metaCharset = htmlDoc.createElement('meta');
-      metaCharset.setAttribute('charset', 'utf-8');
-      htmlDoc.head.appendChild(metaCharset);
-      htmlDoc.body.appendChild(docData.node.cloneNode(true));
+      const serializer = new XMLSerializer();
+      const bodyContent = serializer.serializeToString(docData.node);
+      const wordDoc = [
+        '\ufeff',
+        '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">',
+        '<head><meta charset="utf-8"></head>',
+        '<body>',
+        bodyContent,
+        '</body></html>'
+      ].join('');
 
-      const serialized = new XMLSerializer().serializeToString(htmlDoc);
-      const blob = new Blob(['\ufeff', serialized], { type: 'application/msword' });
+      const blob = new Blob([wordDoc], { type: 'application/msword' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = docData.title.replace(/[^a-z0-9\-_]/gi, '_') + '.doc';
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Arquivo Word (.doc) baixado!');
+      showToast('Arquivo Word (.doc) exportado!');
     }
 
     function exportListPDF() {
-      const docData = buildExportDocumentNode();
+      const docData = buildExportDocumentElement();
       if (!docData) return;
       const printArea = document.getElementById('printArea');
-      clearNode(printArea);
+      clearElement(printArea);
       printArea.appendChild(docData.node);
       window.print();
     }
@@ -1761,20 +1721,20 @@
     function openAddModal() {
       document.getElementById('addModalBackdrop').classList.add('open');
       populateFormTopics();
+      populatePdfTopics();
       renderTopicsTree();
     }
 
     function closeAddModal() {
       document.getElementById('addModalBackdrop').classList.remove('open');
-      state.pendingAddSubNode = null;
       resetQuestionForm();
     }
 
     function switchModalTab(tabId) {
-      document.querySelectorAll('.modal-tab').forEach(function (btn) {
+      document.querySelectorAll('.modal-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tabId);
       });
-      document.querySelectorAll('.tab-pane').forEach(function (pane) {
+      document.querySelectorAll('.tab-pane').forEach(pane => {
         pane.classList.toggle('active', pane.id === tabId);
       });
     }
@@ -1782,40 +1742,223 @@
     function populateFormTopics() {
       const sel = document.getElementById('qTopicSelect');
       const prev = sel.value;
-      clearNode(sel);
-
-      state.topics.forEach(function (t) {
-        const opt = document.createElement('option');
-        opt.value = t.id;
-        opt.textContent = t.name;
-        sel.appendChild(opt);
-      });
-
-      if (prev && state.topics.some(function (t) { return t.id === prev; })) {
-        sel.value = prev;
-      }
+      clearElement(sel);
+      state.topics.forEach(t => addOption(sel, t.id, t.name));
+      if (prev && state.topics.some(t => t.id === prev)) sel.value = prev;
       populateFormSubtopics();
     }
 
     function populateFormSubtopics() {
       const topicId = document.getElementById('qTopicSelect').value;
       const subSel = document.getElementById('qSubtopicSelect');
-      clearNode(subSel);
-
-      const defaultOpt = document.createElement('option');
-      defaultOpt.value = '';
-      defaultOpt.textContent = 'Geral da frente';
-      subSel.appendChild(defaultOpt);
-
-      const topic = state.topics.find(function (t) { return t.id === topicId; });
+      clearElement(subSel);
+      addOption(subSel, '', 'Geral da frente');
+      const topic = state.topics.find(t => t.id === topicId);
       if (!topic) return;
+      flattenSubtopics(topic.subtopics).forEach(sub => addOption(subSel, sub.id, sub.label));
+    }
 
-      flattenSubtopics(topic.subtopics).forEach(function (sub) {
-        const opt = document.createElement('option');
-        opt.value = sub.id;
-        opt.textContent = sub.label;
-        subSel.appendChild(opt);
+    function populatePdfTopics() {
+      const sel = document.getElementById('pdfDefaultTopicSelect');
+      const prev = sel.value;
+      clearElement(sel);
+      state.topics.forEach(t => addOption(sel, t.id, t.name));
+      if (prev && state.topics.some(t => t.id === prev)) sel.value = prev;
+      populatePdfSubtopics();
+    }
+
+    function populatePdfSubtopics() {
+      const topicId = document.getElementById('pdfDefaultTopicSelect').value;
+      const subSel = document.getElementById('pdfDefaultSubtopicSelect');
+      clearElement(subSel);
+      addOption(subSel, '', 'Geral da frente');
+      const topic = state.topics.find(t => t.id === topicId);
+      if (!topic) return;
+      flattenSubtopics(topic.subtopics).forEach(sub => addOption(subSel, sub.id, sub.label));
+    }
+
+    /* =====================================================================
+       EXTRAÇÃO DE TEXTO DE PDF E SEPARAÇÃO EM QUESTÕES
+       ===================================================================== */
+    async function extractTextFromPdfFile(file) {
+      if (!window.pdfjsLib) {
+        throw new Error('Biblioteca PDF.js não carregada. Verifique a conexão com a internet ou use a importação JSON.');
+      }
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      let fullText = '';
+
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+        const page = await pdf.getPage(pageNum);
+        const textContent = await page.getTextContent();
+        let lastY = null;
+        let pageLines = [];
+        let currentLine = '';
+
+        textContent.items.forEach(item => {
+          if (typeof item.str !== 'string') return;
+          const y = item.transform && item.transform.length >= 6 ? item.transform[5] : null;
+          if (lastY !== null && y !== null && Math.abs(y - lastY) > 6) {
+            pageLines.push(currentLine.trim());
+            currentLine = item.str;
+          } else {
+            const needsSpace = currentLine && !currentLine.endsWith(' ') && !item.str.startsWith(' ');
+            currentLine += (needsSpace ? ' ' : '') + item.str;
+          }
+          if (y !== null) lastY = y;
+        });
+
+        if (currentLine.trim()) pageLines.push(currentLine.trim());
+        fullText += pageLines.join('\n') + '\n\n';
+      }
+
+      return fullText.trim();
+    }
+
+    function splitExtractedTextIntoQuestions(rawText, defaultTopicId, defaultSubtopicId, defaultSource) {
+      const cleaned = String(rawText || '')
+        .replace(/\r\n/g, '\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+
+      if (!cleaned) return [];
+
+      const questionStartRegex = /(?:^|\n)(?:(?:quest[aã]o|q\.?|item|exerc[ií]cio)\s*\d+\s*[:.\-–)]|\d{1,3}\s*[.)]\s+(?=[A-ZÀ-Ú"“]))/gim;
+      const matches = [];
+      let m;
+      while ((m = questionStartRegex.exec(cleaned)) !== null) {
+        matches.push(m.index);
+      }
+
+      let chunks = [];
+      if (matches.length >= 2) {
+        for (let i = 0; i < matches.length; i++) {
+          const start = matches[i];
+          const end = i + 1 < matches.length ? matches[i + 1] : cleaned.length;
+          const part = cleaned.slice(start, end).trim();
+          if (part.length > 15) chunks.push(part);
+        }
+      } else {
+        chunks = cleaned
+          .split(/\n\s*\n\s*\n+/)
+          .map(s => s.trim())
+          .filter(s => s.length > 20);
+        if (!chunks.length) chunks = [cleaned];
+      }
+
+      return chunks.map(statement => ({
+        topicId: defaultTopicId,
+        subtopicId: defaultSubtopicId,
+        source: defaultSource,
+        difficulty: 'Média',
+        statement: statement,
+        answer: ''
+      }));
+    }
+
+    async function handlePdfFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+
+      const statusEl = document.getElementById('pdfStatusText');
+      const previewEl = document.getElementById('pdfExtractedPreview');
+      const topicId = document.getElementById('pdfDefaultTopicSelect').value || state.topics[0].id;
+      const subtopicId = document.getElementById('pdfDefaultSubtopicSelect').value || '';
+      const sourceInput = document.getElementById('pdfDefaultSourceInput').value.trim();
+      const defaultSource = sourceInput || file.name.replace(/\.pdf$/i, '');
+
+      statusEl.textContent = 'Lendo "' + file.name + '"...';
+      clearElement(previewEl);
+
+      try {
+        const extractedText = await extractTextFromPdfFile(file);
+        if (!extractedText) {
+          statusEl.textContent = 'Não foi possível extrair texto deste PDF (ele pode ser um PDF escaneado/imagem sem camada de texto).';
+          return;
+        }
+
+        const drafts = splitExtractedTextIntoQuestions(extractedText, topicId, subtopicId, defaultSource);
+        state.pendingPdfQuestions = drafts;
+        statusEl.textContent =
+          'PDF processado: ' + drafts.length +
+          (drafts.length === 1 ? ' bloco/questão identificado' : ' blocos/questões identificados') +
+          ' em "' + file.name + '". Revise abaixo e clique em Importar.';
+        renderPdfDraftsPreview();
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = 'Erro ao ler o PDF: ' + (err.message || 'verifique o arquivo') + '.';
+      }
+    }
+
+    function renderPdfDraftsPreview() {
+      const previewEl = document.getElementById('pdfExtractedPreview');
+      clearElement(previewEl);
+      const drafts = state.pendingPdfQuestions || [];
+      if (!drafts.length) return;
+
+      const box = el('div', 'pdf-preview-box');
+      const header = el('div', 'pdf-preview-header');
+      header.appendChild(el('strong', '', 'Prévia extraída do PDF (' + drafts.length + ')'));
+
+      const headerActions = el('div', 'pdf-preview-actions');
+      const discardBtn = el('button', 'btn btn-sm', 'Descartar');
+      discardBtn.type = 'button';
+      discardBtn.onclick = clearPdfDrafts;
+
+      const confirmBtn = el('button', 'btn btn-sm btn-primary', '✓ Importar ' + drafts.length + ' para o Banco');
+      confirmBtn.type = 'button';
+      confirmBtn.onclick = confirmImportPdfDrafts;
+
+      headerActions.appendChild(discardBtn);
+      headerActions.appendChild(confirmBtn);
+      header.appendChild(headerActions);
+      box.appendChild(header);
+
+      drafts.forEach((d, idx) => {
+        const card = el('div', 'pdf-draft-card');
+        const top = el('div', 'pdf-draft-top');
+        top.appendChild(el('span', 'badge', 'Trecho ' + (idx + 1)));
+
+        const rmBtn = el('button', 'btn btn-sm btn-danger', 'Remover');
+        rmBtn.type = 'button';
+        rmBtn.onclick = function() {
+          state.pendingPdfQuestions.splice(idx, 1);
+          renderPdfDraftsPreview();
+        };
+        top.appendChild(rmBtn);
+        card.appendChild(top);
+
+        const ta = document.createElement('textarea');
+        ta.style.minHeight = '85px';
+        ta.value = d.statement;
+        ta.onchange = function() {
+          if (state.pendingPdfQuestions[idx]) {
+            state.pendingPdfQuestions[idx].statement = ta.value;
+          }
+        };
+        card.appendChild(ta);
+
+        box.appendChild(card);
       });
+
+      previewEl.appendChild(box);
+    }
+
+    function clearPdfDrafts() {
+      state.pendingPdfQuestions = [];
+      document.getElementById('pdfStatusText').textContent = '';
+      renderPdfDraftsPreview();
+    }
+
+    function confirmImportPdfDrafts() {
+      const valid = (state.pendingPdfQuestions || []).filter(d => d.statement && d.statement.trim());
+      if (!valid.length) {
+        showToast('Nenhuma questão válida para importar.');
+        return;
+      }
+      mergeImportedData(valid);
+      clearPdfDrafts();
     }
 
     function handleSaveQuestion(e) {
@@ -1831,7 +1974,7 @@
       if (!statement) return;
 
       if (editId) {
-        const idx = state.questions.findIndex(function (q) { return q.id === editId; });
+        const idx = state.questions.findIndex(q => q.id === editId);
         if (idx >= 0) {
           state.questions[idx] = {
             id: state.questions[idx].id,
@@ -1867,7 +2010,7 @@
     }
 
     function editQuestion(qId) {
-      const q = state.questions.find(function (item) { return item.id === qId; });
+      const q = state.questions.find(item => item.id === qId);
       if (!q) return;
       openAddModal();
       switchModalTab('tab-single');
@@ -1880,6 +2023,18 @@
       document.getElementById('qStatementInput').value = q.statement || '';
       document.getElementById('qAnswerInput').value = q.answer || '';
       document.getElementById('saveQuestionBtn').textContent = 'Atualizar Questão';
+    }
+
+    function deleteQuestion(qId) {
+      state.questions = state.questions.filter(q => q.id !== qId);
+      state.workingList.questionIds = state.workingList.questionIds.filter(id => id !== qId);
+      saveState();
+      if (state.activeView === 'banco') {
+        renderBancoQuestions();
+        renderWorkingList();
+      }
+      if (state.activeView === 'vestibulares') renderVestibularesView();
+      showToast('Questão excluída.');
     }
 
     function resetQuestionForm() {
@@ -1915,39 +2070,28 @@
       let addedCount = 0;
 
       if (Array.isArray(data.topics)) {
-        data.topics.forEach(function (impT) {
-          const exists = state.topics.some(function (t) {
-            return t.id === impT.id || t.name.toLowerCase() === impT.name.toLowerCase();
-          });
-          if (!exists) {
+        data.topics.forEach(impT => {
+          if (!state.topics.some(t => t.id === impT.id || t.name.toLowerCase() === impT.name.toLowerCase())) {
             state.topics.push(impT);
           }
         });
       }
 
-      const incomingQuestions = Array.isArray(data)
-        ? data
-        : (Array.isArray(data.questions) ? data.questions : []);
-
-      incomingQuestions.forEach(function (q) {
+      const incomingQuestions = Array.isArray(data) ? data : (Array.isArray(data.questions) ? data.questions : []);
+      incomingQuestions.forEach(q => {
         if (!q.statement) return;
         let resolvedTopicId = q.topicId;
-        const hasTopic = state.topics.some(function (t) { return t.id === resolvedTopicId; });
-        if (!hasTopic) {
-          const byName = state.topics.find(function (t) {
-            return t.name.toLowerCase() === String(q.topic || '').toLowerCase();
-          });
+        if (!state.topics.some(t => t.id === resolvedTopicId)) {
+          const byName = state.topics.find(t => t.name.toLowerCase() === String(q.topic || '').toLowerCase());
           resolvedTopicId = byName ? byName.id : state.topics[0].id;
         }
 
         let resolvedSubId = q.subtopicId || '';
         if (!resolvedSubId && q.subtopic) {
-          const topicObj = state.topics.find(function (t) { return t.id === resolvedTopicId; });
+          const topicObj = state.topics.find(t => t.id === resolvedTopicId);
           if (topicObj) {
             const flat = flattenSubtopics(topicObj.subtopics);
-            const match = flat.find(function (s) {
-              return s.name.toLowerCase() === q.subtopic.toLowerCase();
-            });
+            const match = flat.find(s => s.name.toLowerCase() === q.subtopic.toLowerCase());
             if (match) {
               resolvedSubId = match.id;
             } else {
@@ -1971,9 +2115,8 @@
       });
 
       if (Array.isArray(data.lists)) {
-        data.lists.forEach(function (l) {
-          const exists = state.lists.some(function (existing) { return existing.id === l.id; });
-          if (!exists) {
+        data.lists.forEach(l => {
+          if (!state.lists.some(existing => existing.id === l.id)) {
             state.lists.push(l);
           }
         });
@@ -1981,6 +2124,7 @@
 
       saveState();
       populateFormTopics();
+      populatePdfTopics();
       renderTopicsTree();
       if (state.activeView === 'banco') {
         populateFilterTopics();
@@ -1988,7 +2132,7 @@
         renderSavedListsBar();
       }
       if (state.activeView === 'vestibulares') renderVestibularesView();
-      showToast(addedCount + (addedCount === 1 ? ' questão importada' : ' questões importadas') + ' com sucesso!');
+      showToast(addedCount + (addedCount === 1 ? ' questão importada!' : ' questões importadas!'));
     }
 
     function importBulkJsonText() {
@@ -2007,7 +2151,7 @@
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function (e) {
+      reader.onload = function(e) {
         try {
           const parsed = JSON.parse(e.target.result);
           mergeImportedData(parsed);
@@ -2030,42 +2174,23 @@
       input.value = '';
       saveState();
       populateFormTopics();
+      populatePdfTopics();
       renderTopicsTree();
-      showToast('Frente "' + name + '" criada!');
+      showToast('Frente adicionada!');
     }
 
-    function openInlineSubtopicInput(topicId, parentSubId) {
-      state.pendingAddSubNode = { topicId: topicId, parentSubId: parentSubId || null };
-      renderTopicsTree();
-      setTimeout(function () {
-        const inp = document.getElementById('inlineSubtopicInput');
-        if (inp) inp.focus();
-      }, 20);
-    }
-
-    function cancelInlineSubtopicInput() {
-      state.pendingAddSubNode = null;
-      renderTopicsTree();
-    }
-
-    function confirmInlineSubtopicInput() {
-      if (!state.pendingAddSubNode) return;
-      const inp = document.getElementById('inlineSubtopicInput');
-      const name = inp ? inp.value.trim() : '';
-      if (!name) return;
-
-      const topicId = state.pendingAddSubNode.topicId;
-      const parentSubId = state.pendingAddSubNode.parentSubId;
-      const topic = state.topics.find(function (t) { return t.id === topicId; });
+    function addChildSubtopic(topicId, parentSubId = null) {
+      const name = prompt('Nome do novo subtópico:');
+      if (!name || !name.trim()) return;
+      const topic = state.topics.find(t => t.id === topicId);
       if (!topic) return;
 
-      const newNode = { id: uid('sub'), name: name, children: [] };
+      const newNode = { id: uid('sub'), name: name.trim(), children: [] };
       if (!parentSubId) {
         topic.subtopics.push(newNode);
       } else {
-        const insertDeep = function (nodes) {
-          for (let i = 0; i < nodes.length; i++) {
-            const n = nodes[i];
+        const insertDeep = function(nodes) {
+          for (const n of nodes) {
             if (n.id === parentSubId) {
               n.children = n.children || [];
               n.children.push(newNode);
@@ -2078,103 +2203,56 @@
         insertDeep(topic.subtopics);
       }
 
-      state.pendingAddSubNode = null;
       saveState();
       populateFormTopics();
+      populatePdfTopics();
       renderTopicsTree();
       showToast('Subtópico adicionado!');
     }
 
     function deleteSubtopicNode(topicId, subId) {
-      const topic = state.topics.find(function (t) { return t.id === topicId; });
+      const topic = state.topics.find(t => t.id === topicId);
       if (!topic) return;
 
-      const filterTree = function (nodes) {
+      const filterTree = function(nodes) {
         return (nodes || [])
-          .filter(function (n) { return n.id !== subId; })
-          .map(function (n) {
-            return { id: n.id, name: n.name, children: filterTree(n.children) };
-          });
+          .filter(n => n.id !== subId)
+          .map(n => ({ id: n.id, name: n.name, children: filterTree(n.children) }));
       };
 
       topic.subtopics = filterTree(topic.subtopics);
       saveState();
       populateFormTopics();
+      populatePdfTopics();
       renderTopicsTree();
       showToast('Subtópico removido.');
     }
 
-    function createInlineTreeFormElement(placeholderText, isRoot) {
-      const formWrap = el('div', 'inline-tree-form');
-      if (isRoot) formWrap.style.marginLeft = '0';
-
-      const input = document.createElement('input');
-      input.type = 'text';
-      input.id = 'inlineSubtopicInput';
-      input.placeholder = placeholderText;
-      input.addEventListener('keydown', function (event) {
-        if (event.key === 'Enter') {
-          event.preventDefault();
-          confirmInlineSubtopicInput();
-        }
-      });
-      formWrap.appendChild(input);
-
-      const saveBtn = el('button', 'btn btn-sm btn-primary', 'Salvar');
-      saveBtn.type = 'button';
-      saveBtn.addEventListener('click', confirmInlineSubtopicInput);
-      formWrap.appendChild(saveBtn);
-
-      const cancelBtn = el('button', 'btn btn-sm', 'Cancelar');
-      cancelBtn.type = 'button';
-      cancelBtn.addEventListener('click', cancelInlineSubtopicInput);
-      formWrap.appendChild(cancelBtn);
-
-      return formWrap;
-    }
-
-    function buildSubtopicNodesFragment(topicId, nodes) {
+    function buildSubtopicNodesElement(topicId, nodes) {
       const frag = document.createDocumentFragment();
       if (!nodes || !nodes.length) return frag;
 
-      nodes.forEach(function (node) {
-        const showFormHere =
-          state.pendingAddSubNode &&
-          state.pendingAddSubNode.topicId === topicId &&
-          state.pendingAddSubNode.parentSubId === node.id;
-
-        const nodeDiv = el('div', 'tree-node');
+      nodes.forEach(node => {
+        const wrapper = el('div', 'tree-node');
         const row = el('div', 'tree-row');
-        row.appendChild(el('span', null, node.name));
+        row.appendChild(el('span', '', node.name));
 
-        const btnGroup = el('div', 'tree-row-actions');
-
+        const actions = el('div', 'tree-row-actions');
         const addSubBtn = el('button', 'btn btn-sm', '+ Sub');
         addSubBtn.type = 'button';
-        addSubBtn.addEventListener('click', function () {
-          openInlineSubtopicInput(topicId, node.id);
-        });
-        btnGroup.appendChild(addSubBtn);
+        addSubBtn.onclick = function() { addChildSubtopic(topicId, node.id); };
 
         const delBtn = el('button', 'btn btn-sm btn-danger', '✕');
         delBtn.type = 'button';
-        delBtn.addEventListener('click', function () {
-          deleteSubtopicNode(topicId, node.id);
-        });
-        btnGroup.appendChild(delBtn);
+        delBtn.onclick = function() { deleteSubtopicNode(topicId, node.id); };
 
-        row.appendChild(btnGroup);
-        nodeDiv.appendChild(row);
+        actions.appendChild(addSubBtn);
+        actions.appendChild(delBtn);
+        row.appendChild(actions);
 
-        if (showFormHere) {
-          nodeDiv.appendChild(createInlineTreeFormElement('Nome do subtópico filho...', false));
-        }
-
-        if (node.children && node.children.length) {
-          nodeDiv.appendChild(buildSubtopicNodesFragment(topicId, node.children));
-        }
-
-        frag.appendChild(nodeDiv);
+        wrapper.appendChild(row);
+        wrapper.appendChild(buildSubtopicNodesElement(topicId, node.children));
+        frag.appendChild(wrapper);
       });
 
       return frag;
@@ -2182,33 +2260,21 @@
 
     function renderTopicsTree() {
       const container = document.getElementById('topicsTreeContainer');
-      clearNode(container);
+      clearElement(container);
 
-      state.topics.forEach(function (t) {
-        const showRootFormHere =
-          state.pendingAddSubNode &&
-          state.pendingAddSubNode.topicId === t.id &&
-          state.pendingAddSubNode.parentSubId === null;
+      state.topics.forEach(t => {
+        const box = el('div', 'topic-group-box');
+        const header = el('div', 'topic-group-header');
+        header.appendChild(el('strong', '', t.name));
 
-        const rootBox = el('div', 'tree-root-box');
-        const header = el('div', 'tree-root-header');
-        header.appendChild(el('strong', null, t.name));
+        const addBtn = el('button', 'btn btn-sm btn-primary', '+ Subtópico');
+        addBtn.type = 'button';
+        addBtn.onclick = function() { addChildSubtopic(t.id, null); };
+        header.appendChild(addBtn);
 
-        const addRootSubBtn = el('button', 'btn btn-sm btn-primary', '+ Subtópico');
-        addRootSubBtn.type = 'button';
-        addRootSubBtn.addEventListener('click', function () {
-          openInlineSubtopicInput(t.id, null);
-        });
-        header.appendChild(addRootSubBtn);
-
-        rootBox.appendChild(header);
-
-        if (showRootFormHere) {
-          rootBox.appendChild(createInlineTreeFormElement('Nome do novo subtópico...', true));
-        }
-
-        rootBox.appendChild(buildSubtopicNodesFragment(t.id, t.subtopics));
-        container.appendChild(rootBox);
+        box.appendChild(header);
+        box.appendChild(buildSubtopicNodesElement(t.id, t.subtopics));
+        container.appendChild(box);
       });
     }
 
