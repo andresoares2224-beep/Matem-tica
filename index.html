@@ -704,7 +704,7 @@
       </span>
     </button>
 
-    <!-- 3 TÓPICOS LÁ EM CIMA COM SILHUETAS NO MESMO ESTILO -->
+    <!-- 3 TÓPICOS LÁ EM CIMA COM SILHUETAS UNIFORMES -->
     <nav class="top-topics" aria-label="Navegação Principal">
       <button type="button" class="topic-nav-btn" data-view="banco" onclick="openView('banco')">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -790,7 +790,7 @@
       <div class="card" id="listBuilderCard">
         <div class="section-header">
           <div>
-            <h3 class="section-title">Listas de Exercícios &amp; Exportação</h3>
+            <h3 class="section-title">Listas de Exercícios & Exportação</h3>
             <p class="muted">Selecione questões classificadas acima para montar, salvar e baixar suas listas em PDF ou Word.</p>
           </div>
           <button type="button" class="btn btn-sm" onclick="createNewWorkingList()">+ Nova Lista em Branco</button>
@@ -929,7 +929,7 @@
   <div id="addModalBackdrop" class="modal-backdrop" onclick="if(event.target === this) closeAddModal()">
     <div class="modal-box">
       <div class="section-header">
-        <h2 class="section-title" id="modalMainTitle">Gerenciar Questões &amp; Arquivos</h2>
+        <h2 class="section-title" id="modalMainTitle">Gerenciar Questões & Arquivos</h2>
         <button type="button" class="btn btn-sm" onclick="closeAddModal()">✕ Fechar</button>
       </div>
 
@@ -1023,7 +1023,7 @@
       <div id="tab-import" class="tab-pane">
         <p class="muted" style="margin-bottom: 14px;">
           <strong>Importar PDF:</strong> envie o arquivo <code>.pdf</code> direto. As questões extraídas entram automaticamente em <strong>Questões Pendentes</strong> no final do Banco de Questões.<br />
-          <strong>Backup &amp; JSON:</strong> exporte seu backup completo em <code>.json</code> ou importe arquivos/lotes JSON sem apagar o que já existe.
+          <strong>Backup & JSON:</strong> exporte seu backup completo em <code>.json</code> ou importe arquivos/lotes JSON sem apagar o que já existe.
         </p>
 
         <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
@@ -1042,16 +1042,16 @@
 
         <hr style="border: none; border-top: 1px solid var(--glass-border); margin: 18px 0;" />
 
-        <!-- SINCRONIZAÇÃO ONLINE ENTRE DISPOSITIVOS (GITHUB PAGES / NUVEM) -->
+        <!-- SINCRONIZAÇÃO ONLINE ENTRE DISPOSITIVOS (GITHUB PAGES / REALTIME DATABASE) -->
         <div style="margin-bottom: 18px;">
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
-            <label for="cloudConfigTextarea" style="margin: 0;">☁️ Sincronização Online (Nuvem entre dispositivos)</label>
-            <span class="badge" id="cloudSyncStatusBadge">Modo Local</span>
+            <label for="cloudConfigTextarea" style="margin: 0;">☁️ Sincronização Online (Realtime Database)</label>
+            <span class="badge" id="cloudSyncStatusBadge">Conectando...</span>
           </div>
           <p class="muted" style="margin-bottom: 8px;">
-            Para sincronizar questões, pendentes e listas em tempo real no seu site no ar (GitHub Pages), cole abaixo a configuração JSON do seu projeto na nuvem e clique em <strong>Conectar Nuvem</strong>:
+            Conectado ao projeto <strong>banco-de-questoes-7948f</strong>. Você pode manter esta configuração padrão ou colar outra configuração JSON do Firebase:
           </p>
-          <textarea id="cloudConfigTextarea" style="min-height: 76px; font-family: monospace; font-size: 0.82rem;" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+          <textarea id="cloudConfigTextarea" style="min-height: 76px; font-family: monospace; font-size: 0.82rem;" placeholder='{"apiKey":"...","authDomain":"...","databaseURL":"...","projectId":"...","appId":"..."}'></textarea>
           <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 8px;">
             <button type="button" class="btn btn-sm" onclick="disconnectCloudSync()">Desconectar</button>
             <button type="button" class="btn btn-sm btn-primary" onclick="connectManualCloudConfig()">☁️ Conectar Nuvem</button>
@@ -1071,12 +1071,24 @@
   </div>
 
   <script type="module">
-    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDGTwCicomNkbCn7hoQBDs06K9kFIq6dAk",
+      authDomain: "banco-de-questoes-7948f.firebaseapp.com",
+      databaseURL: "https://banco-de-questoes-7948f-default-rtdb.firebaseio.com",
+      projectId: "banco-de-questoes-7948f",
+      storageBucket: "banco-de-questoes-7948f.firebasestorage.app",
+      messagingSenderId: "1059451720392",
+      appId: "1:1059451720392:web:4d24a7ea0bc88752168bfd",
+      measurementId: "G-6VL1KK27QR"
+    };
 
     const STORAGE_KEY = 'escalada_matematica_preview_v2';
     const CLOUD_CFG_STORAGE_KEY = 'escalada_matematica_cloud_cfg_v1';
+    const RTDB_NODE_PATH = 'escalada_matematica/acervo_principal';
 
     if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
       window.pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -1128,10 +1140,9 @@
       updatedAt: 0
     };
 
-    let cloudDb = null;
+    let rtdb = null;
     let cloudUser = null;
-    let cloudAppId = typeof __app_id !== 'undefined' ? __app_id : 'escalada-matematica-web';
-    let unsubscribeCloud = null;
+    let unsubscribeRtdb = null;
     let isApplyingRemoteUpdate = false;
 
     function buildInitialSampleData() {
@@ -1188,17 +1199,17 @@
       badge.className = connected ? 'badge badge-alpine' : 'badge';
     }
 
-    function getCloudDocRef() {
-      if (!cloudDb || !cloudUser) return null;
-      return doc(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'escalada_sync', 'banco_principal');
+    function getRtdbRef() {
+      if (!rtdb || !cloudUser) return null;
+      return ref(rtdb, RTDB_NODE_PATH);
     }
 
     async function pushStateToCloud() {
-      if (!cloudDb || !cloudUser || isApplyingRemoteUpdate) return;
-      const ref = getCloudDocRef();
-      if (!ref) return;
+      if (!rtdb || !cloudUser || isApplyingRemoteUpdate) return;
+      const targetRef = getRtdbRef();
+      if (!targetRef) return;
       try {
-        await setDoc(ref, {
+        await set(targetRef, {
           questionsJson: JSON.stringify(state.questions || []),
           unclassifiedJson: JSON.stringify(state.unclassifiedQuestions || []),
           listsJson: JSON.stringify(state.lists || []),
@@ -1207,7 +1218,7 @@
           updatedBy: cloudUser.uid
         });
       } catch (err) {
-        console.error('Erro ao sincronizar na nuvem:', err);
+        console.error('Erro ao sincronizar no Realtime Database:', err);
       }
     }
 
@@ -1224,89 +1235,89 @@
     }
 
     async function initCloudSync(rawConfigObj) {
-      if (!rawConfigObj || !rawConfigObj.apiKey || !rawConfigObj.projectId) return;
+      const cfg = Object.assign({}, DEFAULT_FIREBASE_CONFIG, rawConfigObj || {});
+      if (!cfg.apiKey || !cfg.projectId || !cfg.databaseURL) return;
       try {
-        if (unsubscribeCloud) {
-          unsubscribeCloud();
-          unsubscribeCloud = null;
+        if (typeof unsubscribeRtdb === 'function') {
+          unsubscribeRtdb();
+          unsubscribeRtdb = null;
         }
         for (const existingApp of getApps()) {
           await deleteApp(existingApp);
         }
 
-        const app = initializeApp(rawConfigObj);
+        const app = initializeApp(cfg);
         const auth = getAuth(app);
-        const db = getFirestore(app);
+        const db = getDatabase(app, cfg.databaseURL);
 
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
+        setCloudStatusBadge('Autenticando...', false);
+        await signInAnonymously(auth);
 
-        if (!auth.currentUser) return;
+        onAuthStateChanged(auth, (user) => {
+          if (!user) return;
+          rtdb = db;
+          cloudUser = user;
+          setCloudStatusBadge('☁️ Sincronizado Online', true);
 
-        cloudDb = db;
-        cloudUser = auth.currentUser;
-        setCloudStatusBadge('☁️ Sincronizado Online', true);
+          const targetRef = getRtdbRef();
+          if (!targetRef) return;
+          let initialCheckDone = false;
 
-        const ref = getCloudDocRef();
-        let initialCheckDone = false;
+          unsubscribeRtdb = onValue(
+            targetRef,
+            (snap) => {
+              if (!snap.exists()) {
+                if (!initialCheckDone) {
+                  initialCheckDone = true;
+                  pushStateToCloud();
+                }
+                return;
+              }
+              initialCheckDone = true;
+              const data = snap.val() || {};
+              const remoteUpdatedAt = Number(data.updatedAt || 0);
 
-        unsubscribeCloud = onSnapshot(
-          ref,
-          (snap) => {
-            if (!snap.exists()) {
-              if (!initialCheckDone) {
-                initialCheckDone = true;
+              if (remoteUpdatedAt > (state.updatedAt || 0)) {
+                isApplyingRemoteUpdate = true;
+                try {
+                  if (typeof data.questionsJson === 'string') {
+                    state.questions = JSON.parse(data.questionsJson);
+                  }
+                  if (typeof data.unclassifiedJson === 'string') {
+                    state.unclassifiedQuestions = JSON.parse(data.unclassifiedJson);
+                  }
+                  if (typeof data.listsJson === 'string') {
+                    state.lists = JSON.parse(data.listsJson);
+                  }
+                  if (typeof data.workingListJson === 'string') {
+                    state.workingList = JSON.parse(data.workingListJson);
+                  }
+                  state.updatedAt = remoteUpdatedAt;
+                  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    questions: state.questions,
+                    unclassifiedQuestions: state.unclassifiedQuestions,
+                    lists: state.lists,
+                    workingList: state.workingList,
+                    updatedAt: state.updatedAt
+                  }));
+                  refreshActiveViewsAfterSync();
+                } finally {
+                  isApplyingRemoteUpdate = false;
+                }
+              } else if ((state.updatedAt || 0) > remoteUpdatedAt) {
                 pushStateToCloud();
               }
-              return;
+            },
+            (err) => {
+              console.error('Erro no listener do Realtime Database:', err);
+              setCloudStatusBadge('⚠️ Erro de Sincronização', false);
             }
-            initialCheckDone = true;
-            const data = snap.data() || {};
-            const remoteUpdatedAt = Number(data.updatedAt || 0);
-
-            if (remoteUpdatedAt > (state.updatedAt || 0)) {
-              isApplyingRemoteUpdate = true;
-              try {
-                if (typeof data.questionsJson === 'string') {
-                  state.questions = JSON.parse(data.questionsJson);
-                }
-                if (typeof data.unclassifiedJson === 'string') {
-                  state.unclassifiedQuestions = JSON.parse(data.unclassifiedJson);
-                }
-                if (typeof data.listsJson === 'string') {
-                  state.lists = JSON.parse(data.listsJson);
-                }
-                if (typeof data.workingListJson === 'string') {
-                  state.workingList = JSON.parse(data.workingListJson);
-                }
-                state.updatedAt = remoteUpdatedAt;
-                localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                  questions: state.questions,
-                  unclassifiedQuestions: state.unclassifiedQuestions,
-                  lists: state.lists,
-                  workingList: state.workingList,
-                  updatedAt: state.updatedAt
-                }));
-                refreshActiveViewsAfterSync();
-              } finally {
-                isApplyingRemoteUpdate = false;
-              }
-            } else if ((state.updatedAt || 0) > remoteUpdatedAt) {
-              pushStateToCloud();
-            }
-          },
-          (err) => {
-            console.error('Erro no listener em tempo real:', err);
-            setCloudStatusBadge('⚠️ Erro de Sincronização', false);
-          }
-        );
+          );
+        });
       } catch (err) {
-        console.error('Falha ao conectar sincronização:', err);
+        console.error('Falha ao conectar Realtime Database:', err);
         setCloudStatusBadge('⚠️ Falha na Conexão', false);
-        showToast('Não foi possível conectar à nuvem. Verifique a configuração.');
+        showToast('Não foi possível conectar ao Realtime Database.');
       }
     }
 
@@ -1327,7 +1338,9 @@
     async function connectManualCloudConfig() {
       const raw = document.getElementById('cloudConfigTextarea').value.trim();
       if (!raw) {
-        showToast('Cole a configuração do projeto antes de conectar.');
+        localStorage.removeItem(CLOUD_CFG_STORAGE_KEY);
+        await initCloudSync(DEFAULT_FIREBASE_CONFIG);
+        showToast('Conectado ao projeto padrão do Realtime Database!');
         return;
       }
       try {
@@ -1336,8 +1349,9 @@
           showToast('Configuração incompleta: precisa de apiKey e projectId.');
           return;
         }
-        localStorage.setItem(CLOUD_CFG_STORAGE_KEY, JSON.stringify(parsed));
-        await initCloudSync(parsed);
+        const merged = Object.assign({}, DEFAULT_FIREBASE_CONFIG, parsed);
+        localStorage.setItem(CLOUD_CFG_STORAGE_KEY, JSON.stringify(merged));
+        await initCloudSync(merged);
         showToast('Sincronização online ativada!');
       } catch (e) {
         showToast('Formato inválido. Cole o objeto de configuração válido.');
@@ -1345,11 +1359,11 @@
     }
 
     async function disconnectCloudSync() {
-      if (unsubscribeCloud) {
-        unsubscribeCloud();
-        unsubscribeCloud = null;
+      if (typeof unsubscribeRtdb === 'function') {
+        unsubscribeRtdb();
+        unsubscribeRtdb = null;
       }
-      cloudDb = null;
+      rtdb = null;
       cloudUser = null;
       localStorage.removeItem(CLOUD_CFG_STORAGE_KEY);
       const area = document.getElementById('cloudConfigTextarea');
@@ -1389,20 +1403,14 @@
       onFormQuestionTypeChange();
 
       try {
-        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-          const envCfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
-          initCloudSync(envCfg);
-        } else {
-          const savedCloudCfg = localStorage.getItem(CLOUD_CFG_STORAGE_KEY);
-          if (savedCloudCfg) {
-            const parsedCfg = JSON.parse(savedCloudCfg);
-            const area = document.getElementById('cloudConfigTextarea');
-            if (area) area.value = JSON.stringify(parsedCfg, null, 2);
-            initCloudSync(parsedCfg);
-          }
-        }
+        const savedCloudCfg = localStorage.getItem(CLOUD_CFG_STORAGE_KEY);
+        const activeCfg = savedCloudCfg ? JSON.parse(savedCloudCfg) : DEFAULT_FIREBASE_CONFIG;
+        const area = document.getElementById('cloudConfigTextarea');
+        if (area) area.value = JSON.stringify(activeCfg, null, 2);
+        initCloudSync(activeCfg);
       } catch (e) {
         console.error('Erro ao iniciar nuvem:', e);
+        initCloudSync(DEFAULT_FIREBASE_CONFIG);
       }
     }
 
@@ -2423,7 +2431,6 @@
       event.target.value = '';
     }
 
-    // Expõe funções no escopo global para os atributos onclick/onchange/onsubmit
     Object.assign(window, {
       returnToLanding,
       openView,
