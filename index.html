@@ -3,264 +3,2463 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ESCALADA MATEMÁTICA</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>ESCALADA MATEMÁTICA — Base de Questões</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script>
-    if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    }
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']]
-      },
-      svg: { fontCache: 'global' }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-snow: #f8fafc;
-      --surface-ice: rgba(255, 255, 255, 0.88);
-      --border-frost: rgba(203, 213, 225, 0.85);
-      --ink-ridge: #0f172a;
-      --ink-slate: #334155;
-      --ink-mist: #64748b;
-      --alpine-sky: #0284c7;
-      --alpine-deep: #0369a1;
-      --alpine-glow: #38bdf8;
+      --slate-deep: #1E2E3E;
+      --slate-mid: #384F66;
+      --slate-soft: #5A738C;
+      --ice-tint: #E9EFF5;
+      --ice-mist: #F3F6FA;
+      --sky-pale: #D8E2EC;
+      --glacier-accent: #2C5278;
+      --glacier-hover: #1D3B58;
+      --glass-surface: rgba(255, 255, 255, 0.86);
+      --glass-strong: rgba(255, 255, 255, 0.94);
+      --glass-border: rgba(30, 46, 62, 0.16);
+      --glass-border-strong: rgba(30, 46, 62, 0.30);
+      --shadow-soft: 0 10px 30px rgba(17, 29, 41, 0.10);
+      --shadow-elevated: 0 18px 42px rgba(17, 29, 41, 0.18);
+      --danger: #B91C1C;
+      --danger-bg: rgba(254, 242, 242, 0.92);
+      --danger-border: #FECACA;
+      --pending-bg: rgba(235, 243, 252, 0.92);
+      --pending-border: #93B8DB;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
 
     body {
-      margin: 0;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--ink-ridge);
-      background-color: var(--bg-snow);
       min-height: 100vh;
-      overflow-x: hidden;
+      color: var(--slate-deep);
+      background-color: #CBD6E2;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(218, 227, 236, 0.62) 0%,
+          rgba(232, 238, 244, 0.34) 32%,
+          rgba(225, 233, 241, 0.25) 68%,
+          rgba(22, 33, 44, 0.42) 100%
+        ),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23B7C7D8'/%3E%3Cstop offset='42%25' stop-color='%23DCE5EE'/%3E%3Cstop offset='66%25' stop-color='%23E9EEF3'/%3E%3Cstop offset='100%25' stop-color='%23BAC7D4'/%3E%3C/linearGradient%3E%3ClinearGradient id='peakLeft' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F4F8FC'/%3E%3Cstop offset='65%25' stop-color='%23BCCCE0'/%3E%3Cstop offset='100%25' stop-color='%237890A8'/%3E%3C/linearGradient%3E%3ClinearGradient id='peakRight' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23435B73'/%3E%3Cstop offset='100%25' stop-color='%231F3142'/%3E%3C/linearGradient%3E%3CradialGradient id='cloudGlow' cx='50%25' cy='62%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF' stop-opacity='0.92'/%3E%3Cstop offset='55%25' stop-color='%23DCE4EC' stop-opacity='0.78'/%3E%3Cstop offset='100%25' stop-color='%239BAAB9' stop-opacity='0.45'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23sky)'/%3E%3Cpolygon points='825,130 615,565 815,565' fill='url(%23peakLeft)'/%3E%3Cpolygon points='825,130 815,565 1035,565' fill='url(%23peakRight)'/%3E%3Cpolygon points='825,130 740,340 785,365 818,295 855,355 895,320' fill='%23F7FAFD' opacity='0.82'/%3E%3Cpolygon points='705,375 565,585 725,585' fill='%239EB3C8' opacity='0.78'/%3E%3Cpolygon points='930,360 1075,585 910,585' fill='%232D4257' opacity='0.82'/%3E%3Cellipse cx='800' cy='610' rx='980' ry='190' fill='url(%23cloudGlow)'/%3E%3Cellipse cx='430' cy='645' rx='540' ry='125' fill='%23EEF3F8' opacity='0.85'/%3E%3Cellipse cx='1180' cy='640' rx='560' ry='130' fill='%23E3EBF2' opacity='0.82'/%3E%3Cellipse cx='810' cy='695' rx='920' ry='140' fill='%23CFD9E3' opacity='0.85'/%3E%3Cpath d='M0,840 Q420,825 820,842 T1600,775 L1600,900 L0,900 Z' fill='%2318232E'/%3E%3Cpath d='M980,835 L1190,805 L1390,782 L1600,765 L1600,900 L920,900 Z' fill='%23121B24'/%3E%3Cpath d='M1180,818 L1265,808 L1295,820 L1215,832 Z' fill='%23DCE6F0' opacity='0.72'/%3E%3Cpath d='M1380,792 L1475,782 L1505,796 L1410,806 Z' fill='%23DCE6F0' opacity='0.65'/%3E%3Cg transform='translate(792,758)' fill='%23141E28'%3E%3Ccircle cx='8' cy='8' r='5.5'/%3E%3Cpath d='M1,16 C1,14 15,14 15,16 L17,66 L-1,66 Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center center;
+      padding-bottom: 92px;
     }
 
-    /* Fundo fixo inspirado em montanha nevada sob céu claro */
-    .mountain-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      background:
-        radial-gradient(circle at 80% 12%, rgba(255, 255, 255, 0.96) 0%, rgba(224, 242, 254, 0.65) 28%, transparent 62%),
-        linear-gradient(180deg, #bae6fd 0%, #e0f2fe 36%, #f1f5f9 72%, #f8fafc 100%);
+    /* TOPO INTEGRADO À PRÓPRIA IMAGEM (SEM BARRA DE COR DIFERENTE) */
+    .top-nav-bar {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 28px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: transparent;
     }
 
-    .mountain-svg-layer {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      width: 100%;
-      height: 100%;
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      padding: 4px 0;
     }
 
-    .brand-font {
-      font-family: 'Cinzel', Georgia, serif;
-      letter-spacing: 0.08em;
+    .brand-peaks-svg {
+      width: 58px;
+      height: 40px;
+      flex-shrink: 0;
     }
 
-    .glass-panel {
-      background: var(--surface-ice);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-frost);
-      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.02;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--slate-deep);
     }
 
-    .nav-btn {
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      background: rgba(255, 255, 255, 0.86);
-      border: 1px solid rgba(203, 213, 225, 0.9);
+    .brand-wordmark-top {
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--slate-deep);
     }
 
-    .nav-btn:hover {
-      transform: translateY(-2px);
-      background: #ffffff;
-      border-color: #7dd3fc;
-      box-shadow: 0 12px 24px -10px rgba(2, 132, 199, 0.22);
+    .brand-wordmark-bottom {
+      font-size: 1.44rem;
+      font-weight: 400;
+      color: var(--slate-mid);
     }
 
-    .nav-btn.active {
-      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
-      border-color: #0284c7;
-      box-shadow: 0 10px 25px -8px rgba(2, 132, 199, 0.28);
+    /* 3 TÓPICOS LÁ EM CIMA COM SILHUETAS UNIFORMES */
+    .top-topics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
     }
 
-    /* Botão do Jipe no canto inferior esquerdo */
-    .jeep-fab {
+    .topic-nav-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 8px 4px;
+      color: var(--slate-deep);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      transition: color 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+    }
+
+    .topic-nav-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .topic-nav-btn:hover {
+      color: var(--glacier-hover);
+      transform: translateY(-1px);
+    }
+
+    .topic-nav-btn.active {
+      color: var(--glacier-hover);
+      border-bottom-color: var(--slate-deep);
+      font-weight: 700;
+    }
+
+    /* CANTO INFERIOR ESQUERDO: JIPE EM SILHUETA SEM CONTORNO BRANCO E SEM LEGENDA */
+    .jeep-add-btn {
       position: fixed;
       left: 22px;
-      bottom: 22px;
-      z-index: 45;
-      width: 60px;
-      height: 60px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1.5px solid rgba(148, 163, 184, 0.65);
-      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.22);
+      bottom: 18px;
+      z-index: 95;
+      background: transparent;
+      border: none;
+      padding: 4px;
+      cursor: pointer;
+      color: #DCE5EE;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .jeep-add-btn:hover {
+      transform: translateY(-2px) scale(1.05);
+      color: #FFFFFF;
+    }
+
+    .jeep-add-btn svg {
+      width: 44px;
+      height: 28px;
+      fill: currentColor;
+      display: block;
+    }
+
+    /* CANTO INFERIOR DIREITO: QUEM SOMOS EM SILHUETA SEM CONTORNO BRANCO */
+    .quem-somos-btn {
+      position: fixed;
+      right: 24px;
+      bottom: 20px;
+      z-index: 95;
+      background: transparent;
+      border: none;
+      padding: 4px 6px;
+      cursor: pointer;
+      color: #E6EEF6;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .quem-somos-btn:hover,
+    .quem-somos-btn.active {
+      transform: translateY(-2px);
+      color: #FFFFFF;
+    }
+
+    .quem-somos-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* CONTAINER PRINCIPAL */
+    .main-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 22px 48px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--glass-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+
+    .unclassified-card {
+      border-color: var(--pending-border);
+      background: var(--pending-bg);
+    }
+
+    .pending-panel {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .pending-panel.open {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: var(--slate-deep);
+    }
+
+    .muted {
+      color: var(--slate-mid);
+      font-size: 0.89rem;
+    }
+
+    /* FORMULÁRIOS E FILTROS */
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--slate-deep);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--slate-deep);
+      border: 1px solid var(--glass-border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.93rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      background: #FFFFFF;
+      border-color: var(--glacier-accent);
+      box-shadow: 0 0 0 3px rgba(44, 82, 120, 0.16);
+    }
+
+    select:disabled,
+    input:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background: rgba(226, 234, 242, 0.8);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+      line-height: 1.5;
+    }
+
+    .field-hint {
+      font-size: 0.77rem;
+      color: var(--slate-mid);
+      margin-top: 5px;
+    }
+
+    /* BOTÕES */
+    .btn {
+      border: 1px solid var(--glass-border-strong);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--slate-deep);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #FFFFFF;
+      border-color: var(--slate-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--slate-deep);
+      color: #FFFFFF;
+      border: 1px solid var(--slate-deep);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--glacier-accent);
+      border-color: var(--glacier-accent);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.81rem;
+      border-radius: 8px;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #FEE2E2;
+      border-color: #FCA5A5;
+    }
+
+    /* LISTA DE QUESTÕES */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .question-card {
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .question-card:hover {
+      border-color: var(--glass-border-strong);
+    }
+
+    .question-card.selected-in-list {
+      border-color: var(--glacier-accent);
+      box-shadow: 0 0 0 2px rgba(44, 82, 120, 0.2);
+    }
+
+    .unclassified-item {
+      background: var(--glass-strong);
+      border: 1px dashed var(--glacier-accent);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .unclassified-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .unclassified-badges,
+    .unclassified-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ice-tint);
+      border: 1px solid var(--glass-border);
+      color: var(--slate-deep);
+    }
+
+    .badge-alpine {
+      background: var(--slate-deep);
+      color: #FFFFFF;
+      border: none;
+    }
+
+    .badge-sky {
+      background: #DCE8F5;
+      border-color: #B4CCE4;
+      color: #1D3B58;
+    }
+
+    .badge-pending {
+      background: #DCE8F5;
+      border: 1px solid #93B8DB;
+      color: var(--slate-deep);
+    }
+
+    .q-statement {
+      white-space: pre-wrap;
+      line-height: 1.62;
+      font-size: 0.96rem;
+      color: var(--slate-deep);
+      margin-bottom: 14px;
+    }
+
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 12px;
+    }
+
+    .q-actions-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .q-answer-box {
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: var(--ice-mist);
+      border: 1px solid var(--glass-border-strong);
+      white-space: pre-wrap;
+      font-size: 0.92rem;
+      color: var(--slate-deep);
+      display: none;
+    }
+
+    .q-answer-box.open {
+      display: block;
+    }
+
+    /* AULAS E QUEM SOMOS */
+    .centered-info-box {
+      text-align: center;
+      padding: 54px 22px;
+    }
+
+    .centered-info-box svg {
+      width: 44px;
+      height: 44px;
+      fill: var(--slate-deep);
+      margin-bottom: 12px;
+    }
+
+    /* LISTAS SALVAS E MONTAGEM */
+    .saved-lists-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .saved-list-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .selected-item-row {
       display: flex;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--ice-mist);
+      border: 1px solid var(--glass-border);
+      margin-bottom: 8px;
     }
 
-    .jeep-fab:hover {
-      transform: translateY(-3px) scale(1.04);
-      border-color: #0284c7;
-      box-shadow: 0 16px 32px -6px rgba(2, 132, 199, 0.28);
+    .selected-item-controls {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    .jeep-tooltip {
+    /* MODAL */
+    .modal-backdrop {
       position: fixed;
-      left: 92px;
-      bottom: 34px;
-      z-index: 44;
-      background: rgba(15, 23, 42, 0.88);
-      color: #f8fafc;
-      font-size: 0.78rem;
+      inset: 0;
+      background: rgba(18, 29, 41, 0.56);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #F7FAFD;
+      border: 1px solid var(--glass-border-strong);
+      box-shadow: var(--shadow-elevated);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+    }
+
+    .modal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--glass-border);
+      padding-bottom: 12px;
+    }
+
+    .modal-tab {
+      background: #E8EFF6;
+      color: var(--slate-deep);
+      border: 1px solid var(--glass-border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
       font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 9999px;
-      pointer-events: none;
+      font-size: 0.88rem;
+    }
+
+    .modal-tab.active {
+      background: var(--slate-deep);
+      color: #FFFFFF;
+      border-color: var(--slate-deep);
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* TOAST FEEDBACK */
+    .toast-banner {
+      position: fixed;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--slate-deep);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: var(--shadow-elevated);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.89rem;
+      font-weight: 600;
       opacity: 0;
-      transform: translateX(-6px);
-      transition: all 0.2s ease;
-      white-space: nowrap;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 300;
     }
 
-    .jeep-fab:hover + .jeep-tooltip {
+    .toast-banner.show {
       opacity: 1;
-      transform: translateX(0);
+      transform: translateX(-50%) translateY(0);
     }
 
-    /* Custom scrollbar suave */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: rgba(241, 245, 249, 0.6); }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-
+    /* PRINT / PDF */
     @media print {
-      body * { visibility: hidden; }
-      #printArea, #printArea * { visibility: visible; }
+      body {
+        background: #fff !important;
+        background-image: none !important;
+        color: #000 !important;
+        padding: 0 !important;
+      }
+      .top-nav-bar,
+      .main-container,
+      .jeep-add-btn,
+      .quem-somos-btn,
+      .modal-backdrop,
+      .toast-banner,
+      .no-print {
+        display: none !important;
+      }
       #printArea {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        background: #ffffff !important;
-        color: #000000 !important;
-        padding: 20px;
+        display: block !important;
+        color: #000 !important;
+      }
+    }
+
+    #printArea {
+      display: none;
+    }
+
+    @media (max-width: 720px) {
+      .top-nav-bar {
+        padding: 18px 16px 10px;
+      }
+      .top-topics {
+        gap: 14px;
+      }
+      .topic-nav-btn {
+        font-size: 0.88rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Fundo de Montanha Nevada Claro -->
-  <div class="mountain-backdrop"></div>
-  <svg class="mountain-svg-layer" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="farPeak" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
-        <stop offset="55%" stop-color="#dbeafe" stop-opacity="0.72"/>
-        <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.35"/>
-      </linearGradient>
-      <linearGradient id="midPeak" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
-        <stop offset="48%" stop-color="#e2e8f0" stop-opacity="0.78"/>
-        <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.30"/>
-      </linearGradient>
-      <linearGradient id="shadowSlope" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.32"/>
-        <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.10"/>
-      </linearGradient>
-      <linearGradient id="snowMist" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#f8fafc" stop-opacity="0"/>
-        <stop offset="65%" stop-color="#f8fafc" stop-opacity="0.88"/>
-        <stop offset="100%" stop-color="#f8fafc" stop-opacity="1"/>
-      </linearGradient>
-    </defs>
+  <!-- TOPO INTEGRADO À IMAGEM DE MONTANHA NEVADA (SEM BARRA DE COR DIFERENTE) -->
+  <header class="top-nav-bar">
+    <button type="button" class="brand-link" onclick="returnToLanding()" title="Início — Escalada Matemática">
+      <svg class="brand-peaks-svg" viewBox="0 0 88 58" aria-hidden="true">
+        <polygon points="4,54 24,20 44,54" fill="#8EA6BE" />
+        <polygon points="24,20 18,31 23,33 26,28 30,33" fill="#EEF4FA" />
+        <polygon points="24,54 51,6 82,54" fill="#2A3E52" />
+        <polygon points="51,6 41,24 47,27 51,21 56,27 61,23" fill="#F4F8FC" />
+      </svg>
+      <span class="brand-wordmark">
+        <span class="brand-wordmark-top">ESCALADA</span>
+        <span class="brand-wordmark-bottom">MATEMÁTICA</span>
+      </span>
+    </button>
 
-    <!-- Cordilheira distante -->
-    <polygon points="-40,680 210,360 430,540 690,270 960,510 1210,330 1500,640 1500,900 -40,900" fill="url(#farPeak)"/>
-    <polygon points="690,270 765,450 960,510" fill="url(#shadowSlope)"/>
-    <polygon points="210,360 280,500 430,540" fill="url(#shadowSlope)"/>
-
-    <!-- Picos principais nevados -->
-    <polygon points="-60,760 160,460 350,620 560,340 810,610 1070,380 1320,590 1510,470 1510,900 -60,900" fill="url(#midPeak)"/>
-    <!-- Faces sombreadas dos picos para relevo alpino -->
-    <polygon points="560,340 645,525 810,610" fill="url(#shadowSlope)"/>
-    <polygon points="1070,380 1165,530 1320,590" fill="url(#shadowSlope)"/>
-    <polygon points="160,460 235,595 350,620" fill="url(#shadowSlope)"/>
-
-    <!-- Névoa suave na base -->
-    <rect x="0" y="540" width="1440" height="360" fill="url(#snowMist)"/>
-  </svg>
-
-  <!-- Cabeçalho Principal -->
-  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-4">
-    <div class="flex flex-col items-center text-center">
-      <!-- Emblema minimalista de pico nevado -->
-      <div class="mb-2 inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white/90 border border-slate-200/90 shadow-sm">
-        <svg class="w-7 h-7 text-sky-700" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 25L13 8l6 10 4-6 6 13H3z"/>
-          <path d="M10.2 12.8L13 15l2.6-2.2"/>
-          <path d="M20.8 14.8L23 16.5l2.1-1.7"/>
+    <!-- 3 TÓPICOS LÁ EM CIMA COM SILHUETAS NO MESMO ESTILO -->
+    <nav class="top-topics" aria-label="Navegação Principal">
+      <button type="button" class="topic-nav-btn" data-view="banco" onclick="openView('banco')">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 4a3 3 0 0 1 6 0v1h1.5A2.5 2.5 0 0 1 19 7.5v11A2.5 2.5 0 0 1 16.5 21h-9A2.5 2.5 0 0 1 5 18.5v-11A2.5 2.5 0 0 1 7.5 5H9V4zm2 0v1h2V4a1 1 0 0 0-2 0zm-3 6v2h8v-2H8zm0 4v4h8v-4H8z"/>
         </svg>
+        <span>Banco de Questões</span>
+      </button>
+
+      <button type="button" class="topic-nav-btn" data-view="vestibulares" onclick="openView('vestibulares')">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M13.5 5 6 19h16L13.5 5zm-6 5L2 19h5.2l3.1-5.6L7.5 10z"/>
+        </svg>
+        <span>Vestibulares e Simulados</span>
+      </button>
+
+      <button type="button" class="topic-nav-btn" data-view="aulas" onclick="openView('aulas')">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14.7 3.3c-3.1.2-6.1 1.6-8.4 3.9l1.4 1.4c1.6-1.5 3.6-2.5 5.8-2.9l1.8 1.8-9.9 9.9 1.8 1.8 9.9-9.9 1.8 1.8c.5.5 1.3.5 1.8 0l.7-.7c.5-.5.5-1.3 0-1.8l-5.2-5.2c-.4-.3-.9-.4-1.5-.1z"/>
+        </svg>
+        <span>Aulas</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- CONTEÚDO (ABRE QUANDO CLICAR EM UM DOS TÓPICOS) -->
+  <main class="main-container">
+
+    <!-- 1. BANCO DE QUESTÕES + FILTROS + LISTAS + QUESTÕES PENDENTES NO FINAL -->
+    <section id="view-banco" class="view-section">
+      <!-- FILTROS DO BANCO DE QUESTÕES -->
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Filtros do Banco de Questões</h2>
+            <p class="muted" id="bancoCounterText">0 questões classificadas</p>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="clearBancoFilters()">Limpar filtros</button>
+        </div>
+
+        <div class="filters-grid">
+          <div>
+            <label for="filterSearch">Palavra-chave</label>
+            <input type="text" id="filterSearch" placeholder="Buscar no enunciado..." oninput="renderBancoQuestions()" />
+          </div>
+          <div>
+            <label for="filterVestibular">Vestibular / Fonte</label>
+            <select id="filterVestibular" onchange="renderBancoQuestions()">
+              <option value="">Todos os vestibulares</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterType">Tipo de Questão</label>
+            <select id="filterType" onchange="onFilterTypeChange()">
+              <option value="">Todos os tipos</option>
+              <option value="Numérica">Numérica</option>
+              <option value="Múltipla escolha">Múltipla escolha</option>
+              <option value="Discursiva">Discursiva</option>
+              <option value="Verdadeiro ou falso">Verdadeiro ou falso</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterDifficulty">Dificuldade (apenas Numérica)</label>
+            <select id="filterDifficulty" onchange="renderBancoQuestions()">
+              <option value="">Todas</option>
+              <option value="Fácil">Fácil</option>
+              <option value="Média">Média</option>
+              <option value="Difícil">Difícil</option>
+            </select>
+          </div>
+        </div>
       </div>
 
-      <h1 class="brand-font text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-widest">
-        ESCALADA MATEMÁTICA
-      </h1>
-      <p class="mt-1 text-xs sm:text-sm text-slate-500 font-medium tracking-wide">
-        Acampamento base para questões, vestibulares e listas de treino
-      </p>
+      <!-- QUESTÕES CLASSIFICADAS DISPONÍVEIS -->
+      <div class="card">
+        <div class="section-header">
+          <h3 class="section-title">Questões Disponíveis</h3>
+          <span class="muted" id="filteredCountLabel">0 exibidas</span>
+        </div>
+        <div id="bancoQuestionsList" class="questions-list"></div>
+      </div>
 
-      <!-- Barra de Navegação Principal (4 Botões) -->
-      <nav class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 w-full max-w-4xl">
-        <!-- 1. Banco de Questões (Mochila de Escalada) -->
-        <button id="nav-banco" onclick="openView('banco')" class="nav-btn active rounded-2xl px-4 py-3.5 flex items-center gap-3 text-left">
-          <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200/80 flex items-center justify-center shrink-0 text-sky-700">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 6V5a3 3 0 0 1 6 0v1"/>
-              <path d="M5 10a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-9z"/>
-              <path d="M8 14h8"/>
-              <path d="M9 14v3"/>
-              <path d="M15 14v3"/>
-              <path d="M5 13H3.5A1.5 1.5 0 0 0 2 14.5v3A1.5 1.5 0 0 0 3.5 19H5"/>
-              <path d="M19 13h1.5a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5H19"/>
-            </svg>
+      <!-- MONTADOR DE LISTAS E DOWNLOAD PDF / WORD -->
+      <div class="card" id="listBuilderCard">
+        <div class="section-header">
+          <div>
+            <h3 class="section-title">Listas de Exercícios &amp; Exportação</h3>
+            <p class="muted">Selecione questões classificadas acima para montar, salvar e baixar suas listas em PDF ou Word.</p>
           </div>
-          <div class="min-w-0">
-            <div class="text-sm font-bold text-slate-800 truncate">Banco de Questões</div>
-            <div class="text-[11px] text-slate-500 truncate">Acervo e filtros</div>
+          <button type="button" class="btn btn-sm" onclick="createNewWorkingList()">+ Nova Lista em Branco</button>
+        </div>
+
+        <div id="savedListsBar" class="saved-lists-bar"></div>
+
+        <div class="filters-grid" style="margin-bottom: 14px;">
+          <div>
+            <label for="listTitleInput">Título da Lista</label>
+            <input type="text" id="listTitleInput" placeholder="Ex.: Lista 01 - Treino de Altitude" />
           </div>
+          <div>
+            <label for="listCommentInput">Comentário / Instruções da Lista</label>
+            <input type="text" id="listCommentInput" placeholder="Ex.: Resolver sem calculadora. Entrega sexta-feira." />
+          </div>
+        </div>
+
+        <div id="selectedListItems" style="margin-bottom: 14px;"></div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+          <label style="display: inline-flex; align-items: center; gap: 8px; margin: 0; cursor: pointer;">
+            <input type="checkbox" id="includeAnswersExport" checked />
+            <span>Incluir gabarito / resolução ao final do arquivo</span>
+          </label>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" class="btn" onclick="saveCurrentList()">💾 Salvar Lista</button>
+            <button type="button" class="btn" onclick="exportListWord()">📄 Baixar Word (.doc)</button>
+            <button type="button" class="btn btn-primary" onclick="exportListPDF()">🖨️ Gerar / Baixar PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUESTÕES PENDENTES NO FINAL DO BANCO DE QUESTÕES (ABRE AO CLICAR) -->
+      <div class="card unclassified-card" id="unclassifiedCard">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+          <button type="button" class="btn btn-primary" onclick="togglePendingQuestionsPanel()">
+            ⏳ Questões Pendentes (<span id="unclassifiedCountBadge">0</span>)
+          </button>
+          <span class="muted">Clique para abrir ou recolher as questões importadas de PDF ainda não classificadas.</span>
+        </div>
+
+        <div id="pendingQuestionsPanel" class="pending-panel">
+          <div id="unclassifiedQuestionsList" class="questions-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VESTIBULARES E SIMULADOS (FILTROS: VESTIBULAR, ANO E TIPO) -->
+    <section id="view-vestibulares" class="view-section">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Vestibulares e Simulados</h2>
+            <p class="muted" id="vestCounterText">Filtre por vestibular, ano e tipo (Discursiva ou Objetiva)</p>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="clearVestibularFilters()">Limpar filtros</button>
+        </div>
+
+        <div class="filters-grid" style="margin-bottom: 18px;">
+          <div>
+            <label for="filterVestExam">Vestibular</label>
+            <select id="filterVestExam" onchange="renderVestibularesView()">
+              <option value="">Todos os vestibulares</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterVestYear">Ano</label>
+            <select id="filterVestYear" onchange="renderVestibularesView()">
+              <option value="">Todos os anos</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterVestCategory">Tipo</label>
+            <select id="filterVestCategory" onchange="renderVestibularesView()">
+              <option value="">Todos os tipos</option>
+              <option value="Objetiva">Objetiva</option>
+              <option value="Discursiva">Discursiva</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="vestibularQuestionsList" class="questions-list"></div>
+      </div>
+    </section>
+
+    <!-- 3. AULAS -->
+    <section id="view-aulas" class="view-section">
+      <div class="card centered-info-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14.7 3.3c-3.1.2-6.1 1.6-8.4 3.9l1.4 1.4c1.6-1.5 3.6-2.5 5.8-2.9l1.8 1.8-9.9 9.9 1.8 1.8 9.9-9.9 1.8 1.8c.5.5 1.3.5 1.8 0l.7-.7c.5-.5.5-1.3 0-1.8l-5.2-5.2c-.4-.3-.9-.4-1.5-.1z"/>
+        </svg>
+        <h2 class="section-title" style="margin-bottom: 8px;">Aulas em Preparação</h2>
+        <p class="muted">A trilha de aulas de Matemática está sendo preparada para as próximas subidas.</p>
+      </div>
+    </section>
+
+    <!-- 4. QUEM SOMOS (LIMPO, SEM CONTADOR DE PENDENTES) -->
+    <section id="view-quem-somos" class="view-section">
+      <div class="card centered-info-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/>
+        </svg>
+        <h2 class="section-title" style="margin-bottom: 10px;">Quem Somos</h2>
+        <p class="muted" style="max-width: 620px; margin: 0 auto;">
+          O <strong>Escalada Matemática</strong> nasceu para organizar a jornada de estudo em Matemática do acampamento base até o topo das provas — reunindo questões, simulados e listas personalizadas em um só lugar.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CANTO INFERIOR ESQUERDO: PEQUENO JIPE EM SILHUETA PARA ADICIONAR QUESTÃO (SEM LEGENDA E SEM CONTORNO BRANCO) -->
+  <button type="button" class="jeep-add-btn" onclick="openAddModal()" aria-label="Adicionar Questão">
+    <svg viewBox="0 0 64 38" aria-hidden="true">
+      <path d="M14 6h24l5 10h11c2.2 0 4 1.8 4 4v7h-4.2a7 7 0 0 0-13.6 0H23.8a7 7 0 0 0-13.6 0H6v-9c0-1.1.9-2 2-2h3l3-10zm4 3-2 7h9V9h-7zm12 0v7h9l-3-7h-6zM17 24a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm30 0a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM3 16h2v9H3z"/>
+    </svg>
+  </button>
+
+  <!-- CANTO INFERIOR DIREITO: BONEQUINHO EM SILHUETA + QUEM SOMOS (SEM CONTORNO BRANCO) -->
+  <button type="button" class="quem-somos-btn" data-view="quem-somos" onclick="openView('quem-somos')">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/>
+    </svg>
+    <span>Quem Somos</span>
+  </button>
+
+  <!-- ÁREA OCULTA PARA IMPRESSÃO / PDF -->
+  <div id="printArea"></div>
+
+  <!-- TOAST DE CONFIRMAÇÃO -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- MODAL DE ADICIONAR / CLASSIFICAR QUESTÃO / IMPORTAR PDF & JSON -->
+  <div id="addModalBackdrop" class="modal-backdrop" onclick="if(event.target === this) closeAddModal()">
+    <div class="modal-box">
+      <div class="section-header">
+        <h2 class="section-title" id="modalMainTitle">Gerenciar Questões &amp; Arquivos</h2>
+        <button type="button" class="btn btn-sm" onclick="closeAddModal()">✕ Fechar</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab active" data-tab="tab-single" onclick="switchModalTab('tab-single')">
+          + Nova / Classificar Questão
         </button>
-
-        <!-- 2. Vestibulares e Simulados (Montanha) -->
-        <button id="nav-vestibulares" onclick="openView('vestibulares')" class="nav-btn rounded-2xl px-4 py-3.5 flex items-center gap-3 text-left">
-          <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200/80 flex items-center justify-center shrink-0 text-slate-700">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
-              <path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/>
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <div class="text-sm font-bold text-slate-800 truncate">Vestibulares e Simulados</div>
-            <div class="text-[11px] text-slate-500 truncate">Provas por banca e ano</div>
-          </div>
+        <button type="button" class="modal-tab" data-tab="tab-import" onclick="switchModalTab('tab-import')">
+          📄 Importar PDF / JSON
         </button>
+      </div>
 
-        <!-- 3. Aulas e Listas (
+      <!-- ABA 1: CADASTRO INDIVIDUAL / CLASSIFICAÇÃO -->
+      <div id="tab-single" class="tab-pane active">
+        <form id="questionForm" onsubmit="handleSaveQuestion(event)">
+          <input type="hidden" id="editingQuestionId" value="" />
+          <input type="hidden" id="classifyingUnclassifiedId" value="" />
+
+          <div class="filters-grid" style="margin-bottom: 12px;">
+            <div>
+              <label for="qSourceInput">Vestibular / Fonte</label>
+              <input type="text" id="qSourceInput" list="sourcesDatalist" placeholder="Ex.: ENEM, FUVEST, Autorais..." />
+              <datalist id="sourcesDatalist">
+                <option value="Autorais"></option>
+                <option value="ENEM"></option>
+                <option value="FUVEST"></option>
+                <option value="UNICAMP"></option>
+                <option value="UNESP"></option>
+                <option value="ITA"></option>
+                <option value="IME"></option>
+                <option value="UERJ"></option>
+              </datalist>
+              <div style="margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px;">
+                <button type="button" class="btn btn-sm" onclick="document.getElementById('qSourceInput').value='Autorais'">
+                  Autorais
+                </button>
+                <button type="button" class="btn btn-sm" onclick="document.getElementById('qSourceInput').value='ENEM'">
+                  ENEM
+                </button>
+                <button type="button" class="btn btn-sm" onclick="document.getElementById('qSourceInput').value='FUVEST'">
+                  FUVEST
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="qYearInput">Ano (opcional)</label>
+              <input type="text" id="qYearInput" placeholder="Ex.: 2024" maxlength="4" />
+            </div>
+
+            <div>
+              <label for="qTypeSelect">Tipo de Questão *</label>
+              <select id="qTypeSelect" required onchange="onFormQuestionTypeChange()">
+                <option value="Numérica">Numérica</option>
+                <option value="Múltipla escolha" selected>Múltipla escolha</option>
+                <option value="Discursiva">Discursiva</option>
+                <option value="Verdadeiro ou falso">Verdadeiro ou falso</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="qDifficultySelect">Dificuldade</label>
+              <select id="qDifficultySelect" disabled>
+                <option value="">Não se aplica</option>
+                <option value="Fácil">Fácil</option>
+                <option value="Média">Média</option>
+                <option value="Difícil">Difícil</option>
+              </select>
+              <p class="field-hint" id="difficultyHintText">Fácil, Média ou Difícil é habilitado apenas para questões Numéricas.</p>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <label for="qStatementInput">Enunciado completo (com alternativas juntas) *</label>
+            <textarea id="qStatementInput" required placeholder="Cole ou escreva aqui o enunciado completo de Matemática..."></textarea>
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <label for="qAnswerInput">Gabarito / Resolução (opcional)</label>
+            <textarea id="qAnswerInput" style="min-height: 80px;" placeholder="Ex.: Gabarito: C. Resolução passo a passo..."></textarea>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="button" class="btn" onclick="resetQuestionForm()">Limpar</button>
+            <button type="submit" class="btn btn-primary" id="saveQuestionBtn">Salvar Questão</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ABA 2: IMPORTAR PDF / JSON & BACKUP -->
+      <div id="tab-import" class="tab-pane">
+        <p class="muted" style="margin-bottom: 14px;">
+          <strong>Importar PDF:</strong> envie o arquivo <code>.pdf</code> direto. As questões extraídas entram automaticamente em <strong>Questões Pendentes</strong> no final do Banco de Questões.<br />
+          <strong>Backup &amp; JSON:</strong> exporte seu backup completo em <code>.json</code> ou importe arquivos/lotes JSON sem apagar o que já existe.
+        </p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+          <label class="btn btn-primary" style="margin: 0; cursor: pointer;">
+            📕 Enviar PDF para Questões Pendentes
+            <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" style="display: none;" onchange="handlePdfFileUpload(event)" />
+          </label>
+          <button type="button" class="btn" onclick="exportFullBackup()">⬇️ Exportar Backup (.json)</button>
+          <label class="btn" style="margin: 0; cursor: pointer;">
+            📂 Carregar Backup (.json)
+            <input type="file" accept=".json,application/json" style="display: none;" onchange="handleBackupFileUpload(event)" />
+          </label>
+        </div>
+
+        <p class="muted" id="pdfStatusText" style="margin-bottom: 10px;"></p>
+
+        <hr style="border: none; border-top: 1px solid var(--glass-border); margin: 18px 0;" />
+
+        <!-- SINCRONIZAÇÃO ONLINE ENTRE DISPOSITIVOS (GITHUB PAGES / NUVEM) -->
+        <div style="margin-bottom: 18px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+            <label for="cloudConfigTextarea" style="margin: 0;">☁️ Sincronização Online (Nuvem entre dispositivos)</label>
+            <span class="badge" id="cloudSyncStatusBadge">Modo Local</span>
+          </div>
+          <p class="muted" style="margin-bottom: 8px;">
+            Para sincronizar questões, pendentes e listas em tempo real no seu site no ar (GitHub Pages), cole abaixo a configuração JSON do seu projeto na nuvem e clique em <strong>Conectar Nuvem</strong>:
+          </p>
+          <textarea id="cloudConfigTextarea" style="min-height: 76px; font-family: monospace; font-size: 0.82rem;" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+          <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 8px;">
+            <button type="button" class="btn btn-sm" onclick="disconnectCloudSync()">Desconectar</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="connectManualCloudConfig()">☁️ Conectar Nuvem</button>
+          </div>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--glass-border); margin: 18px 0;" />
+
+        <label for="bulkJsonTextarea">Ou cole JSON de Questões em Massa</label>
+        <textarea id="bulkJsonTextarea" placeholder='Cole aqui o JSON das questões...'></textarea>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px;">
+          <button type="button" class="btn btn-primary" onclick="importBulkJsonText()">📥 Importar JSON Colado</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const STORAGE_KEY = 'escalada_matematica_preview_v2';
+    const CLOUD_CFG_STORAGE_KEY = 'escalada_matematica_cloud_cfg_v1';
+
+    if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    function uid(prefix = 'id') {
+      return prefix + '_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36);
+    }
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = text;
+      return node;
+    }
+
+    function clearElement(node) {
+      while (node.firstChild) {
+        node.removeChild(node.firstChild);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      if (!banner) return;
+      banner.textContent = msg;
+      banner.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        banner.classList.remove('show');
+      }, 2800);
+    }
+
+    let state = {
+      questions: [],
+      unclassifiedQuestions: [],
+      lists: [],
+      workingList: {
+        id: null,
+        title: '',
+        comment: '',
+        questionIds: []
+      },
+      activeView: null,
+      selectedVestibular: null,
+      pendingPanelOpen: false,
+      updatedAt: 0
+    };
+
+    let cloudDb = null;
+    let cloudUser = null;
+    let cloudAppId = typeof __app_id !== 'undefined' ? __app_id : 'escalada-matematica-web';
+    let unsubscribeCloud = null;
+    let isApplyingRemoteUpdate = false;
+
+    function buildInitialSampleData() {
+      return {
+        questions: [
+          {
+            id: 'sample_q1',
+            source: 'ENEM',
+            year: '2023',
+            questionType: 'Múltipla escolha',
+            difficulty: '',
+            statement: 'Uma trilha de montanha possui 12 km de extensão. Um escalador percorre 1/3 do trajeto na primeira hora e metade do restante na segunda hora. Quantos quilômetros ainda faltam para ele atingir o cume?\n\nA) 2 km\nB) 4 km\nC) 6 km\nD) 8 km\nE) 10 km',
+            answer: 'Gabarito: B (4 km)\nResolução: Na 1ª hora percorre 12/3 = 4 km (restam 8 km). Na 2ª hora percorre metade de 8 km = 4 km. Faltam 8 - 4 = 4 km.',
+            createdAt: Date.now() - 3000
+          },
+          {
+            id: 'sample_q2',
+            source: 'FUVEST',
+            year: '2024',
+            questionType: 'Discursiva',
+            difficulty: '',
+            statement: 'Determine os valores reais de x para os quais a função f(x) = x² - 5x + 6 assume valores estritamente negativos.',
+            answer: 'Raízes: x = 2 e x = 3. Como a parábola tem concavidade voltada para cima, f(x) < 0 para 2 < x < 3.',
+            createdAt: Date.now() - 2000
+          },
+          {
+            id: 'sample_q3',
+            source: 'Autorais',
+            year: '2024',
+            questionType: 'Numérica',
+            difficulty: 'Média',
+            statement: 'Calcule o valor inteiro positivo de n tal que a soma dos n primeiros termos da progressão aritmética (3, 7, 11, ...) seja igual a 210.',
+            answer: 'Resposta: 10\nResolução: S_n = [2·3 + (n - 1)·4]·n / 2 = 210 => (4n + 2)n = 420 => 2n² + n - 210 = 0 => n = 10.',
+            createdAt: Date.now() - 1000
+          }
+        ],
+        unclassifiedQuestions: [
+          {
+            id: 'sample_pending_1',
+            pdfName: 'Simulado_Altitude_2024.pdf',
+            statement: 'Questão 14 — Se log₂(x) + log₂(x - 2) = 3, determine o valor real de x que satisfaz a equação.\nA) 2   B) 3   C) 4   D) 6   E) 8',
+            answer: '',
+            createdAt: Date.now()
+          }
+        ],
+        lists: []
+      };
+    }
+
+    function setCloudStatusBadge(text, connected) {
+      const badge = document.getElementById('cloudSyncStatusBadge');
+      if (!badge) return;
+      badge.textContent = text;
+      badge.className = connected ? 'badge badge-alpine' : 'badge';
+    }
+
+    function getCloudDocRef() {
+      if (!cloudDb || !cloudUser) return null;
+      return doc(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'escalada_sync', 'banco_principal');
+    }
+
+    async function pushStateToCloud() {
+      if (!cloudDb || !cloudUser || isApplyingRemoteUpdate) return;
+      const ref = getCloudDocRef();
+      if (!ref) return;
+      try {
+        await setDoc(ref, {
+          questionsJson: JSON.stringify(state.questions || []),
+          unclassifiedJson: JSON.stringify(state.unclassifiedQuestions || []),
+          listsJson: JSON.stringify(state.lists || []),
+          workingListJson: JSON.stringify(state.workingList || { id: null, title: '', comment: '', questionIds: [] }),
+          updatedAt: state.updatedAt || Date.now(),
+          updatedBy: cloudUser.uid
+        });
+      } catch (err) {
+        console.error('Erro ao sincronizar na nuvem:', err);
+      }
+    }
+
+    function refreshActiveViewsAfterSync() {
+      if (state.activeView === 'banco') {
+        populateFilterVestibulares();
+        renderUnclassifiedQuestions();
+        renderBancoQuestions();
+        renderSavedListsBar();
+        renderWorkingList();
+      } else if (state.activeView === 'vestibulares') {
+        renderVestibularesView();
+      }
+    }
+
+    async function initCloudSync(rawConfigObj) {
+      if (!rawConfigObj || !rawConfigObj.apiKey || !rawConfigObj.projectId) return;
+      try {
+        if (unsubscribeCloud) {
+          unsubscribeCloud();
+          unsubscribeCloud = null;
+        }
+        for (const existingApp of getApps()) {
+          await deleteApp(existingApp);
+        }
+
+        const app = initializeApp(rawConfigObj);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        if (!auth.currentUser) return;
+
+        cloudDb = db;
+        cloudUser = auth.currentUser;
+        setCloudStatusBadge('☁️ Sincronizado Online', true);
+
+        const ref = getCloudDocRef();
+        let initialCheckDone = false;
+
+        unsubscribeCloud = onSnapshot(
+          ref,
+          (snap) => {
+            if (!snap.exists()) {
+              if (!initialCheckDone) {
+                initialCheckDone = true;
+                pushStateToCloud();
+              }
+              return;
+            }
+            initialCheckDone = true;
+            const data = snap.data() || {};
+            const remoteUpdatedAt = Number(data.updatedAt || 0);
+
+            if (remoteUpdatedAt > (state.updatedAt || 0)) {
+              isApplyingRemoteUpdate = true;
+              try {
+                if (typeof data.questionsJson === 'string') {
+                  state.questions = JSON.parse(data.questionsJson);
+                }
+                if (typeof data.unclassifiedJson === 'string') {
+                  state.unclassifiedQuestions = JSON.parse(data.unclassifiedJson);
+                }
+                if (typeof data.listsJson === 'string') {
+                  state.lists = JSON.parse(data.listsJson);
+                }
+                if (typeof data.workingListJson === 'string') {
+                  state.workingList = JSON.parse(data.workingListJson);
+                }
+                state.updatedAt = remoteUpdatedAt;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                  questions: state.questions,
+                  unclassifiedQuestions: state.unclassifiedQuestions,
+                  lists: state.lists,
+                  workingList: state.workingList,
+                  updatedAt: state.updatedAt
+                }));
+                refreshActiveViewsAfterSync();
+              } finally {
+                isApplyingRemoteUpdate = false;
+              }
+            } else if ((state.updatedAt || 0) > remoteUpdatedAt) {
+              pushStateToCloud();
+            }
+          },
+          (err) => {
+            console.error('Erro no listener em tempo real:', err);
+            setCloudStatusBadge('⚠️ Erro de Sincronização', false);
+          }
+        );
+      } catch (err) {
+        console.error('Falha ao conectar sincronização:', err);
+        setCloudStatusBadge('⚠️ Falha na Conexão', false);
+        showToast('Não foi possível conectar à nuvem. Verifique a configuração.');
+      }
+    }
+
+    function parseFlexibleConfig(rawText) {
+      const cleaned = rawText
+        .trim()
+        .replace(/^(const|let|var)\s+\w+\s*=\s*/, '')
+        .replace(/;+\s*$/, '');
+      try {
+        return JSON.parse(cleaned);
+      } catch (_) {
+        const keyPattern = new RegExp('([{,]\\s*)([a-zA-Z0-9_]+)\\s*\\u003a', 'g');
+        const quotedKeys = cleaned.replace(keyPattern, '$1"$2":');
+        return JSON.parse(quotedKeys);
+      }
+    }
+
+    async function connectManualCloudConfig() {
+      const raw = document.getElementById('cloudConfigTextarea').value.trim();
+      if (!raw) {
+        showToast('Cole a configuração do projeto antes de conectar.');
+        return;
+      }
+      try {
+        const parsed = parseFlexibleConfig(raw);
+        if (!parsed.apiKey || !parsed.projectId) {
+          showToast('Configuração incompleta: precisa de apiKey e projectId.');
+          return;
+        }
+        localStorage.setItem(CLOUD_CFG_STORAGE_KEY, JSON.stringify(parsed));
+        await initCloudSync(parsed);
+        showToast('Sincronização online ativada!');
+      } catch (e) {
+        showToast('Formato inválido. Cole o objeto de configuração válido.');
+      }
+    }
+
+    async function disconnectCloudSync() {
+      if (unsubscribeCloud) {
+        unsubscribeCloud();
+        unsubscribeCloud = null;
+      }
+      cloudDb = null;
+      cloudUser = null;
+      localStorage.removeItem(CLOUD_CFG_STORAGE_KEY);
+      const area = document.getElementById('cloudConfigTextarea');
+      if (area) area.value = '';
+      setCloudStatusBadge('Modo Local', false);
+      showToast('Sincronização desconectada.');
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed.questions)) {
+            state.questions = parsed.questions.map(q => {
+              if ((q.source || '').trim().toLowerCase() === 'vozes na minha cabeça') {
+                return Object.assign({}, q, { source: 'Autorais' });
+              }
+              return q;
+            });
+          }
+          if (Array.isArray(parsed.unclassifiedQuestions)) state.unclassifiedQuestions = parsed.unclassifiedQuestions;
+          if (Array.isArray(parsed.lists)) state.lists = parsed.lists;
+          if (parsed.workingList) state.workingList = parsed.workingList;
+          if (parsed.updatedAt) state.updatedAt = Number(parsed.updatedAt) || 0;
+        } else {
+          const sample = buildInitialSampleData();
+          state.questions = sample.questions;
+          state.unclassifiedQuestions = sample.unclassifiedQuestions;
+          state.lists = sample.lists;
+          state.updatedAt = 1;
+          saveState(false);
+        }
+      } catch (e) {
+        console.error('Erro ao ler dados locais:', e);
+      }
+      onFormQuestionTypeChange();
+
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const envCfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+          initCloudSync(envCfg);
+        } else {
+          const savedCloudCfg = localStorage.getItem(CLOUD_CFG_STORAGE_KEY);
+          if (savedCloudCfg) {
+            const parsedCfg = JSON.parse(savedCloudCfg);
+            const area = document.getElementById('cloudConfigTextarea');
+            if (area) area.value = JSON.stringify(parsedCfg, null, 2);
+            initCloudSync(parsedCfg);
+          }
+        }
+      } catch (e) {
+        console.error('Erro ao iniciar nuvem:', e);
+      }
+    }
+
+    function saveState(syncToCloud = true) {
+      if (!isApplyingRemoteUpdate) {
+        state.updatedAt = Date.now();
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        questions: state.questions,
+        unclassifiedQuestions: state.unclassifiedQuestions,
+        lists: state.lists,
+        workingList: state.workingList,
+        updatedAt: state.updatedAt
+      }));
+      if (syncToCloud && !isApplyingRemoteUpdate) {
+        pushStateToCloud();
+      }
+    }
+
+    /* NAVEGAÇÃO LIMPA: ABRE APENAS QUANDO CLICAR EM UM TÓPICO E VOLTA PARA A TELA DA MONTANHA */
+    function returnToLanding() {
+      state.activeView = null;
+      document.querySelectorAll('.topic-nav-btn, .quem-somos-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+    }
+
+    function openView(viewName) {
+      state.activeView = viewName;
+      document.querySelectorAll('.topic-nav-btn, .quem-somos-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === 'view-' + viewName);
+      });
+
+      if (viewName === 'banco') {
+        populateFilterVestibulares();
+        renderUnclassifiedQuestions();
+        renderBancoQuestions();
+        renderSavedListsBar();
+        renderWorkingList();
+      } else if (viewName === 'vestibulares') {
+        renderVestibularesView();
+      }
+    }
+
+    function addOption(selectEl, value, text) {
+      const opt = document.createElement('option');
+      opt.value = value;
+      opt.textContent = text;
+      selectEl.appendChild(opt);
+    }
+
+    /* QUESTÕES PENDENTES (NO FINAL DO BANCO DE QUESTÕES, ABRE AO CLICAR) */
+    function togglePendingQuestionsPanel() {
+      state.pendingPanelOpen = !state.pendingPanelOpen;
+      const panel = document.getElementById('pendingQuestionsPanel');
+      if (panel) {
+        panel.classList.toggle('open', state.pendingPanelOpen);
+      }
+    }
+
+    function renderUnclassifiedQuestions() {
+      const listEl = document.getElementById('unclassifiedQuestionsList');
+      const badgeEl = document.getElementById('unclassifiedCountBadge');
+      const panelEl = document.getElementById('pendingQuestionsPanel');
+      clearElement(listEl);
+
+      const pending = state.unclassifiedQuestions || [];
+      badgeEl.textContent = String(pending.length);
+      if (panelEl) {
+        panelEl.classList.toggle('open', Boolean(state.pendingPanelOpen));
+      }
+
+      if (!pending.length) {
+        listEl.appendChild(
+          el('p', 'muted', 'Nenhuma questão pendente no momento. Clique no jipe no canto inferior esquerdo > Importar PDF / JSON.')
+        );
+        return;
+      }
+
+      pending.forEach((item, idx) => {
+        const card = el('article', 'unclassified-item');
+
+        const top = el('div', 'unclassified-top');
+        const badges = el('div', 'unclassified-badges');
+        badges.appendChild(el('span', 'badge badge-pending', 'Pendente #' + (idx + 1)));
+        if (item.pdfName) {
+          badges.appendChild(el('span', 'badge', '📕 ' + item.pdfName));
+        }
+        top.appendChild(badges);
+
+        const actions = el('div', 'unclassified-actions');
+        const classifyBtn = el('button', 'btn btn-sm btn-primary', '🏷️ Classificar e Postar');
+        classifyBtn.type = 'button';
+        classifyBtn.onclick = function() { startClassifyUnclassified(item.id); };
+
+        const delBtn = el('button', 'btn btn-sm btn-danger', '🗑️ Descartar');
+        delBtn.type = 'button';
+        delBtn.onclick = function() { deleteUnclassifiedQuestion(item.id); };
+
+        actions.appendChild(classifyBtn);
+        actions.appendChild(delBtn);
+        top.appendChild(actions);
+
+        card.appendChild(top);
+        card.appendChild(el('div', 'q-statement', item.statement));
+        listEl.appendChild(card);
+      });
+    }
+
+    function startClassifyUnclassified(unclassId) {
+      const found = (state.unclassifiedQuestions || []).find(item => item.id === unclassId);
+      if (!found) return;
+      openAddModal();
+      switchModalTab('tab-single');
+      document.getElementById('editingQuestionId').value = '';
+      document.getElementById('classifyingUnclassifiedId').value = found.id;
+      document.getElementById('qSourceInput').value = '';
+      document.getElementById('qYearInput').value = '';
+      document.getElementById('qTypeSelect').value = 'Múltipla escolha';
+      onFormQuestionTypeChange();
+      document.getElementById('qStatementInput').value = found.statement || '';
+      document.getElementById('qAnswerInput').value = found.answer || '';
+      document.getElementById('saveQuestionBtn').textContent = 'Classificar e Postar';
+    }
+
+    function deleteUnclassifiedQuestion(unclassId) {
+      if (!confirm('Descartar esta questão pendente?')) return;
+      state.unclassifiedQuestions = state.unclassifiedQuestions.filter(item => item.id !== unclassId);
+      saveState();
+      renderUnclassifiedQuestions();
+      showToast('Questão pendente removida.');
+    }
+
+    /* FILTROS DO BANCO DE QUESTÕES */
+    function populateFilterVestibulares() {
+      const vestSel = document.getElementById('filterVestibular');
+      const currentVal = vestSel.value;
+      clearElement(vestSel);
+      addOption(vestSel, '', 'Todos os vestibulares');
+
+      const sources = new Set();
+      state.questions.forEach(q => {
+        const src = (q.source || '').trim();
+        if (src) sources.add(src);
+      });
+
+      Array.from(sources)
+        .sort((a, b) => a.localeCompare(b, 'pt-BR'))
+        .forEach(src => addOption(vestSel, src, src));
+
+      if (currentVal && sources.has(currentVal)) {
+        vestSel.value = currentVal;
+      }
+    }
+
+    function onFilterTypeChange() {
+      const typeVal = document.getElementById('filterType').value;
+      const diffSel = document.getElementById('filterDifficulty');
+      if (typeVal && typeVal !== 'Numérica') {
+        diffSel.value = '';
+        diffSel.disabled = true;
+      } else {
+        diffSel.disabled = false;
+      }
+      renderBancoQuestions();
+    }
+
+    function clearBancoFilters() {
+      document.getElementById('filterSearch').value = '';
+      document.getElementById('filterVestibular').value = '';
+      document.getElementById('filterType').value = '';
+      const diffSel = document.getElementById('filterDifficulty');
+      diffSel.value = '';
+      diffSel.disabled = false;
+      renderBancoQuestions();
+    }
+
+    function renderBancoQuestions() {
+      const search = document.getElementById('filterSearch').value.trim().toLowerCase();
+      const vestibular = document.getElementById('filterVestibular').value;
+      const qType = document.getElementById('filterType').value;
+      const diff = document.getElementById('filterDifficulty').value;
+
+      document.getElementById('bancoCounterText').textContent =
+        state.questions.length + (state.questions.length === 1 ? ' questão classificada' : ' questões classificadas');
+
+      const filtered = state.questions.filter(q => {
+        if (vestibular && (q.source || '').trim() !== vestibular) return false;
+        const itemType = q.questionType || 'Múltipla escolha';
+        if (qType && itemType !== qType) return false;
+        if (diff) {
+          if (itemType !== 'Numérica') return false;
+          if (q.difficulty !== diff) return false;
+        }
+        if (search) {
+          const hay = (q.statement + ' ' + (q.source || '') + ' ' + (q.year || '') + ' ' + (q.answer || '')).toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('filteredCountLabel').textContent =
+        filtered.length + (filtered.length === 1 ? ' exibida' : ' exibidas');
+
+      const container = document.getElementById('bancoQuestionsList');
+      clearElement(container);
+
+      if (!filtered.length) {
+        const emptyMsg = el('p', 'muted', 'Nenhuma questão classificada encontrada. Classifique questões pendentes no final da página ou adicione pelo jipe no canto inferior esquerdo.');
+        container.appendChild(emptyMsg);
+        return;
+      }
+
+      filtered.forEach(q => {
+        container.appendChild(createQuestionCardElement(q, true));
+      });
+    }
+
+    function createQuestionCardElement(q, allowListToggle = true) {
+      const inList = state.workingList.questionIds.includes(q.id);
+      const itemType = q.questionType || 'Múltipla escolha';
+
+      const card = el('article', 'question-card' + (inList ? ' selected-in-list' : ''));
+
+      const meta = el('div', 'q-meta');
+      if (q.source) {
+        const sourceLabel = q.year ? ('⛰️ ' + q.source + ' (' + q.year + ')') : ('⛰️ ' + q.source);
+        meta.appendChild(el('span', 'badge badge-alpine', sourceLabel));
+      } else if (q.year) {
+        meta.appendChild(el('span', 'badge badge-alpine', '📅 ' + q.year));
+      }
+      meta.appendChild(el('span', 'badge badge-sky', itemType));
+      if (itemType === 'Numérica' && q.difficulty) {
+        meta.appendChild(el('span', 'badge', 'Dificuldade: ' + q.difficulty));
+      }
+      card.appendChild(meta);
+
+      card.appendChild(el('div', 'q-statement', q.statement));
+
+      const actions = el('div', 'q-actions');
+      const leftActions = el('div', 'q-actions-left');
+
+      let ansBox = null;
+      if (q.answer) {
+        ansBox = el('div', 'q-answer-box', q.answer);
+        const toggleAnsBtn = el('button', 'btn btn-sm', '👁️ Ver Gabarito / Resolução');
+        toggleAnsBtn.type = 'button';
+        toggleAnsBtn.onclick = function() {
+          ansBox.classList.toggle('open');
+        };
+        leftActions.appendChild(toggleAnsBtn);
+      }
+
+      const editBtn = el('button', 'btn btn-sm', '✏️ Editar');
+      editBtn.type = 'button';
+      editBtn.onclick = function() { editQuestion(q.id); };
+      leftActions.appendChild(editBtn);
+
+      const delBtn = el('button', 'btn btn-sm btn-danger', '🗑️ Excluir');
+      delBtn.type = 'button';
+      delBtn.onclick = function() { deleteQuestion(q.id); };
+      leftActions.appendChild(delBtn);
+
+      actions.appendChild(leftActions);
+
+      if (allowListToggle) {
+        const listBtn = el(
+          'button',
+          'btn btn-sm' + (inList ? ' btn-primary' : ''),
+          inList ? '✓ Na Lista' : '+ Adicionar à Lista'
+        );
+        listBtn.type = 'button';
+        listBtn.onclick = function() { toggleQuestionInList(q.id); };
+        actions.appendChild(listBtn);
+      }
+
+      card.appendChild(actions);
+      if (ansBox) card.appendChild(ansBox);
+
+      return card;
+    }
+
+    /* VESTIBULARES E SIMULADOS: FILTROS POR VESTIBULAR, ANO E TIPO (DISCURSIVA OU OBJETIVA) */
+    function isAutoralSource(src) {
+      const normalized = (src || '').trim().toLowerCase();
+      return normalized === 'autorais' || normalized === 'autoral' || normalized === 'vozes na minha cabeça';
+    }
+
+    function getQuestionCategory(q) {
+      const t = (q.questionType || '').trim();
+      return t === 'Discursiva' ? 'Discursiva' : 'Objetiva';
+    }
+
+    function populateVestibularesFilters() {
+      const examSel = document.getElementById('filterVestExam');
+      const yearSel = document.getElementById('filterVestYear');
+      const curExam = examSel.value;
+      const curYear = yearSel.value;
+
+      clearElement(examSel);
+      clearElement(yearSel);
+      addOption(examSel, '', 'Todos os vestibulares');
+      addOption(yearSel, '', 'Todos os anos');
+
+      const exams = new Set();
+      const years = new Set();
+
+      state.questions.forEach(q => {
+        const src = (q.source || '').trim();
+        if (src && !isAutoralSource(src)) exams.add(src);
+        const yr = (q.year || '').trim();
+        if (yr && (!src || !isAutoralSource(src))) years.add(yr);
+      });
+
+      Array.from(exams)
+        .sort((a, b) => a.localeCompare(b, 'pt-BR'))
+        .forEach(name => addOption(examSel, name, name));
+
+      Array.from(years)
+        .sort((a, b) => b.localeCompare(a, 'pt-BR'))
+        .forEach(yr => addOption(yearSel, yr, yr));
+
+      if (curExam && exams.has(curExam)) examSel.value = curExam;
+      if (curYear && years.has(curYear)) yearSel.value = curYear;
+    }
+
+    function clearVestibularFilters() {
+      document.getElementById('filterVestExam').value = '';
+      document.getElementById('filterVestYear').value = '';
+      document.getElementById('filterVestCategory').value = '';
+      renderVestibularesView();
+    }
+
+    function renderVestibularesView() {
+      populateVestibularesFilters();
+
+      const selectedExam = document.getElementById('filterVestExam').value;
+      const selectedYear = document.getElementById('filterVestYear').value;
+      const selectedCategory = document.getElementById('filterVestCategory').value;
+
+      const listContainer = document.getElementById('vestibularQuestionsList');
+      const counterEl = document.getElementById('vestCounterText');
+      clearElement(listContainer);
+
+      const examQuestions = state.questions.filter(q => {
+        const src = (q.source || '').trim();
+        if (!src || isAutoralSource(src)) return false;
+        if (selectedExam && src !== selectedExam) return false;
+        if (selectedYear && (q.year || '').trim() !== selectedYear) return false;
+        if (selectedCategory && getQuestionCategory(q) !== selectedCategory) return false;
+        return true;
+      });
+
+      counterEl.textContent =
+        examQuestions.length + (examQuestions.length === 1 ? ' questão encontrada' : ' questões encontradas');
+
+      if (!examQuestions.length) {
+        listContainer.appendChild(
+          el('p', 'muted', 'Nenhuma questão encontrada para os filtros selecionados. Cadastre questões com Vestibular, Ano e Tipo (Discursiva ou Objetiva) para visualizá-las aqui.')
+        );
+        return;
+      }
+
+      examQuestions.forEach(q => {
+        listContainer.appendChild(createQuestionCardElement(q, false));
+      });
+    }
+
+    /* LISTAS & EXPORTAÇÃO WORD / PDF */
+    function toggleQuestionInList(qId) {
+      const idx = state.workingList.questionIds.indexOf(qId);
+      if (idx >= 0) {
+        state.workingList.questionIds.splice(idx, 1);
+      } else {
+        state.workingList.questionIds.push(qId);
+      }
+      saveState();
+      renderBancoQuestions();
+      renderWorkingList();
+    }
+
+    function createNewWorkingList() {
+      state.workingList = { id: null, title: '', comment: '', questionIds: [] };
+      document.getElementById('listTitleInput').value = '';
+      document.getElementById('listCommentInput').value = '';
+      saveState();
+      renderBancoQuestions();
+      renderWorkingList();
+    }
+
+    function renderWorkingList() {
+      document.getElementById('listTitleInput').value = state.workingList.title || '';
+      document.getElementById('listCommentInput').value = state.workingList.comment || '';
+
+      const container = document.getElementById('selectedListItems');
+      clearElement(container);
+
+      const validIds = state.workingList.questionIds.filter(id => state.questions.some(q => q.id === id));
+      state.workingList.questionIds = validIds;
+
+      if (!validIds.length) {
+        container.appendChild(el('p', 'muted', 'Nenhuma questão selecionada para esta lista ainda.'));
+        return;
+      }
+
+      validIds.forEach((id, index) => {
+        const q = state.questions.find(item => item.id === id);
+        const preview = q.statement.replace(/\s+/g, ' ').slice(0, 95);
+
+        const row = el('div', 'selected-item-row');
+        const textWrap = el('div');
+        textWrap.appendChild(el('strong', '', 'Questão ' + (index + 1) + ': '));
+        textWrap.appendChild(el('span', 'muted', preview + (q.statement.length > 95 ? '...' : '')));
+        row.appendChild(textWrap);
+
+        const controls = el('div', 'selected-item-controls');
+
+        const upBtn = el('button', 'btn btn-sm', '↑');
+        upBtn.type = 'button';
+        upBtn.disabled = index === 0;
+        upBtn.onclick = function() { moveListItem(index, -1); };
+        controls.appendChild(upBtn);
+
+        const downBtn = el('button', 'btn btn-sm', '↓');
+        downBtn.type = 'button';
+        downBtn.disabled = index === validIds.length - 1;
+        downBtn.onclick = function() { moveListItem(index, 1); };
+        controls.appendChild(downBtn);
+
+        const rmBtn = el('button', 'btn btn-sm btn-danger', '✕');
+        rmBtn.type = 'button';
+        rmBtn.onclick = function() { toggleQuestionInList(id); };
+        controls.appendChild(rmBtn);
+
+        row.appendChild(controls);
+        container.appendChild(row);
+      });
+    }
+
+    function moveListItem(index, dir) {
+      const arr = state.workingList.questionIds;
+      const target = index + dir;
+      if (target < 0 || target >= arr.length) return;
+      const temp = arr[index];
+      arr[index] = arr[target];
+      arr[target] = temp;
+      saveState();
+      renderWorkingList();
+    }
+
+    function saveCurrentList() {
+      const title = document.getElementById('listTitleInput').value.trim() || ('Lista ' + (state.lists.length + 1));
+      const comment = document.getElementById('listCommentInput').value.trim();
+      state.workingList.title = title;
+      state.workingList.comment = comment;
+
+      if (!state.workingList.questionIds.length) {
+        alert('Adicione pelo menos uma questão antes de salvar a lista.');
+        return;
+      }
+
+      if (state.workingList.id) {
+        const idx = state.lists.findIndex(l => l.id === state.workingList.id);
+        if (idx >= 0) {
+          state.lists[idx] = {
+            id: state.workingList.id,
+            title: state.workingList.title,
+            comment: state.workingList.comment,
+            questionIds: state.workingList.questionIds.slice()
+          };
+        }
+      } else {
+        const newId = uid('list');
+        state.workingList.id = newId;
+        state.lists.push({
+          id: newId,
+          title: state.workingList.title,
+          comment: state.workingList.comment,
+          questionIds: state.workingList.questionIds.slice()
+        });
+      }
+
+      saveState();
+      renderSavedListsBar();
+      showToast('Lista salva com sucesso!');
+    }
+
+    function loadSavedList(listId) {
+      const found = state.lists.find(l => l.id === listId);
+      if (!found) return;
+      state.workingList = {
+        id: found.id,
+        title: found.title,
+        comment: found.comment,
+        questionIds: found.questionIds.slice()
+      };
+      saveState();
+      renderBancoQuestions();
+      renderWorkingList();
+    }
+
+    function deleteSavedList(listId) {
+      if (!confirm('Excluir esta lista salva?')) return;
+      state.lists = state.lists.filter(l => l.id !== listId);
+      if (state.workingList.id === listId) {
+        state.workingList = { id: null, title: '', comment: '', questionIds: [] };
+      }
+      saveState();
+      renderSavedListsBar();
+      renderBancoQuestions();
+      renderWorkingList();
+    }
+
+    function renderSavedListsBar() {
+      const bar = document.getElementById('savedListsBar');
+      clearElement(bar);
+      if (!state.lists.length) return;
+
+      state.lists.forEach(l => {
+        const pill = el('div', 'saved-list-pill');
+        const loadBtn = el(
+          'button',
+          'btn btn-sm' + (state.workingList.id === l.id ? ' btn-primary' : ''),
+          '📋 ' + l.title + ' (' + l.questionIds.length + ')'
+        );
+        loadBtn.type = 'button';
+        loadBtn.onclick = function() { loadSavedList(l.id); };
+
+        const delBtn = el('button', 'btn btn-sm btn-danger', '✕');
+        delBtn.type = 'button';
+        delBtn.title = 'Excluir lista';
+        delBtn.onclick = function() { deleteSavedList(l.id); };
+
+        pill.appendChild(loadBtn);
+        pill.appendChild(delBtn);
+        bar.appendChild(pill);
+      });
+    }
+
+    function buildExportDocumentElement() {
+      const title = document.getElementById('listTitleInput').value.trim() || 'Lista de Exercícios';
+      const comment = document.getElementById('listCommentInput').value.trim();
+      const includeAnswers = document.getElementById('includeAnswersExport').checked;
+      const items = state.workingList.questionIds
+        .map(id => state.questions.find(q => q.id === id))
+        .filter(Boolean);
+
+      if (!items.length) {
+        alert('Selecione pelo menos uma questão para gerar o arquivo.');
+        return null;
+      }
+
+      const wrapper = document.createElement('div');
+      wrapper.style.fontFamily = 'Arial, sans-serif';
+      wrapper.style.color = '#111';
+      wrapper.style.lineHeight = '1.55';
+      wrapper.style.maxWidth = '780px';
+      wrapper.style.margin = '0 auto';
+
+      const h1 = el('h1', '', title);
+      h1.style.fontSize = '20pt';
+      h1.style.marginBottom = '6px';
+      h1.style.borderBottom = '2px solid #1E2E3E';
+      h1.style.paddingBottom = '6px';
+      wrapper.appendChild(h1);
+
+      if (comment) {
+        const pComment = el('p', '', comment);
+        pComment.style.fontStyle = 'italic';
+        pComment.style.color = '#333';
+        pComment.style.marginBottom = '18px';
+        wrapper.appendChild(pComment);
+      }
+
+      items.forEach((q, idx) => {
+        const qBlock = document.createElement('div');
+        qBlock.style.marginBottom = '18px';
+        qBlock.style.pageBreakInside = 'avoid';
+
+        const srcInfo = q.source ? (' (' + q.source + (q.year ? ' - ' + q.year : '') + ')') : (q.year ? ' (' + q.year + ')' : '');
+        const qTitle = el('p', '', 'Questão ' + (idx + 1) + srcInfo);
+        qTitle.style.fontWeight = 'bold';
+        qTitle.style.marginBottom = '4px';
+        qBlock.appendChild(qTitle);
+
+        const qBody = el('div', '', q.statement);
+        qBody.style.whiteSpace = 'pre-wrap';
+        qBlock.appendChild(qBody);
+
+        wrapper.appendChild(qBlock);
+      });
+
+      if (includeAnswers) {
+        const withAns = items
+          .map((q, idx) => ({ q: q, num: idx + 1 }))
+          .filter(x => x.q.answer);
+
+        if (withAns.length) {
+          const hr = document.createElement('hr');
+          hr.style.margin = '26px 0';
+          wrapper.appendChild(hr);
+
+          const h2 = el('h2', '', 'Gabarito e Resoluções');
+          h2.style.fontSize = '15pt';
+          h2.style.marginBottom = '10px';
+          wrapper.appendChild(h2);
+
+          withAns.forEach(entry => {
+            const ansRow = document.createElement('div');
+            ansRow.style.marginBottom = '10px';
+            ansRow.appendChild(el('strong', '', 'Questão ' + entry.num + ':'));
+            const ansText = el('div', '', entry.q.answer);
+            ansText.style.whiteSpace = 'pre-wrap';
+            ansRow.appendChild(ansText);
+            wrapper.appendChild(ansRow);
+          });
+        }
+      }
+
+      return { title: title, node: wrapper };
+    }
+
+    function exportListWord() {
+      const docData = buildExportDocumentElement();
+      if (!docData) return;
+
+      const serializer = new XMLSerializer();
+      const bodyContent = serializer.serializeToString(docData.node);
+      const wordDoc = [
+        '\ufeff',
+        '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">',
+        '<head><meta charset="utf-8"></head>',
+        '<body>',
+        bodyContent,
+        '</body></html>'
+      ].join('');
+
+      const blob = new Blob([wordDoc], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = docData.title.replace(/[^a-z0-9\-_]/gi, '_') + '.doc';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportListPDF() {
+      const docData = buildExportDocumentElement();
+      if (!docData) return;
+      const printArea = document.getElementById('printArea');
+      clearElement(printArea);
+      printArea.appendChild(docData.node);
+      window.print();
+    }
+
+    /* MODAL: ADICIONAR / CLASSIFICAR / EDITAR QUESTÃO */
+    function openAddModal() {
+      document.getElementById('addModalBackdrop').classList.add('open');
+      onFormQuestionTypeChange();
+    }
+
+    function closeAddModal() {
+      document.getElementById('addModalBackdrop').classList.remove('open');
+      resetQuestionForm();
+    }
+
+    function switchModalTab(tabId) {
+      document.querySelectorAll('.modal-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-pane').forEach(pane => {
+        pane.classList.toggle('active', pane.id === tabId);
+      });
+    }
+
+    function onFormQuestionTypeChange() {
+      const qType = document.getElementById('qTypeSelect').value;
+      const diffSel = document.getElementById('qDifficultySelect');
+      const hint = document.getElementById('difficultyHintText');
+
+      if (qType === 'Numérica') {
+        diffSel.disabled = false;
+        if (!diffSel.value) diffSel.value = 'Média';
+        hint.textContent = 'Selecione Fácil, Média ou Difícil para esta questão numérica.';
+      } else {
+        diffSel.value = '';
+        diffSel.disabled = true;
+        hint.textContent = 'Fácil, Média ou Difícil é habilitado apenas para questões Numéricas.';
+      }
+    }
+
+    /* EXTRAÇÃO DE TEXTO DE PDF E ENVIO DIRETO PARA QUESTÕES PENDENTES */
+    async function extractTextFromPdfFile(file) {
+      if (!window.pdfjsLib) {
+        throw new Error('Biblioteca PDF.js não carregada. Verifique sua conexão com a internet ou use a importação JSON.');
+      }
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      let fullText = '';
+
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+        const page = await pdf.getPage(pageNum);
+        const textContent = await page.getTextContent();
+        let lastY = null;
+        let pageLines = [];
+        let currentLine = '';
+
+        textContent.items.forEach(item => {
+          if (typeof item.str !== 'string') return;
+          const y = item.transform && item.transform.length >= 6 ? item.transform[5] : null;
+          if (lastY !== null && y !== null && Math.abs(y - lastY) > 6) {
+            pageLines.push(currentLine.trim());
+            currentLine = item.str;
+          } else {
+            const needsSpace = currentLine && !currentLine.endsWith(' ') && !item.str.startsWith(' ');
+            currentLine += (needsSpace ? ' ' : '') + item.str;
+          }
+          if (y !== null) lastY = y;
+        });
+
+        if (currentLine.trim()) pageLines.push(currentLine.trim());
+        fullText += pageLines.join('\n') + '\n\n';
+      }
+
+      return fullText.trim();
+    }
+
+    function splitExtractedTextIntoStatements(rawText) {
+      const cleaned = String(rawText || '')
+        .replace(/\r\n/g, '\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+
+      if (!cleaned) return [];
+
+      const questionStartRegex = /(?:^|\n)(?:(?:quest[aã]o|q\.?|item|exerc[ií]cio)\s*\d+\s*[:.\-–)]|\d{1,3}\s*[.)]\s+(?=[A-ZÀ-Ú"“]))/gim;
+      const matches = [];
+      let m;
+      while ((m = questionStartRegex.exec(cleaned)) !== null) {
+        matches.push(m.index);
+      }
+
+      let chunks = [];
+      if (matches.length >= 2) {
+        for (let i = 0; i < matches.length; i++) {
+          const start = matches[i];
+          const end = i + 1 < matches.length ? matches[i + 1] : cleaned.length;
+          const part = cleaned.slice(start, end).trim();
+          if (part.length > 15) chunks.push(part);
+        }
+      } else {
+        chunks = cleaned
+          .split(/\n\s*\n\s*\n+/)
+          .map(s => s.trim())
+          .filter(s => s.length > 20);
+        if (!chunks.length) chunks = [cleaned];
+      }
+
+      return chunks;
+    }
+
+    async function handlePdfFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+
+      const statusEl = document.getElementById('pdfStatusText');
+      statusEl.textContent = 'Lendo "' + file.name + '"...';
+
+      try {
+        const extractedText = await extractTextFromPdfFile(file);
+        if (!extractedText) {
+          statusEl.textContent = 'Não foi possível extrair texto deste PDF (ele pode ser um PDF escaneado/imagem sem camada de texto).';
+          return;
+        }
+
+        const statements = splitExtractedTextIntoStatements(extractedText);
+        statements.forEach(statement => {
+          state.unclassifiedQuestions.unshift({
+            id: uid('unclass'),
+            pdfName: file.name,
+            statement: statement,
+            answer: '',
+            createdAt: Date.now()
+          });
+        });
+
+        state.pendingPanelOpen = true;
+        saveState();
+        renderUnclassifiedQuestions();
+        statusEl.textContent =
+          statements.length +
+          (statements.length === 1 ? ' questão enviada' : ' questões enviadas') +
+          ' para "Questões Pendentes".';
+        closeAddModal();
+        if (state.activeView !== 'banco') {
+          openView('banco');
+        }
+        showToast(statements.length + ' enviada(s) para Questões Pendentes!');
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = 'Erro ao ler o PDF: ' + (err.message || 'verifique o arquivo') + '.';
+      }
+    }
+
+    function handleSaveQuestion(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editingQuestionId').value;
+      const classifyId = document.getElementById('classifyingUnclassifiedId').value;
+      const source = document.getElementById('qSourceInput').value.trim();
+      const year = document.getElementById('qYearInput').value.trim();
+      const questionType = document.getElementById('qTypeSelect').value || 'Múltipla escolha';
+      const difficulty = questionType === 'Numérica'
+        ? (document.getElementById('qDifficultySelect').value || 'Média')
+        : '';
+      const statement = document.getElementById('qStatementInput').value.trim();
+      const answer = document.getElementById('qAnswerInput').value.trim();
+
+      if (!statement) return;
+
+      if (editId) {
+        const idx = state.questions.findIndex(q => q.id === editId);
+        if (idx >= 0) {
+          state.questions[idx] = {
+            id: state.questions[idx].id,
+            source: source,
+            year: year,
+            questionType: questionType,
+            difficulty: difficulty,
+            statement: statement,
+            answer: answer,
+            createdAt: state.questions[idx].createdAt
+          };
+        }
+        showToast('Questão atualizada!');
+      } else {
+        state.questions.unshift({
+          id: uid('q'),
+          source: source,
+          year: year,
+          questionType: questionType,
+          difficulty: difficulty,
+          statement: statement,
+          answer: answer,
+          createdAt: Date.now()
+        });
+
+        if (classifyId) {
+          state.unclassifiedQuestions = state.unclassifiedQuestions.filter(item => item.id !== classifyId);
+          showToast('Questão classificada e postada!');
+        } else {
+          showToast('Questão salva no banco!');
+        }
+      }
+
+      saveState();
+      resetQuestionForm();
+      closeAddModal();
+      if (state.activeView === 'banco') {
+        populateFilterVestibulares();
+        renderUnclassifiedQuestions();
+        renderBancoQuestions();
+      }
+      if (state.activeView === 'vestibulares') renderVestibularesView();
+    }
+
+    function editQuestion(qId) {
+      const q = state.questions.find(item => item.id === qId);
+      if (!q) return;
+      openAddModal();
+      switchModalTab('tab-single');
+      document.getElementById('editingQuestionId').value = q.id;
+      document.getElementById('classifyingUnclassifiedId').value = '';
+      document.getElementById('qSourceInput').value = q.source || '';
+      document.getElementById('qYearInput').value = q.year || '';
+      const qType = q.questionType || 'Múltipla escolha';
+      document.getElementById('qTypeSelect').value = qType;
+      onFormQuestionTypeChange();
+      if (qType === 'Numérica') {
+        document.getElementById('qDifficultySelect').value = q.difficulty || 'Média';
+      }
+      document.getElementById('qStatementInput').value = q.statement || '';
+      document.getElementById('qAnswerInput').value = q.answer || '';
+      document.getElementById('saveQuestionBtn').textContent = 'Atualizar Questão';
+    }
+
+    function deleteQuestion(qId) {
+      if (!confirm('Deseja realmente excluir esta questão?')) return;
+      state.questions = state.questions.filter(q => q.id !== qId);
+      state.workingList.questionIds = state.workingList.questionIds.filter(id => id !== qId);
+      saveState();
+      if (state.activeView === 'banco') {
+        populateFilterVestibulares();
+        renderBancoQuestions();
+        renderWorkingList();
+      }
+      if (state.activeView === 'vestibulares') renderVestibularesView();
+      showToast('Questão excluída.');
+    }
+
+    function resetQuestionForm() {
+      document.getElementById('editingQuestionId').value = '';
+      document.getElementById('classifyingUnclassifiedId').value = '';
+      document.getElementById('qSourceInput').value = '';
+      document.getElementById('qYearInput').value = '';
+      document.getElementById('qTypeSelect').value = 'Múltipla escolha';
+      onFormQuestionTypeChange();
+      document.getElementById('qStatementInput').value = '';
+      document.getElementById('qAnswerInput').value = '';
+      document.getElementById('saveQuestionBtn').textContent = 'Salvar Questão';
+    }
+
+    /* IMPORTAÇÃO E BACKUP JSON */
+    function exportFullBackup() {
+      const payload = {
+        app: 'Escalada Matemática - Banco de Questões',
+        exportedAt: new Date().toISOString(),
+        questions: state.questions,
+        unclassifiedQuestions: state.unclassifiedQuestions,
+        lists: state.lists
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'backup-escalada-matematica-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup (.json) baixado!');
+    }
+
+    function mergeImportedData(data) {
+      let addedCount = 0;
+
+      if (Array.isArray(data.unclassifiedQuestions)) {
+        data.unclassifiedQuestions.forEach(uq => {
+          if (uq && uq.statement) {
+            state.unclassifiedQuestions.unshift({
+              id: uid('unclass'),
+              pdfName: uq.pdfName || '',
+              statement: uq.statement,
+              answer: uq.answer || '',
+              createdAt: uq.createdAt || Date.now()
+            });
+          }
+        });
+      }
+
+      const incomingQuestions = Array.isArray(data) ? data : (Array.isArray(data.questions) ? data.questions : []);
+      incomingQuestions.forEach(q => {
+        if (!q.statement) return;
+        const qType = q.questionType || 'Múltipla escolha';
+        const diff = qType === 'Numérica' ? (q.difficulty || 'Média') : '';
+        const src = (q.source || '').trim().toLowerCase() === 'vozes na minha cabeça' ? 'Autorais' : (q.source || '');
+
+        state.questions.unshift({
+          id: uid('q'),
+          source: src,
+          year: q.year || '',
+          questionType: qType,
+          difficulty: diff,
+          statement: q.statement,
+          answer: q.answer || ''
+        });
+        addedCount++;
+      });
+
+      if (Array.isArray(data.lists)) {
+        data.lists.forEach(l => {
+          if (!state.lists.some(existing => existing.id === l.id)) {
+            state.lists.push(l);
+          }
+        });
+      }
+
+      saveState();
+      if (state.activeView === 'banco') {
+        populateFilterVestibulares();
+        renderUnclassifiedQuestions();
+        renderBancoQuestions();
+        renderSavedListsBar();
+      }
+      if (state.activeView === 'vestibulares') renderVestibularesView();
+      showToast(addedCount + (addedCount === 1 ? ' questão importada!' : ' questões importadas!'));
+    }
+
+    function importBulkJsonText() {
+      const raw = document.getElementById('bulkJsonTextarea').value.trim();
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        mergeImportedData(parsed);
+        document.getElementById('bulkJsonTextarea').value = '';
+      } catch (err) {
+        alert('JSON inválido. Verifique a formatação e tente novamente.');
+      }
+    }
+
+    function handleBackupFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          mergeImportedData(parsed);
+        } catch (err) {
+          alert('Não foi possível ler o arquivo JSON.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // Expõe funções no escopo global para os atributos onclick/onchange/onsubmit
+    Object.assign(window, {
+      returnToLanding,
+      openView,
+      togglePendingQuestionsPanel,
+      startClassifyUnclassified,
+      deleteUnclassifiedQuestion,
+      onFilterTypeChange,
+      clearBancoFilters,
+      renderBancoQuestions,
+      clearVestibularFilters,
+      renderVestibularesView,
+      toggleQuestionInList,
+      createNewWorkingList,
+      moveListItem,
+      saveCurrentList,
+      loadSavedList,
+      deleteSavedList,
+      exportListWord,
+      exportListPDF,
+      openAddModal,
+      closeAddModal,
+      switchModalTab,
+      onFormQuestionTypeChange,
+      handlePdfFileUpload,
+      handleSaveQuestion,
+      editQuestion,
+      deleteQuestion,
+      resetQuestionForm,
+      exportFullBackup,
+      importBulkJsonText,
+      handleBackupFileUpload,
+      connectManualCloudConfig,
+      disconnectCloudSync
+    });
+
+    loadState();
+  </script>
+</body>
+</html>
