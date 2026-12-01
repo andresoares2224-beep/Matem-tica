@@ -1,126 +1,221 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Banco de Questões</title>
-  <!-- Biblioteca PDF.js para extração de texto de arquivos .pdf no navegador -->
+  <title>ESCALADA MATEMÁTICA — Base de Questões</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
-    /* =====================================================================
-       1. DESIGN TOKENS — DARK NEON EUPHORIA & MODO CLARO
-       ===================================================================== */
     :root {
-      --bg-page: #0B050D;
-      --bg-card: #140A17;
-      --bg-elevated: #1D0F22;
-      --bg-input: #100713;
-      --text-main: #F8F3FA;
-      --text-muted: #B99EC4;
-      --border-neon: rgba(138, 6, 158, 0.4);
-      --border-strong: rgba(255, 30, 138, 0.65);
-      --glow-neon: 0 0 24px rgba(138, 6, 158, 0.65);
-      --glow-soft: 0 0 14px rgba(138, 6, 158, 0.35);
-      --grad-euphoria: linear-gradient(135deg, #8A069E 0%, #FF1E8A 100%);
-      --accent-pink: #FF1E8A;
-      --accent-purple: #8A069E;
-      --success: #10B981;
-      --danger: #EF4444;
-    }
-
-    html[data-theme="light"] {
-      --bg-page: #F5F2F8;
-      --bg-card: #FFFFFF;
-      --bg-elevated: #F0E8F5;
-      --bg-input: #FAF7FC;
-      --text-main: #1E1024;
-      --text-muted: #664D73;
-      --border-neon: rgba(138, 6, 158, 0.25);
-      --border-strong: rgba(138, 6, 158, 0.55);
-      --glow-neon: 0 8px 24px rgba(138, 6, 158, 0.14);
-      --glow-soft: 0 4px 12px rgba(138, 6, 158, 0.08);
+      --slate-deep: #1D2D3D;
+      --slate-mid: #3A5068;
+      --slate-soft: #5B738C;
+      --ice-tint: #EAF0F6;
+      --ice-mist: #F4F7FA;
+      --glacier-accent: #2C5278;
+      --glacier-hover: #18324C;
+      --glass-surface: rgba(255, 255, 255, 0.84);
+      --glass-strong: rgba(255, 255, 255, 0.93);
+      --glass-border: rgba(29, 45, 61, 0.16);
+      --glass-border-strong: rgba(29, 45, 61, 0.30);
+      --shadow-soft: 0 12px 32px rgba(15, 27, 38, 0.12);
+      --shadow-elevated: 0 20px 48px rgba(15, 27, 38, 0.22);
+      --danger: #B91C1C;
+      --danger-bg: rgba(254, 242, 242, 0.94);
+      --danger-border: #FECACA;
+      --pending-bg: rgba(235, 243, 252, 0.90);
+      --pending-border: #8FB4D8;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     body {
-      background-color: var(--bg-page);
-      color: var(--text-main);
       min-height: 100vh;
+      color: var(--slate-deep);
+      background-color: #C7D3DF;
+      /* Cenário atmosférico de pico nevado acima de um mar de nuvens com alpinista na crista escura */
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(214, 224, 235, 0.45) 0%,
+          rgba(232, 239, 245, 0.18) 36%,
+          rgba(220, 229, 238, 0.14) 68%,
+          rgba(16, 25, 34, 0.36) 100%
+        ),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='skyGrad' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23B4C5D6'/%3E%3Cstop offset='38%25' stop-color='%23D6E0EA'/%3E%3Cstop offset='64%25' stop-color='%23E8EEF4'/%3E%3Cstop offset='100%25' stop-color='%23B5C3D1'/%3E%3C/linearGradient%3E%3ClinearGradient id='sunMist' x1='0.2' y1='0.1' x2='0.8' y2='0.8'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF' stop-opacity='0.52'/%3E%3Cstop offset='50%25' stop-color='%23E3ECF4' stop-opacity='0.15'/%3E%3Cstop offset='100%25' stop-color='%23889EB4' stop-opacity='0.22'/%3E%3C/linearGradient%3E%3ClinearGradient id='snowFace' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F7FAFD'/%3E%3Cstop offset='55%25' stop-color='%23C6D6E6'/%3E%3Cstop offset='100%25' stop-color='%237D94AB'/%3E%3C/linearGradient%3E%3ClinearGradient id='rockShadow' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234A627A'/%3E%3Cstop offset='60%25' stop-color='%23293D52'/%3E%3Cstop offset='100%25' stop-color='%23182634'/%3E%3C/linearGradient%3E%3CradialGradient id='cloudSea' cx='50%25' cy='64%25' r='58%25'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF' stop-opacity='0.94'/%3E%3Cstop offset='52%25' stop-color='%23DCE5EE' stop-opacity='0.84'/%3E%3Cstop offset='100%25' stop-color='%238FA0B2' stop-opacity='0.55'/%3E%3C/radialGradient%3E%3Cfilter id='softBlur' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23skyGrad)'/%3E%3Crect width='1600' height='900' fill='url(%23sunMist)'/%3E%3C!-- Cadeia distante sutil na neblina --%3E%3Cpolygon points='120,585 330,435 540,585' fill='%23B8C7D6' opacity='0.48'/%3E%3Cpolygon points='1080,585 1310,420 1540,585' fill='%23A8B9CA' opacity='0.45'/%3E%3C!-- Pico principal nevado --%3E%3Cpolygon points='825,118 595,575 812,575' fill='url(%23snowFace)'/%3E%3Cpolygon points='825,118 812,575 1055,575' fill='url(%23rockShadow)'/%3E%3C!-- Facetas de neve e cristas rochosas --%3E%3Cpolygon points='825,118 755,285 796,315 820,250 848,305 885,270' fill='%23FFFFFF' opacity='0.88'/%3E%3Cpolygon points='742,315 655,505 735,480 778,395' fill='%23EBF2F8' opacity='0.78'/%3E%3Cpolygon points='820,250 785,435 815,575 858,440' fill='%235D768E' opacity='0.65'/%3E%3Cpolygon points='885,270 945,420 905,465 975,575 1055,575' fill='%231C2B3A' opacity='0.76'/%3E%3Cpolygon points='685,410 545,590 710,590' fill='%239CB2C7' opacity='0.82'/%3E%3Cpolygon points='955,395 1105,590 925,590' fill='%232B3E52' opacity='0.85'/%3E%3C!-- Mar de nuvens --%3E%3Cg filter='url(%23softBlur)'%3E%3Cellipse cx='800' cy='615' rx='980' ry='175' fill='url(%23cloudSea)'/%3E%3Cellipse cx='360' cy='640' rx='520' ry='115' fill='%23F3F7FB' opacity='0.88'/%3E%3Cellipse cx='1240' cy='635' rx='540' ry='120' fill='%23E5EDF5' opacity='0.86'/%3E%3Cellipse cx='780' cy='685' rx='940' ry='135' fill='%23CBD7E3' opacity='0.88'/%3E%3Cellipse cx='520' cy='735' rx='660' ry='110' fill='%23B4C3D2' opacity='0.82'/%3E%3Cellipse cx='1120' cy='730' rx='680' ry='115' fill='%23A8B8C8' opacity='0.82'/%3E%3C/g%3E%3C!-- Crista rochosa escura com neve no primeiro plano --%3E%3Cpath d='M0,842 Q430,828 820,844 T1600,770 L1600,900 L0,900 Z' fill='%2316212B'/%3E%3Cpath d='M940,840 L1165,806 L1385,780 L1600,762 L1600,900 L895,900 Z' fill='%230F1720'/%3E%3Cpath d='M1160,818 L1255,807 L1292,821 L1202,833 Z' fill='%23DCE6F0' opacity='0.76'/%3E%3Cpath d='M1375,792 L1475,781 L1510,796 L1405,808 Z' fill='%23DCE6F0' opacity='0.70'/%3E%3Cpath d='M1040,835 L1115,826 L1138,836 L1065,845 Z' fill='%23CFDCE8' opacity='0.62'/%3E%3C!-- Alpinista observando o pico --%3E%3Cg transform='translate(792,756)' fill='%23111922'%3E%3Ccircle cx='8' cy='7' r='5.2'/%3E%3Cpath d='M1.5,15 C1.5,13.5 14.5,13.5 14.5,15 L17,68 L-1,68 Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center center;
       padding-bottom: 92px;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* =====================================================================
-       2. TOPO COM 3 PILARES LADO A LADO
-       ===================================================================== */
-    .top-shell {
-      max-width: 1180px;
+    /* TOPO INTEGRADO À PRÓPRIA IMAGEM DE FUNDO (SEM BARRA COLORIDA DIFERENTE) */
+    .top-nav-bar {
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 36px 20px 20px;
+      padding: 24px 28px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: transparent;
     }
 
-    .pillars-nav {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      width: 100%;
-    }
-
-    .pillar-btn {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-neon);
-      box-shadow: var(--glow-soft);
-      border-radius: 18px;
-      padding: 24px 16px;
-      min-width: 0;
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      background: transparent;
+      border: none;
       cursor: pointer;
+      text-align: left;
+      padding: 4px 0;
+    }
+
+    .brand-peaks-svg {
+      width: 60px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
       display: flex;
       flex-direction: column;
+      line-height: 1.02;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--slate-deep);
+    }
+
+    .brand-wordmark-top {
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--slate-deep);
+    }
+
+    .brand-wordmark-bottom {
+      font-size: 1.44rem;
+      font-weight: 300;
+      color: var(--slate-mid);
+    }
+
+    /* 3 TÓPICOS À DIREITA COM ÍCONES EM SILHUETA MINIMALISTA */
+    .top-topics {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      transition: transform 0.18s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+      gap: 24px;
     }
 
-    .pillar-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
-      box-shadow: var(--glow-neon);
+    .topic-nav-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 8px 4px;
+      color: var(--slate-deep);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
     }
 
-    .pillar-btn.active {
-      background: var(--grad-euphoria);
-      color: #FFFFFF;
-      border-color: transparent;
-      box-shadow: var(--glow-neon);
+    .topic-nav-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+      flex-shrink: 0;
     }
 
-    .pillar-icon {
-      font-size: 1.9rem;
-      line-height: 1;
+    .topic-nav-btn:hover {
+      color: var(--glacier-hover);
+      transform: translateY(-1px);
     }
 
-    .pillar-label {
-      font-size: 1.08rem;
+    .topic-nav-btn.active {
+      color: var(--glacier-hover);
+      border-bottom-color: var(--slate-deep);
       font-weight: 700;
-      letter-spacing: 0.01em;
-      text-align: center;
     }
 
-    /* =====================================================================
-       3. CONTAINER PRINCIPAL E SEÇÕES
-       ===================================================================== */
+    /* CANTO INFERIOR ESQUERDO FIXO: PEQUENO JIPE EM SILHUETA SEM CONTORNO BRANCO E SEM LEGENDA */
+    .jeep-add-btn {
+      position: fixed;
+      left: 22px;
+      bottom: 18px;
+      z-index: 95;
+      background: transparent;
+      border: none;
+      padding: 4px;
+      cursor: pointer;
+      color: #DCE5EE;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .jeep-add-btn:hover {
+      transform: translateY(-2px) scale(1.06);
+      color: #FFFFFF;
+    }
+
+    .jeep-add-btn svg {
+      width: 44px;
+      height: 28px;
+      fill: currentColor;
+      display: block;
+    }
+
+    /* CANTO INFERIOR DIREITO FIXO: BONEQUINHO EM SILHUETA + QUEM SOMOS SEM CONTORNO BRANCO */
+    .quem-somos-btn {
+      position: fixed;
+      right: 24px;
+      bottom: 20px;
+      z-index: 95;
+      background: transparent;
+      border: none;
+      padding: 4px 6px;
+      cursor: pointer;
+      color: #E6EEF6;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.6));
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .quem-somos-btn:hover,
+    .quem-somos-btn.active {
+      transform: translateY(-2px);
+      color: #FFFFFF;
+    }
+
+    .quem-somos-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* CONTAINER PRINCIPAL E CARTÕES TRANSLÚCIDOS SUAVES */
     .main-container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 12px 20px 40px;
+      padding: 18px 22px 48px;
     }
 
     .view-section {
@@ -138,12 +233,19 @@
     }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-neon);
-      box-shadow: var(--glow-neon);
-      border-radius: 18px;
-      padding: 22px;
-      margin-bottom: 22px;
+      background: var(--glass-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+
+    .unclassified-card {
+      border-color: var(--pending-border);
+      background: var(--pending-bg);
     }
 
     .section-header {
@@ -152,33 +254,33 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .section-title {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 700;
+      color: var(--slate-deep);
     }
 
     .muted {
-      color: var(--text-muted);
-      font-size: 0.9rem;
+      color: var(--slate-mid);
+      font-size: 0.88rem;
+      line-height: 1.5;
     }
 
-    /* =====================================================================
-       4. FORMULÁRIOS, FILTROS E BOTÕES
-       ===================================================================== */
+    /* FORMULÁRIOS E FILTROS */
     .filters-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
     }
 
     label {
       display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-size: 0.80rem;
+      font-weight: 700;
+      color: var(--slate-deep);
       margin-bottom: 6px;
     }
 
@@ -186,12 +288,12 @@
     select,
     textarea {
       width: 100%;
-      background: var(--bg-input);
-      color: var(--text-main);
-      border: 1px solid var(--border-neon);
-      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--slate-deep);
+      border: 1px solid var(--glass-border-strong);
+      border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
@@ -199,8 +301,16 @@
     input[type="text"]:focus,
     select:focus,
     textarea:focus {
-      border-color: var(--accent-pink);
-      box-shadow: 0 0 0 3px rgba(255, 30, 138, 0.18);
+      background: #FFFFFF;
+      border-color: var(--glacier-accent);
+      box-shadow: 0 0 0 3px rgba(44, 82, 120, 0.16);
+    }
+
+    select:disabled,
+    input:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background: rgba(226, 234, 242, 0.85);
     }
 
     textarea {
@@ -209,23 +319,31 @@
       line-height: 1.5;
     }
 
+    .field-hint {
+      font-size: 0.76rem;
+      color: var(--slate-mid);
+      margin-top: 5px;
+    }
+
+    /* BOTÕES */
     .btn {
-      border: 1px solid var(--border-neon);
-      background: var(--bg-elevated);
-      color: var(--text-main);
+      border: 1px solid var(--glass-border-strong);
+      background: rgba(255, 255, 255, 0.90);
+      color: var(--slate-deep);
       padding: 9px 15px;
-      border-radius: 11px;
-      font-size: 0.9rem;
+      border-radius: 10px;
+      font-size: 0.87rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
 
     .btn:hover:not(:disabled) {
-      border-color: var(--border-strong);
+      background: #FFFFFF;
+      border-color: var(--slate-deep);
       transform: translateY(-1px);
     }
 
@@ -235,34 +353,34 @@
     }
 
     .btn-primary {
-      background: var(--grad-euphoria);
+      background: var(--slate-deep);
       color: #FFFFFF;
-      border: none;
-      box-shadow: 0 0 16px rgba(138, 6, 158, 0.5);
+      border: 1px solid var(--slate-deep);
     }
 
     .btn-primary:hover:not(:disabled) {
-      box-shadow: 0 0 24px rgba(255, 30, 138, 0.65);
+      background: var(--glacier-accent);
+      border-color: var(--glacier-accent);
     }
 
     .btn-sm {
       padding: 6px 11px;
-      font-size: 0.82rem;
-      border-radius: 9px;
+      font-size: 0.80rem;
+      border-radius: 8px;
     }
 
     .btn-danger {
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #FCA5A5;
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
     }
 
-    html[data-theme="light"] .btn-danger {
-      color: #B91C1C;
+    .btn-danger:hover:not(:disabled) {
+      background: #FEE2E2;
+      border-color: #FCA5A5;
     }
 
-    /* =====================================================================
-       5. QUESTÕES, VESTIBULARES E AULAS
-       ===================================================================== */
+    /* LISTA DE QUESTÕES */
     .questions-list {
       display: flex;
       flex-direction: column;
@@ -270,16 +388,46 @@
     }
 
     .question-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-neon);
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
       border-radius: 14px;
-      padding: 16px 18px;
-      transition: border-color 0.2s;
+      padding: 18px 20px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .question-card:hover {
+      border-color: var(--glass-border-strong);
     }
 
     .question-card.selected-in-list {
-      border-color: var(--accent-pink);
-      box-shadow: 0 0 16px rgba(255, 30, 138, 0.25);
+      border-color: var(--glacier-accent);
+      box-shadow: 0 0 0 2px rgba(44, 82, 120, 0.22);
+    }
+
+    .unclassified-item {
+      background: var(--glass-strong);
+      border: 1px dashed var(--glacier-accent);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .unclassified-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .unclassified-badges,
+    .unclassified-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
     .q-meta {
@@ -287,30 +435,43 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .badge {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(138, 6, 158, 0.22);
-      border: 1px solid var(--border-neon);
-      color: var(--text-main);
+      background: var(--ice-tint);
+      border: 1px solid var(--glass-border);
+      color: var(--slate-deep);
     }
 
-    .badge-grad {
-      background: var(--grad-euphoria);
-      color: #fff;
+    .badge-alpine {
+      background: var(--slate-deep);
+      color: #FFFFFF;
       border: none;
+    }
+
+    .badge-sky {
+      background: #DCE8F5;
+      border-color: #B4CCE4;
+      color: #1D3B58;
+    }
+
+    .badge-pending {
+      background: #DCE8F5;
+      border: 1px solid #93B8DB;
+      color: var(--slate-deep);
     }
 
     .q-statement {
       white-space: pre-wrap;
-      line-height: 1.58;
-      font-size: 0.96rem;
-      margin-bottom: 12px;
+      line-height: 1.62;
+      font-size: 0.95rem;
+      color: var(--slate-deep);
+      margin-bottom: 14px;
     }
 
     .q-actions {
@@ -319,8 +480,8 @@
       gap: 8px;
       align-items: center;
       justify-content: space-between;
-      border-top: 1px solid var(--border-neon);
-      padding-top: 10px;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 12px;
     }
 
     .q-actions-left {
@@ -330,13 +491,14 @@
     }
 
     .q-answer-box {
-      margin-top: 10px;
-      padding: 12px;
+      margin-top: 12px;
+      padding: 13px 15px;
       border-radius: 10px;
-      background: var(--bg-input);
-      border: 1px dashed var(--border-strong);
+      background: var(--ice-mist);
+      border: 1px solid var(--glass-border-strong);
       white-space: pre-wrap;
-      font-size: 0.9rem;
+      font-size: 0.91rem;
+      color: var(--slate-deep);
       display: none;
     }
 
@@ -344,6 +506,7 @@
       display: block;
     }
 
+    /* VESTIBULARES CHIPS */
     .vest-grid {
       display: flex;
       flex-wrap: wrap;
@@ -352,42 +515,51 @@
     }
 
     .vest-chip {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-neon);
-      color: var(--text-main);
-      padding: 10px 16px;
-      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--glass-border-strong);
+      color: var(--slate-deep);
+      padding: 9px 15px;
+      border-radius: 11px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.90rem;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
 
-    .vest-chip:hover,
+    .vest-chip:hover {
+      background: #FFFFFF;
+      border-color: var(--slate-deep);
+    }
+
     .vest-chip.active {
-      background: var(--grad-euphoria);
-      color: #fff;
+      background: var(--slate-deep);
+      color: #FFFFFF;
+      border-color: var(--slate-deep);
+    }
+
+    .vest-chip.active .badge {
+      background: rgba(255, 255, 255, 0.22);
       border-color: transparent;
-      box-shadow: var(--glow-soft);
+      color: #FFFFFF;
     }
 
-    .construction-box {
+    /* AULAS E QUEM SOMOS */
+    .centered-info-box {
       text-align: center;
-      padding: 64px 20px;
+      padding: 54px 22px;
     }
 
-    .construction-box .big-emoji {
-      font-size: 3.2rem;
+    .centered-info-box svg {
+      width: 44px;
+      height: 44px;
+      fill: var(--slate-deep);
       margin-bottom: 12px;
-      display: block;
     }
 
-    /* =====================================================================
-       6. LISTAS SALVAS E PRÉVIA DE PDF
-       ===================================================================== */
+    /* LISTAS SALVAS E MONTAGEM */
     .saved-lists-bar {
       display: flex;
       flex-wrap: wrap;
@@ -406,10 +578,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 10px 14px;
       border-radius: 10px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-neon);
+      background: var(--ice-mist);
+      border: 1px solid var(--glass-border);
       margin-bottom: 8px;
     }
 
@@ -419,96 +591,33 @@
       flex-shrink: 0;
     }
 
-    .pdf-preview-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 12px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-strong);
-    }
-
-    .pdf-preview-header {
+    /* QUESTÕES PENDENTES NO FINAL DO BANCO DE QUESTÕES */
+    .pending-toggle-bar {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 12px;
     }
 
-    .pdf-preview-actions {
-      display: flex;
-      gap: 8px;
+    .pending-panel {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--glass-border);
     }
 
-    .pdf-draft-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-neon);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
+    .pending-panel.open {
+      display: block;
+      animation: fadeIn 0.2s ease;
     }
 
-    .pdf-draft-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    /* =====================================================================
-       7. BOTÕES FIXOS INFERIORES, MODAL, ÁRVORE E TOAST
-       ===================================================================== */
-    .floating-theme-btn {
-      position: fixed;
-      left: 20px;
-      bottom: 20px;
-      z-index: 90;
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-neon);
-      box-shadow: var(--glow-neon);
-      padding: 11px 16px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: transform 0.18s ease;
-    }
-
-    .floating-add-btn {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 90;
-      background: var(--grad-euphoria);
-      color: #FFFFFF;
-      border: none;
-      box-shadow: var(--glow-neon);
-      padding: 12px 20px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.94rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: transform 0.18s ease;
-    }
-
-    .floating-add-btn:hover,
-    .floating-theme-btn:hover {
-      transform: translateY(-2px);
-    }
-
+    /* MODAL */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 2, 8, 0.78);
-      backdrop-filter: blur(5px);
+      background: rgba(16, 26, 37, 0.56);
+      backdrop-filter: blur(4px);
       z-index: 200;
       display: none;
       align-items: center;
@@ -521,15 +630,15 @@
     }
 
     .modal-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-neon);
-      box-shadow: var(--glow-neon);
-      border-radius: 20px;
+      background: #F7FAFD;
+      border: 1px solid var(--glass-border-strong);
+      box-shadow: var(--shadow-elevated);
+      border-radius: 18px;
       width: 100%;
       max-width: 820px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 24px;
+      padding: 26px;
     }
 
     .modal-tabs {
@@ -537,25 +646,25 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 18px;
-      border-bottom: 1px solid var(--border-neon);
+      border-bottom: 1px solid var(--glass-border);
       padding-bottom: 12px;
     }
 
     .modal-tab {
-      background: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1px solid var(--border-neon);
+      background: #E8EFF6;
+      color: var(--slate-deep);
+      border: 1px solid var(--glass-border);
       padding: 8px 14px;
       border-radius: 10px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
     }
 
     .modal-tab.active {
-      background: var(--grad-euphoria);
-      color: #fff;
-      border-color: transparent;
+      background: var(--slate-deep);
+      color: #FFFFFF;
+      border-color: var(--slate-deep);
     }
 
     .tab-pane {
@@ -566,56 +675,19 @@
       display: block;
     }
 
-    .topic-group-box {
-      margin-bottom: 16px;
-      padding: 12px;
-      border: 1px solid var(--border-neon);
-      border-radius: 12px;
-    }
-
-    .topic-group-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .tree-node {
-      margin-left: 16px;
-      border-left: 1px dashed var(--border-neon);
-      padding-left: 12px;
-      margin-top: 6px;
-    }
-
-    .tree-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 10px;
-      background: var(--bg-elevated);
-      border-radius: 8px;
-      margin-bottom: 4px;
-      font-size: 0.88rem;
-    }
-
-    .tree-row-actions {
-      display: flex;
-      gap: 6px;
-    }
-
+    /* TOAST FEEDBACK */
     .toast-banner {
       position: fixed;
-      bottom: 80px;
+      bottom: 66px;
       left: 50%;
       transform: translateX(-50%) translateY(16px);
-      background: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--glow-neon);
-      padding: 10px 18px;
+      background: var(--slate-deep);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: var(--shadow-elevated);
+      padding: 10px 20px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
@@ -628,16 +700,18 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* PRINT / PDF */
     @media print {
       body {
         background: #fff !important;
+        background-image: none !important;
         color: #000 !important;
         padding: 0 !important;
       }
-      .top-shell,
+      .top-nav-bar,
       .main-container,
-      .floating-theme-btn,
-      .floating-add-btn,
+      .jeep-add-btn,
+      .quem-somos-btn,
       .modal-backdrop,
       .toast-banner,
       .no-print {
@@ -653,56 +727,75 @@
       display: none;
     }
 
-    @media (max-width: 520px) {
-      .top-shell {
-        padding: 20px 12px 14px;
+    @media (max-width: 720px) {
+      .top-nav-bar {
+        padding: 18px 16px 10px;
       }
-      .pillars-nav {
-        gap: 8px;
+      .top-topics {
+        gap: 14px;
       }
-      .pillar-btn {
-        padding: 16px 8px;
-        border-radius: 14px;
-      }
-      .pillar-icon {
-        font-size: 1.45rem;
-      }
-      .pillar-label {
-        font-size: 0.85rem;
+      .topic-nav-btn {
+        font-size: 0.86rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- TOPO COM OS 3 TÓPICOS PRINCIPAIS SEMPRE LADO A LADO -->
-  <header class="top-shell">
-    <nav class="pillars-nav" aria-label="Navegação Principal">
-      <button type="button" class="pillar-btn" data-view="banco" onclick="openView('banco')">
-        <span class="pillar-icon">∑</span>
-        <span class="pillar-label">Banco de Questões</span>
+  <!-- TOPO INTEGRADO À PRÓPRIA IMAGEM DE MONTANHA NEVADA (SEM BARRA COLORIDA DIFERENTE) -->
+  <header class="top-nav-bar">
+    <button type="button" class="brand-link" onclick="returnToLanding()" title="Início — Escalada Matemática">
+      <svg class="brand-peaks-svg" viewBox="0 0 88 58" aria-hidden="true">
+        <polygon points="4,54 24,20 44,54" fill="#8EA6BE" />
+        <polygon points="24,20 18,31 23,33 26,28 30,33" fill="#EEF4FA" />
+        <polygon points="24,54 51,6 82,54" fill="#2A3E52" />
+        <polygon points="51,6 41,24 47,27 51,21 56,27 61,23" fill="#F4F8FC" />
+      </svg>
+      <span class="brand-wordmark">
+        <span class="brand-wordmark-top">ESCALADA</span>
+        <span class="brand-wordmark-bottom">MATEMÁTICA</span>
+      </span>
+    </button>
+
+    <!-- 3 TÓPICOS À DIREITA COM ÍCONES EM SILHUETA NO MESMO ESTILO MINIMALISTA -->
+    <nav class="top-topics" aria-label="Navegação Principal">
+      <button type="button" class="topic-nav-btn" data-view="banco" onclick="openView('banco')">
+        <!-- Silhueta de mochila de escalada -->
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 4a3 3 0 0 1 6 0v1h1.5A2.5 2.5 0 0 1 19 7.5v11A2.5 2.5 0 0 1 16.5 21h-9A2.5 2.5 0 0 1 5 18.5v-11A2.5 2.5 0 0 1 7.5 5H9V4zm2 0v1h2V4a1 1 0 0 0-2 0zm-3 6v2h8v-2H8zm0 4v4h8v-4H8z"/>
+        </svg>
+        <span>Banco de Questões</span>
       </button>
-      <button type="button" class="pillar-btn" data-view="vestibulares" onclick="openView('vestibulares')">
-        <span class="pillar-icon">🏛️</span>
-        <span class="pillar-label">Vestibulares</span>
+
+      <button type="button" class="topic-nav-btn" data-view="vestibulares" onclick="openView('vestibulares')">
+        <!-- Silhueta de pequena montanha -->
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M13.5 5 6 19h16L13.5 5zm-6 5L2 19h5.2l3.1-5.6L7.5 10z"/>
+        </svg>
+        <span>Vestibulares e Simulados</span>
       </button>
-      <button type="button" class="pillar-btn" data-view="aulas" onclick="openView('aulas')">
-        <span class="pillar-icon">🎓</span>
-        <span class="pillar-label">Aulas</span>
+
+      <button type="button" class="topic-nav-btn" data-view="aulas" onclick="openView('aulas')">
+        <!-- Silhueta de picareta de escalada -->
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14.7 3.3c-3.1.2-6.1 1.6-8.4 3.9l1.4 1.4c1.6-1.5 3.6-2.5 5.8-2.9l1.8 1.8-9.9 9.9 1.8 1.8 9.9-9.9 1.8 1.8c.5.5 1.3.5 1.8 0l.7-.7c.5-.5.5-1.3 0-1.8l-5.2-5.2c-.4-.3-.9-.4-1.5-.1z"/>
+        </svg>
+        <span>Aulas</span>
       </button>
     </nav>
   </header>
 
-  <!-- CONTEÚDO PRINCIPAL (INICIA LIMPO ATÉ CLICAR EM UM DOS 3 TÓPICOS) -->
+  <!-- CONTEÚDO INTERATIVO EM CARTÕES TRANSLÚCIDOS SUAVES -->
   <main class="main-container">
 
-    <!-- 1. BANCO DE QUESTÕES + LISTAS -->
+    <!-- 1. BANCO DE QUESTÕES + FILTROS + MONTADOR DE LISTAS + PENDENTES NO FINAL -->
     <section id="view-banco" class="view-section">
+      <!-- FILTROS DO BANCO DE QUESTÕES -->
       <div class="card">
         <div class="section-header">
           <div>
             <h2 class="section-title">Filtros do Banco de Questões</h2>
-            <p class="muted" id="bancoCounterText">0 questões cadastradas</p>
+            <p class="muted" id="bancoCounterText">0 questões classificadas</p>
           </div>
           <button type="button" class="btn btn-sm" onclick="clearBancoFilters()">Limpar filtros</button>
         </div>
@@ -713,19 +806,23 @@
             <input type="text" id="filterSearch" placeholder="Buscar no enunciado..." oninput="renderBancoQuestions()" />
           </div>
           <div>
-            <label for="filterTopic">Frente / Tópico</label>
-            <select id="filterTopic" onchange="onFilterTopicChange()">
-              <option value="">Todas as frentes</option>
+            <label for="filterVestibular">Vestibular / Fonte</label>
+            <select id="filterVestibular" onchange="renderBancoQuestions()">
+              <option value="">Todos os vestibulares</option>
             </select>
           </div>
           <div>
-            <label for="filterSubtopic">Subtópico</label>
-            <select id="filterSubtopic" onchange="renderBancoQuestions()">
-              <option value="">Todos os subtópicos</option>
+            <label for="filterType">Tipo de Questão</label>
+            <select id="filterType" onchange="onFilterTypeChange()">
+              <option value="">Todos os tipos</option>
+              <option value="Numérica">Numérica</option>
+              <option value="Múltipla escolha">Múltipla escolha</option>
+              <option value="Discursiva">Discursiva</option>
+              <option value="Verdadeiro ou falso">Verdadeiro ou falso</option>
             </select>
           </div>
           <div>
-            <label for="filterDifficulty">Dificuldade</label>
+            <label for="filterDifficulty">Dificuldade (apenas Numérica)</label>
             <select id="filterDifficulty" onchange="renderBancoQuestions()">
               <option value="">Todas</option>
               <option value="Fácil">Fácil</option>
@@ -736,7 +833,7 @@
         </div>
       </div>
 
-      <!-- QUESTÕES FILTRADAS -->
+      <!-- LISTAGEM DE QUESTÕES CLASSIFICADAS -->
       <div class="card">
         <div class="section-header">
           <h3 class="section-title">Questões Disponíveis</h3>
@@ -745,12 +842,12 @@
         <div id="bancoQuestionsList" class="questions-list"></div>
       </div>
 
-      <!-- MONTADOR DE LISTAS E DOWNLOAD PDF / WORD NO FINAL -->
+      <!-- MONTADOR DE LISTAS E EXPORTAÇÃO WORD / PDF -->
       <div class="card" id="listBuilderCard">
         <div class="section-header">
           <div>
             <h3 class="section-title">Listas de Exercícios &amp; Exportação</h3>
-            <p class="muted">Selecione questões acima para montar, salvar e baixar suas listas em PDF ou Word.</p>
+            <p class="muted">Selecione questões classificadas acima para montar, salvar e exportar suas listas em Word ou PDF.</p>
           </div>
           <button type="button" class="btn btn-sm" onclick="createNewWorkingList()">+ Nova Lista em Branco</button>
         </div>
@@ -760,7 +857,7 @@
         <div class="filters-grid" style="margin-bottom: 14px;">
           <div>
             <label for="listTitleInput">Título da Lista</label>
-            <input type="text" id="listTitleInput" placeholder="Ex.: Lista 01 - Funções e Geometria Plana" />
+            <input type="text" id="listTitleInput" placeholder="Ex.: Lista 01 - Treino de Altitude" />
           </div>
           <div>
             <label for="listCommentInput">Comentário / Instruções da Lista</label>
@@ -783,93 +880,139 @@
           </div>
         </div>
       </div>
+
+      <!-- QUESTÕES PENDENTES (NO FINAL DO BANCO DE QUESTÕES, ABRE AO CLICAR) -->
+      <div class="card unclassified-card" id="unclassifiedCard">
+        <div class="pending-toggle-bar">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+            <button type="button" class="btn btn-primary" id="togglePendingBtn" onclick="togglePendingQuestionsPanel()">
+              ⏳ Questões Pendentes
+            </button>
+            <span class="badge badge-pending" id="unclassifiedCountBadge">0 pendentes</span>
+          </div>
+          <span class="muted">Clique em "Questões Pendentes" para visualizar e classificar as questões enviadas por PDF.</span>
+        </div>
+
+        <div id="pendingQuestionsPanel" class="pending-panel">
+          <div id="unclassifiedQuestionsList" class="questions-list"></div>
+        </div>
+      </div>
     </section>
 
-    <!-- 2. VESTIBULARES -->
+    <!-- 2. VESTIBULARES E SIMULADOS -->
     <section id="view-vestibulares" class="view-section">
       <div class="card">
         <div class="section-header">
           <div>
-            <h2 class="section-title">Escolha seu Vestibular</h2>
-            <p class="muted">Os vestibulares abaixo são carregados automaticamente das fontes das questões cadastradas.</p>
+            <h2 class="section-title">Vestibulares e Simulados</h2>
+            <p class="muted">Filtre por vestibular, ano e tipo de questão (discursiva ou objetiva).</p>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="clearVestibularFilters()">Limpar filtros</button>
+        </div>
+
+        <div class="filters-grid" style="margin-bottom: 18px;">
+          <div>
+            <label for="vestFilterSource">Vestibular</label>
+            <select id="vestFilterSource" onchange="renderVestibularesView()">
+              <option value="">Todos os vestibulares</option>
+            </select>
+          </div>
+          <div>
+            <label for="vestFilterYear">Ano</label>
+            <select id="vestFilterYear" onchange="renderVestibularesView()">
+              <option value="">Todos os anos</option>
+            </select>
+          </div>
+          <div>
+            <label for="vestFilterType">Tipo</label>
+            <select id="vestFilterType" onchange="renderVestibularesView()">
+              <option value="">Todos os tipos</option>
+              <option value="Discursiva">Discursiva</option>
+              <option value="Objetiva">Objetiva</option>
+            </select>
           </div>
         </div>
 
-        <div id="vestibularesChips" class="vest-grid"></div>
         <div id="vestibularQuestionsList" class="questions-list"></div>
       </div>
     </section>
 
     <!-- 3. AULAS -->
     <section id="view-aulas" class="view-section">
-      <div class="card construction-box">
-        <span class="big-emoji">🚧</span>
-        <h2 class="section-title" style="margin-bottom: 8px;">Estamos em construção</h2>
-        <p class="muted">A área de Aulas ainda está sendo preparada.</p>
+      <div class="card centered-info-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14.7 3.3c-3.1.2-6.1 1.6-8.4 3.9l1.4 1.4c1.6-1.5 3.6-2.5 5.8-2.9l1.8 1.8-9.9 9.9 1.8 1.8 9.9-9.9 1.8 1.8c.5.5 1.3.5 1.8 0l.7-.7c.5-.5.5-1.3 0-1.8l-5.2-5.2c-.4-.3-.9-.4-1.5-.1z"/>
+        </svg>
+        <h2 class="section-title" style="margin-bottom: 8px;">Aulas em Preparação</h2>
+        <p class="muted">A trilha de aulas de Matemática está sendo preparada para as próximas subidas.</p>
+      </div>
+    </section>
+
+    <!-- 4. QUEM SOMOS -->
+    <section id="view-quem-somos" class="view-section">
+      <div class="card centered-info-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/>
+        </svg>
+        <h2 class="section-title" style="margin-bottom: 10px;">Quem Somos</h2>
+        <p class="muted" style="max-width: 620px; margin: 0 auto;">
+          O <strong>Escalada Matemática</strong> nasceu para organizar a jornada de estudo em Matemática do acampamento base até o topo das provas — reunindo questões, simulados e listas personalizadas em um só lugar.
+        </p>
       </div>
     </section>
 
   </main>
 
+  <!-- CANTO INFERIOR ESQUERDO FIXO: PEQUENO JIPE EM SILHUETA SEM CONTORNO BRANCO E SEM LEGENDA -->
+  <button type="button" class="jeep-add-btn" onclick="openAddModal()" aria-label="Adicionar Questão">
+    <svg viewBox="0 0 64 38" aria-hidden="true">
+      <path d="M14 6h24l5 10h11c2.2 0 4 1.8 4 4v7h-4.2a7 7 0 0 0-13.6 0H23.8a7 7 0 0 0-13.6 0H6v-9c0-1.1.9-2 2-2h3l3-10zm4 3-2 7h9V9h-7zm12 0v7h9l-3-7h-6zM17 24a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm30 0a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM3 16h2v9H3z"/>
+    </svg>
+  </button>
+
+  <!-- CANTO INFERIOR DIREITO FIXO: BONEQUINHO EM SILHUETA + QUEM SOMOS SEM CONTORNO BRANCO -->
+  <button type="button" class="quem-somos-btn" data-view="quem-somos" onclick="openView('quem-somos')">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/>
+    </svg>
+    <span>Quem Somos</span>
+  </button>
+
   <!-- ÁREA OCULTA PARA IMPRESSÃO / PDF -->
   <div id="printArea"></div>
 
-  <!-- TOAST DE NOTIFICAÇÃO -->
+  <!-- TOAST DE CONFIRMAÇÃO -->
   <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
 
-  <!-- BOTÕES FIXOS INFERIORES -->
-  <button type="button" id="themeToggleBtn" class="floating-theme-btn" onclick="toggleTheme()">
-    ☀️ Modo Claro
-  </button>
-
-  <button type="button" class="floating-add-btn" onclick="openAddModal()">
-    + Adicionar Questão
-  </button>
-
-  <!-- MODAL DE ADICIONAR QUESTÃO / IMPORTAR PDF & JSON / ESTRUTURA DE TÓPICOS -->
+  <!-- MODAL DE ADICIONAR / CLASSIFICAR QUESTÃO / IMPORTAR PDF & JSON -->
   <div id="addModalBackdrop" class="modal-backdrop" onclick="if(event.target === this) closeAddModal()">
     <div class="modal-box">
       <div class="section-header">
-        <h2 class="section-title" id="modalMainTitle">Gerenciar Questões &amp; Estrutura</h2>
+        <h2 class="section-title" id="modalMainTitle">Gerenciar Questões &amp; Arquivos</h2>
         <button type="button" class="btn btn-sm" onclick="closeAddModal()">✕ Fechar</button>
       </div>
 
       <div class="modal-tabs">
         <button type="button" class="modal-tab active" data-tab="tab-single" onclick="switchModalTab('tab-single')">
-          + Nova Questão
+          + Nova / Classificar Questão
         </button>
         <button type="button" class="modal-tab" data-tab="tab-import" onclick="switchModalTab('tab-import')">
           📄 Importar PDF / JSON
         </button>
-        <button type="button" class="modal-tab" data-tab="tab-topics" onclick="switchModalTab('tab-topics')">
-          🌳 Tópicos &amp; Subtópicos
-        </button>
       </div>
 
-      <!-- ABA 1: CADASTRO INDIVIDUAL -->
+      <!-- ABA 1: CADASTRO INDIVIDUAL / CLASSIFICAÇÃO -->
       <div id="tab-single" class="tab-pane active">
         <form id="questionForm" onsubmit="handleSaveQuestion(event)">
           <input type="hidden" id="editingQuestionId" value="" />
+          <input type="hidden" id="classifyingUnclassifiedId" value="" />
 
           <div class="filters-grid" style="margin-bottom: 12px;">
             <div>
-              <label for="qTopicSelect">Frente / Tópico *</label>
-              <select id="qTopicSelect" required onchange="populateFormSubtopics()"></select>
-            </div>
-            <div>
-              <label for="qSubtopicSelect">Subtópico (opcional)</label>
-              <select id="qSubtopicSelect">
-                <option value="">Geral da frente</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="filters-grid" style="margin-bottom: 12px;">
-            <div>
-              <label for="qSourceInput">Fonte / Vestibular</label>
-              <input type="text" id="qSourceInput" list="sourcesDatalist" placeholder="Ex.: ENEM, FUVEST, Vozes na minha cabeça..." />
+              <label for="qSourceInput">Vestibular / Fonte</label>
+              <input type="text" id="qSourceInput" list="sourcesDatalist" placeholder="Ex.: ENEM, FUVEST, Autorais..." />
               <datalist id="sourcesDatalist">
-                <option value="Vozes na minha cabeça"></option>
+                <option value="Autorais"></option>
                 <option value="ENEM"></option>
                 <option value="FUVEST"></option>
                 <option value="UNICAMP"></option>
@@ -879,8 +1022,8 @@
                 <option value="UERJ"></option>
               </datalist>
               <div style="margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px;">
-                <button type="button" class="btn btn-sm" onclick="document.getElementById('qSourceInput').value='Vozes na minha cabeça'">
-                  ✨ Vozes na minha cabeça
+                <button type="button" class="btn btn-sm" onclick="document.getElementById('qSourceInput').value='Autorais'">
+                  ✨ Autorais
                 </button>
                 <button type="button" class="btn btn-sm" onclick="document.getElementById('qSourceInput').value='ENEM'">
                   ENEM
@@ -892,18 +1035,35 @@
             </div>
 
             <div>
+              <label for="qYearInput">Ano (opcional)</label>
+              <input type="text" id="qYearInput" inputmode="numeric" maxlength="4" placeholder="Ex.: 2024" />
+            </div>
+
+            <div>
+              <label for="qTypeSelect">Tipo de Questão *</label>
+              <select id="qTypeSelect" required onchange="onFormQuestionTypeChange()">
+                <option value="Numérica">Numérica</option>
+                <option value="Múltipla escolha" selected>Múltipla escolha</option>
+                <option value="Discursiva">Discursiva</option>
+                <option value="Verdadeiro ou falso">Verdadeiro ou falso</option>
+              </select>
+            </div>
+
+            <div>
               <label for="qDifficultySelect">Dificuldade</label>
-              <select id="qDifficultySelect">
+              <select id="qDifficultySelect" disabled>
+                <option value="">Não se aplica</option>
                 <option value="Fácil">Fácil</option>
-                <option value="Média" selected>Média</option>
+                <option value="Média">Média</option>
                 <option value="Difícil">Difícil</option>
               </select>
+              <p class="field-hint" id="difficultyHintText">Fácil, Média ou Difícil é habilitado apenas para questões Numéricas.</p>
             </div>
           </div>
 
           <div style="margin-bottom: 12px;">
             <label for="qStatementInput">Enunciado completo (com alternativas juntas) *</label>
-            <textarea id="qStatementInput" required placeholder="Cole ou escreva aqui o enunciado completo já com as alternativas A, B, C, D, E..."></textarea>
+            <textarea id="qStatementInput" required placeholder="Cole ou escreva aqui o enunciado completo de Matemática..."></textarea>
           </div>
 
           <div style="margin-bottom: 16px;">
@@ -918,33 +1078,16 @@
         </form>
       </div>
 
-      <!-- ABA 2: IMPORTAR PDF, JSON & BACKUP -->
+      <!-- ABA 2: IMPORTAR PDF / JSON & BACKUP -->
       <div id="tab-import" class="tab-pane">
         <p class="muted" style="margin-bottom: 14px;">
-          <strong>Importar PDF:</strong> selecione um arquivo <code>.pdf</code> com texto para extrair o conteúdo e separar as questões automaticamente.<br />
+          <strong>Importar PDF:</strong> envie o arquivo <code>.pdf</code> direto. As questões extraídas entram automaticamente em <strong>Questões Ainda Não Classificadas</strong> sem exigir categoria antes, e só vão para os filtros depois que você classificar.<br />
           <strong>Backup &amp; JSON:</strong> exporte seu backup completo em <code>.json</code> ou importe arquivos/lotes JSON sem apagar o que já existe.
         </p>
 
-        <div class="filters-grid" style="margin-bottom: 14px;">
-          <div>
-            <label for="pdfDefaultTopicSelect">Frente padrão para questões do PDF</label>
-            <select id="pdfDefaultTopicSelect" onchange="populatePdfSubtopics()"></select>
-          </div>
-          <div>
-            <label for="pdfDefaultSubtopicSelect">Subtópico padrão do PDF</label>
-            <select id="pdfDefaultSubtopicSelect">
-              <option value="">Geral da frente</option>
-            </select>
-          </div>
-          <div>
-            <label for="pdfDefaultSourceInput">Fonte / Vestibular padrão do PDF</label>
-            <input type="text" id="pdfDefaultSourceInput" placeholder="Ex.: ENEM, FUVEST ou Vozes na minha cabeça" />
-          </div>
-        </div>
-
         <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
           <label class="btn btn-primary" style="margin: 0; cursor: pointer;">
-            📕 Selecionar Arquivo PDF (.pdf)
+            📕 Enviar PDF para Não Classificadas
             <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" style="display: none;" onchange="handlePdfFileUpload(event)" />
           </label>
           <button type="button" class="btn" onclick="exportFullBackup()">⬇️ Exportar Backup (.json)</button>
@@ -955,9 +1098,8 @@
         </div>
 
         <p class="muted" id="pdfStatusText" style="margin-bottom: 10px;"></p>
-        <div id="pdfExtractedPreview"></div>
 
-        <hr style="border: none; border-top: 1px solid var(--border-neon); margin: 18px 0;" />
+        <hr style="border: none; border-top: 1px solid var(--glass-border); margin: 18px 0;" />
 
         <label for="bulkJsonTextarea">Ou cole JSON de Questões em Massa</label>
         <textarea id="bulkJsonTextarea" placeholder="Cole aqui o JSON das questões..."></textarea>
@@ -966,31 +1108,17 @@
           <button type="button" class="btn btn-primary" onclick="importBulkJsonText()">📥 Importar JSON Colado</button>
         </div>
       </div>
-
-      <!-- ABA 3: ÁRVORE DE TÓPICOS E SUBTÓPICOS -->
-      <div id="tab-topics" class="tab-pane">
-        <div style="display: flex; gap: 8px; margin-bottom: 14px;">
-          <input type="text" id="newRootTopicInput" placeholder="Nova frente / tópico principal..." />
-          <button type="button" class="btn btn-primary" onclick="addRootTopic()">+ Adicionar Frente</button>
-        </div>
-        <div id="topicsTreeContainer"></div>
-      </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'bq_euphoria_v4_data';
-    const THEME_KEY = 'bq_euphoria_theme';
+    const STORAGE_KEY = 'escalada_matematica_preview_v2';
 
-    // Configura o worker do PDF.js quando disponível
     if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
       window.pdfjsLib.GlobalWorkerOptions.workerSrc =
         'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    /* =====================================================================
-       UTILITÁRIOS DOM PUROS (ZERO STRINGS COM TAGS HTML NO SCRIPT)
-       ===================================================================== */
     function uid(prefix = 'id') {
       return prefix + '_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36);
     }
@@ -1008,13 +1136,6 @@
       }
     }
 
-    function addOption(selectEl, value, text) {
-      const opt = document.createElement('option');
-      opt.value = value;
-      opt.textContent = text;
-      selectEl.appendChild(opt);
-    }
-
     let toastTimer = null;
     function showToast(msg) {
       const banner = document.getElementById('toastBanner');
@@ -1027,93 +1148,56 @@
       }, 2800);
     }
 
-    /* =====================================================================
-       GRADE INICIAL: 30 SUBTÓPICOS DE ÁLGEBRA + 30 DE GEOMETRIA
-       ===================================================================== */
-    function buildDefaultCurriculum() {
-      const algebraSubs = [
-        'Conjuntos numéricos e operações',
-        'Potenciação e radiciação',
-        'Produtos notáveis e fatoração',
-        'Razão, proporção e regra de três',
-        'Porcentagem e matemática financeira básica',
-        'Equação do 1º grau',
-        'Sistemas lineares 2x2 e 3x3',
-        'Inequações do 1º grau',
-        'Equação do 2º grau',
-        'Inequações do 2º grau, produto e quociente',
-        'Noções gerais de funções, domínio e imagem',
-        'Função afim (1º grau)',
-        'Função quadrática (2º grau) e vértice',
-        'Função modular e equações modulares',
-        'Função exponencial e equações exponenciais',
-        'Logaritmos: definição e propriedades',
-        'Função logarítmica e equações logarítmicas',
-        'Progressão Aritmética (PA)',
-        'Progressão Geométrica (PG)',
-        'Matrizes e operações matriciais',
-        'Determinantes e sistemas lineares (discussão)',
-        'Princípio Fundamental da Contagem (PFC)',
-        'Permutações, arranjos e combinações',
-        'Binômio de Newton',
-        'Probabilidade básica e condicional',
-        'Estatística: média, moda, mediana e dispersão',
-        'Números complexos: forma algébrica e trigonométrica',
-        'Polinômios: operações e divisão',
-        'Equações algébricas e relações de Girard',
-        'Noções de sequências e recorrências'
-      ];
-
-      const geometriaSubs = [
-        'Ângulos e retas paralelas cortadas por transversal',
-        'Triângulos: classificação e condição de existência',
-        'Congruência de triângulos',
-        'Pontos notáveis do triângulo',
-        'Teorema de Tales e semelhança de triângulos',
-        'Relações métricas no triângulo retângulo',
-        'Trigonometria no triângulo retângulo',
-        'Lei dos Senos e Lei dos Cossenos',
-        'Quadriláteros notáveis',
-        'Polígonos convexos: ângulos e diagonais',
-        'Circunferência e círculo: ângulos e arcos',
-        'Relações métricas na circunferência',
-        'Área de triângulos e quadriláteros',
-        'Área do círculo e setores circulares',
-        'Ciclo trigonométrico e arcos côngruos',
-        'Funções trigonométricas (seno, cosseno, tangente)',
-        'Identidades e transformações trigonométricas',
-        'Geometria de posição no espaço',
-        'Poliedros e relação de Euler',
-        'Prismas: áreas e volumes',
-        'Pirâmides e troncos de pirâmide',
-        'Cilindros: áreas e volumes',
-        'Cones e troncos de cone',
-        'Esferas e partes da esfera',
-        'Inscrição e circunscrição de sólidos',
-        'Geometria Analítica: ponto e distância',
-        'Geometria Analítica: estudo da reta',
-        'Geometria Analítica: circunferência',
-        'Cônicas: elipse, hipérbole e parábola',
-        'Vetores no plano e no espaço'
-      ];
-
-      return [
-        {
-          id: 'topic_algebra',
-          name: 'Álgebra',
-          subtopics: algebraSubs.map((name, idx) => ({ id: 'alg_' + (idx + 1), name, children: [] }))
-        },
-        {
-          id: 'topic_geometria',
-          name: 'Geometria',
-          subtopics: geometriaSubs.map((name, idx) => ({ id: 'geo_' + (idx + 1), name, children: [] }))
-        }
-      ];
+    function buildInitialSampleData() {
+      return {
+        unclassifiedQuestions: [
+          {
+            id: 'unclass_demo_1',
+            pdfName: 'ENEM_Matematica_Caderno_Azul.pdf',
+            statement: 'Questão 142 — Durante uma expedição de escalada, a temperatura externa T (em °C) varia linearmente com a altitude h (em km) segundo a relação T(h) = 18 - 6,5h. Em qual altitude a temperatura atinge -8 °C?\nA) 2,5 km\nB) 3,0 km\nC) 3,5 km\nD) 4,0 km\nE) 4,5 km',
+            answer: 'Gabarito: D. Fazendo -8 = 18 - 6,5h, temos 6,5h = 26, logo h = 4,0 km.',
+            createdAt: Date.now()
+          }
+        ],
+        questions: [
+          {
+            id: 'q_demo_1',
+            source: 'FUVEST',
+            year: '2024',
+            questionType: 'Numérica',
+            difficulty: 'Média',
+            statement: 'Um alpinista parte do acampamento base a 2.400 m de altitude e sobe por uma trilha retilínea com inclinação constante de 30° em relação ao plano horizontal. Após percorrer 1.800 m ao longo dessa trilha, determine a nova altitude atingida, em metros.',
+            answer: 'Resolução: A elevação vertical é Δh = 1800 · sen(30°) = 1800 · 0,5 = 900 m. Somando à altitude inicial: 2400 + 900 = 3300 m.',
+            createdAt: Date.now() - 3000
+          },
+          {
+            id: 'q_demo_2',
+            source: 'ENEM',
+            year: '2023',
+            questionType: 'Múltipla escolha',
+            difficulty: '',
+            statement: 'Para estimar a altura de um pico rochoso inacessível, um topógrafo mediu o ângulo de elevação de 45° a partir de um ponto A. Caminhando 120 m em linha reta na direção da base do pico até um ponto B, o novo ângulo de elevação passou a ser 60°. Qual expressão representa a altura h do pico, em metros?\nA) 60(3 + √3)\nB) 60(3 - √3)\nC) 120√3\nD) 120(√3 - 1)\nE) 40√3',
+            answer: 'Gabarito: A. De tg(45°) = h / d, temos d = h. De tg(60°) = h / (h - 120) = √3, vem h = √3(h - 120) => h(√3 - 1) = 120√3 => h = 120√3(√3 + 1)/2 = 60(3 + √3).',
+            createdAt: Date.now() - 2000
+          },
+          {
+            id: 'q_demo_3',
+            source: 'Autorais',
+            year: '2025',
+            questionType: 'Verdadeiro ou falso',
+            difficulty: '',
+            statement: 'Julgue os itens a seguir sobre funções exponenciais aplicadas à pressão atmosférica P(h) = P₀ · e^(-k·h), com k > 0:\nI. A função P(h) é estritamente decrescente para h ≥ 0.\nII. O gráfico de P(h) intercepta o eixo das abscissas quando h = 1/k.\nIII. A razão P(h + 1) / P(h) independe da altitude h.',
+            answer: 'Gabarito: V - F - V. Como k > 0, e^(-kh) decresce e nunca se anula; além disso, P(h+1)/P(h) = e^(-k), constante.',
+            createdAt: Date.now() - 1000
+          }
+        ],
+        lists: []
+      };
     }
 
     let state = {
-      topics: buildDefaultCurriculum(),
       questions: [],
+      unclassifiedQuestions: [],
       lists: [],
       workingList: {
         id: null,
@@ -1123,7 +1207,7 @@
       },
       activeView: null,
       selectedVestibular: null,
-      pendingPdfQuestions: []
+      pendingPanelOpen: false
     };
 
     function loadState() {
@@ -1131,54 +1215,53 @@
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed.topics) && parsed.topics.length) state.topics = parsed.topics;
-          if (Array.isArray(parsed.questions)) state.questions = parsed.questions;
+          if (Array.isArray(parsed.questions)) {
+            state.questions = parsed.questions.map(q => {
+              if ((q.source || '').trim().toLowerCase() === 'vozes na minha cabeça') {
+                return Object.assign({}, q, { source: 'Autorais' });
+              }
+              return q;
+            });
+          }
+          if (Array.isArray(parsed.unclassifiedQuestions)) state.unclassifiedQuestions = parsed.unclassifiedQuestions;
           if (Array.isArray(parsed.lists)) state.lists = parsed.lists;
           if (parsed.workingList) state.workingList = parsed.workingList;
+        } else {
+          const sample = buildInitialSampleData();
+          state.questions = sample.questions;
+          state.unclassifiedQuestions = sample.unclassifiedQuestions;
+          state.lists = sample.lists;
+          saveState();
         }
       } catch (e) {
         console.error('Erro ao ler dados locais:', e);
       }
-
-      const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
-      applyTheme(savedTheme);
+      onFormQuestionTypeChange();
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          topics: state.topics,
-          questions: state.questions,
-          lists: state.lists,
-          workingList: state.workingList
-        }));
-      } catch (e) {
-        console.error('Erro ao salvar dados locais:', e);
-        showToast('Erro ao salvar no navegador.');
-      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        questions: state.questions,
+        unclassifiedQuestions: state.unclassifiedQuestions,
+        lists: state.lists,
+        workingList: state.workingList
+      }));
     }
 
-    /* =====================================================================
-       TEMA CLARO / ESCURO
-       ===================================================================== */
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem(THEME_KEY, theme);
-      const btn = document.getElementById('themeToggleBtn');
-      btn.textContent = theme === 'dark' ? '☀️ Modo Claro' : '🌙 Modo Escuro';
+    /* NAVEGAÇÃO LIMPA: VOLTA PARA A PAISAGEM DA MONTANHA AO CLICAR NO LOGOTIPO */
+    function returnToLanding() {
+      state.activeView = null;
+      document.querySelectorAll('.topic-nav-btn, .quem-somos-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.remove('active');
+      });
     }
 
-    function toggleTheme() {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
-      applyTheme(current === 'dark' ? 'light' : 'dark');
-    }
-
-    /* =====================================================================
-       NAVEGAÇÃO DOS 3 TÓPICOS
-       ===================================================================== */
     function openView(viewName) {
       state.activeView = viewName;
-      document.querySelectorAll('.pillar-btn').forEach(btn => {
+      document.querySelectorAll('.topic-nav-btn, .quem-somos-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.view === viewName);
       });
       document.querySelectorAll('.view-section').forEach(sec => {
@@ -1186,7 +1269,8 @@
       });
 
       if (viewName === 'banco') {
-        populateFilterTopics();
+        populateFilterVestibulares();
+        renderUnclassifiedQuestions();
         renderBancoQuestions();
         renderSavedListsBar();
         renderWorkingList();
@@ -1195,108 +1279,155 @@
       }
     }
 
-    /* =====================================================================
-       HELPERS DA ÁRVORE DE SUBTÓPICOS
-       ===================================================================== */
-    function flattenSubtopics(nodes, prefix = '') {
-      let result = [];
-      (nodes || []).forEach(node => {
-        const label = prefix ? prefix + ' › ' + node.name : node.name;
-        result.push({ id: node.id, label: label, name: node.name });
-        if (node.children && node.children.length) {
-          result = result.concat(flattenSubtopics(node.children, label));
-        }
-      });
-      return result;
+    function addOption(selectEl, value, text) {
+      const opt = document.createElement('option');
+      opt.value = value;
+      opt.textContent = text;
+      selectEl.appendChild(opt);
     }
 
-    function findSubtopicLabel(topicId, subtopicId) {
-      if (!subtopicId) return '';
-      const topic = state.topics.find(t => t.id === topicId);
-      if (!topic) return '';
-      const flat = flattenSubtopics(topic.subtopics);
-      const found = flat.find(s => s.id === subtopicId);
-      return found ? found.label : '';
-    }
-
-    function getDescendantSubtopicIds(nodes, targetId) {
-      for (const node of (nodes || [])) {
-        if (node.id === targetId) {
-          return [node.id].concat(flattenSubtopics(node.children).map(c => c.id));
-        }
-        const deep = getDescendantSubtopicIds(node.children, targetId);
-        if (deep.length) return deep;
+    /* QUESTÕES AINDA NÃO CLASSIFICADAS (VINDAS DO PDF - NO FINAL DO BANCO) */
+    function togglePendingQuestionsPanel() {
+      state.pendingPanelOpen = !state.pendingPanelOpen;
+      const panel = document.getElementById('pendingQuestionsPanel');
+      if (panel) {
+        panel.classList.toggle('open', state.pendingPanelOpen);
       }
-      return [];
+      renderUnclassifiedQuestions();
     }
 
-    /* =====================================================================
-       FILTROS E LISTAGEM DO BANCO DE QUESTÕES
-       ===================================================================== */
-    function populateFilterTopics() {
-      const topicSel = document.getElementById('filterTopic');
-      const currentVal = topicSel.value;
-      clearElement(topicSel);
-      addOption(topicSel, '', 'Todas as frentes');
-      state.topics.forEach(t => addOption(topicSel, t.id, t.name));
-      topicSel.value = currentVal;
-      onFilterTopicChange(false);
+    function renderUnclassifiedQuestions() {
+      const listEl = document.getElementById('unclassifiedQuestionsList');
+      const badgeEl = document.getElementById('unclassifiedCountBadge');
+      const panelEl = document.getElementById('pendingQuestionsPanel');
+      clearElement(listEl);
+
+      const pending = state.unclassifiedQuestions || [];
+      badgeEl.textContent = pending.length + (pending.length === 1 ? ' pendente' : ' pendentes');
+      if (panelEl) {
+        panelEl.classList.toggle('open', Boolean(state.pendingPanelOpen));
+      }
+
+      if (!pending.length) {
+        listEl.appendChild(
+          el('p', 'muted', 'Nenhuma questão pendente de classificação no momento. Clique no jipe no canto inferior esquerdo > Importar PDF / JSON.')
+        );
+        return;
+      }
+
+      pending.forEach((item, idx) => {
+        const card = el('article', 'unclassified-item');
+
+        const top = el('div', 'unclassified-top');
+        const badges = el('div', 'unclassified-badges');
+        badges.appendChild(el('span', 'badge badge-pending', 'Não classificada #' + (idx + 1)));
+        if (item.pdfName) {
+          badges.appendChild(el('span', 'badge', '📕 ' + item.pdfName));
+        }
+        top.appendChild(badges);
+
+        const actions = el('div', 'unclassified-actions');
+        const classifyBtn = el('button', 'btn btn-sm btn-primary', '🏷️ Classificar e Postar');
+        classifyBtn.type = 'button';
+        classifyBtn.onclick = function() { startClassifyUnclassified(item.id); };
+
+        const delBtn = el('button', 'btn btn-sm btn-danger', '🗑️ Descartar');
+        delBtn.type = 'button';
+        delBtn.onclick = function() { deleteUnclassifiedQuestion(item.id); };
+
+        actions.appendChild(classifyBtn);
+        actions.appendChild(delBtn);
+        top.appendChild(actions);
+
+        card.appendChild(top);
+        card.appendChild(el('div', 'q-statement', item.statement));
+        listEl.appendChild(card);
+      });
     }
 
-    function onFilterTopicChange(shouldRender = true) {
-      const topicId = document.getElementById('filterTopic').value;
-      const subSel = document.getElementById('filterSubtopic');
-      const prevSub = subSel.value;
-      clearElement(subSel);
-      addOption(subSel, '', 'Todos os subtópicos');
+    function startClassifyUnclassified(unclassId) {
+      const found = (state.unclassifiedQuestions || []).find(item => item.id === unclassId);
+      if (!found) return;
+      openAddModal();
+      switchModalTab('tab-single');
+      document.getElementById('editingQuestionId').value = '';
+      document.getElementById('classifyingUnclassifiedId').value = found.id;
+      document.getElementById('qSourceInput').value = '';
+      document.getElementById('qTypeSelect').value = 'Múltipla escolha';
+      onFormQuestionTypeChange();
+      document.getElementById('qStatementInput').value = found.statement || '';
+      document.getElementById('qAnswerInput').value = found.answer || '';
+      document.getElementById('saveQuestionBtn').textContent = 'Classificar e Postar';
+    }
 
-      const topicsToList = topicId
-        ? state.topics.filter(t => t.id === topicId)
-        : state.topics;
+    function deleteUnclassifiedQuestion(unclassId) {
+      state.unclassifiedQuestions = state.unclassifiedQuestions.filter(item => item.id !== unclassId);
+      saveState();
+      renderUnclassifiedQuestions();
+      showToast('Questão não classificada removida.');
+    }
 
-      topicsToList.forEach(t => {
-        flattenSubtopics(t.subtopics).forEach(sub => {
-          addOption(subSel, sub.id, topicId ? sub.label : t.name + ' › ' + sub.label);
-        });
+    /* FILTROS DO BANCO DE QUESTÕES */
+    function populateFilterVestibulares() {
+      const vestSel = document.getElementById('filterVestibular');
+      const currentVal = vestSel.value;
+      clearElement(vestSel);
+      addOption(vestSel, '', 'Todos os vestibulares');
+
+      const sources = new Set();
+      state.questions.forEach(q => {
+        const src = (q.source || '').trim();
+        if (src) sources.add(src);
       });
 
-      subSel.value = prevSub;
-      if (shouldRender) renderBancoQuestions();
+      Array.from(sources)
+        .sort((a, b) => a.localeCompare(b, 'pt-BR'))
+        .forEach(src => addOption(vestSel, src, src));
+
+      if (currentVal && sources.has(currentVal)) {
+        vestSel.value = currentVal;
+      }
+    }
+
+    function onFilterTypeChange() {
+      const typeVal = document.getElementById('filterType').value;
+      const diffSel = document.getElementById('filterDifficulty');
+      if (typeVal && typeVal !== 'Numérica') {
+        diffSel.value = '';
+        diffSel.disabled = true;
+      } else {
+        diffSel.disabled = false;
+      }
+      renderBancoQuestions();
     }
 
     function clearBancoFilters() {
       document.getElementById('filterSearch').value = '';
-      document.getElementById('filterTopic').value = '';
-      onFilterTopicChange(false);
-      document.getElementById('filterSubtopic').value = '';
-      document.getElementById('filterDifficulty').value = '';
+      document.getElementById('filterVestibular').value = '';
+      document.getElementById('filterType').value = '';
+      const diffSel = document.getElementById('filterDifficulty');
+      diffSel.value = '';
+      diffSel.disabled = false;
       renderBancoQuestions();
     }
 
     function renderBancoQuestions() {
       const search = document.getElementById('filterSearch').value.trim().toLowerCase();
-      const topicId = document.getElementById('filterTopic').value;
-      const subtopicId = document.getElementById('filterSubtopic').value;
+      const vestibular = document.getElementById('filterVestibular').value;
+      const qType = document.getElementById('filterType').value;
       const diff = document.getElementById('filterDifficulty').value;
 
       document.getElementById('bancoCounterText').textContent =
-        state.questions.length + (state.questions.length === 1 ? ' questão cadastrada' : ' questões cadastradas');
-
-      let allowedSubIds = [];
-      if (subtopicId) {
-        for (const t of state.topics) {
-          const ids = getDescendantSubtopicIds(t.subtopics, subtopicId);
-          if (ids.length) {
-            allowedSubIds = ids;
-            break;
-          }
-        }
-      }
+        state.questions.length + (state.questions.length === 1 ? ' questão classificada' : ' questões classificadas');
 
       const filtered = state.questions.filter(q => {
-        if (topicId && q.topicId !== topicId) return false;
-        if (subtopicId && !allowedSubIds.includes(q.subtopicId)) return false;
-        if (diff && q.difficulty !== diff) return false;
+        if (vestibular && (q.source || '').trim() !== vestibular) return false;
+        const itemType = q.questionType || 'Múltipla escolha';
+        if (qType && itemType !== qType) return false;
+        if (diff) {
+          if (itemType !== 'Numérica') return false;
+          if (q.difficulty !== diff) return false;
+        }
         if (search) {
           const hay = (q.statement + ' ' + (q.source || '') + ' ' + (q.answer || '')).toLowerCase();
           if (!hay.includes(search)) return false;
@@ -1311,7 +1442,7 @@
       clearElement(container);
 
       if (!filtered.length) {
-        const emptyMsg = el('p', 'muted', 'Nenhuma questão encontrada. Clique em + Adicionar Questão no canto inferior direito para cadastrar ou importar PDF/JSON.');
+        const emptyMsg = el('p', 'muted', 'Nenhuma questão classificada encontrada. Classifique questões pendentes acima ou adicione pelo jipe no canto inferior esquerdo.');
         container.appendChild(emptyMsg);
         return;
       }
@@ -1322,18 +1453,22 @@
     }
 
     function createQuestionCardElement(q, allowListToggle = true) {
-      const topicObj = state.topics.find(t => t.id === q.topicId);
-      const topicName = topicObj ? topicObj.name : 'Sem frente';
-      const subLabel = findSubtopicLabel(q.topicId, q.subtopicId);
       const inList = state.workingList.questionIds.includes(q.id);
+      const itemType = q.questionType || 'Múltipla escolha';
 
       const card = el('article', 'question-card' + (inList ? ' selected-in-list' : ''));
 
       const meta = el('div', 'q-meta');
-      meta.appendChild(el('span', 'badge badge-grad', topicName));
-      if (subLabel) meta.appendChild(el('span', 'badge', subLabel));
-      if (q.source) meta.appendChild(el('span', 'badge', '🏛️ ' + q.source));
-      meta.appendChild(el('span', 'badge', q.difficulty || 'Média'));
+      if (q.source) {
+        meta.appendChild(el('span', 'badge badge-alpine', '⛰️ ' + q.source));
+      }
+      if (q.year) {
+        meta.appendChild(el('span', 'badge', '📅 ' + q.year));
+      }
+      meta.appendChild(el('span', 'badge badge-sky', itemType));
+      if (itemType === 'Numérica' && q.difficulty) {
+        meta.appendChild(el('span', 'badge', 'Dificuldade: ' + q.difficulty));
+      }
       card.appendChild(meta);
 
       card.appendChild(el('div', 'q-statement', q.statement));
@@ -1381,54 +1516,110 @@
       return card;
     }
 
-    /* =====================================================================
-       VESTIBULARES
-       ===================================================================== */
-    function renderVestibularesView() {
-      const counts = {};
+    /* VESTIBULARES E SIMULADOS (FILTROS: VESTIBULAR, ANO, TIPO: DISCURSIVA OU OBJETIVA) */
+    function isAuthorialSource(src) {
+      const normalized = (src || '').trim().toLowerCase();
+      return normalized === 'autorais' || normalized === 'autoral' || normalized === 'vozes na minha cabeça';
+    }
+
+    function isQuestionObjectiveOrDiscursive(q, filterKind) {
+      if (!filterKind) return true;
+      const t = (q.questionType || 'Múltipla escolha').toLowerCase();
+      if (filterKind === 'Discursiva') {
+        return t === 'discursiva';
+      }
+      if (filterKind === 'Objetiva') {
+        return t === 'múltipla escolha' || t === 'verdadeiro ou falso' || t === 'numérica' || t === 'objetiva';
+      }
+      return true;
+    }
+
+    function clearVestibularFilters() {
+      document.getElementById('vestFilterSource').value = '';
+      document.getElementById('vestFilterYear').value = '';
+      document.getElementById('vestFilterType').value = '';
+      state.selectedVestibular = null;
+      renderVestibularesView();
+    }
+
+    function populateVestibularFilterOptions() {
+      const sourceSel = document.getElementById('vestFilterSource');
+      const yearSel = document.getElementById('vestFilterYear');
+      const prevSource = sourceSel.value;
+      const prevYear = yearSel.value;
+
+      clearElement(sourceSel);
+      addOption(sourceSel, '', 'Todos os vestibulares');
+      clearElement(yearSel);
+      addOption(yearSel, '', 'Todos os anos');
+
+      const sources = new Set();
+      const years = new Set();
+
       state.questions.forEach(q => {
         const src = (q.source || '').trim();
-        if (src) counts[src] = (counts[src] || 0) + 1;
+        if (!src || isAuthorialSource(src)) return;
+        sources.add(src);
+        const yr = (q.year || '').trim();
+        if (yr) years.add(yr);
       });
 
-      const names = Object.keys(counts).sort((a, b) => a.localeCompare(b, 'pt-BR'));
-      const chipsContainer = document.getElementById('vestibularesChips');
+      Array.from(sources)
+        .sort((a, b) => a.localeCompare(b, 'pt-BR'))
+        .forEach(src => addOption(sourceSel, src, src));
+
+      Array.from(years)
+        .sort((a, b) => b.localeCompare(a, 'pt-BR'))
+        .forEach(yr => addOption(yearSel, yr, yr));
+
+      if (prevSource && sources.has(prevSource)) sourceSel.value = prevSource;
+      if (prevYear && years.has(prevYear)) yearSel.value = prevYear;
+    }
+
+    function renderVestibularesView() {
+      populateVestibularFilterOptions();
+
+      const sourceSel = document.getElementById('vestFilterSource');
+      const selectedSource = sourceSel.value;
+      const selectedYear = document.getElementById('vestFilterYear').value;
+      const selectedType = document.getElementById('vestFilterType').value;
+
       const listContainer = document.getElementById('vestibularQuestionsList');
-      clearElement(chipsContainer);
       clearElement(listContainer);
 
-      if (!names.length) {
+      const vestibularQuestions = state.questions.filter(q => {
+        const src = (q.source || '').trim();
+        return src && !isAuthorialSource(src);
+      });
+
+      if (!vestibularQuestions.length) {
         listContainer.appendChild(
-          el('p', 'muted', 'Nenhum vestibular encontrado ainda. Adicione questões preenchendo o campo Fonte / Vestibular (como ENEM, FUVEST ou Vozes na minha cabeça) e eles aparecerão aqui automaticamente.')
+          el('p', 'muted', 'Nenhum vestibular ou simulado encontrado ainda. Classifique questões preenchendo o campo Vestibular / Fonte (como ENEM ou FUVEST) e elas aparecerão aqui automaticamente.')
         );
         return;
       }
 
-      if (!state.selectedVestibular || !counts[state.selectedVestibular]) {
-        state.selectedVestibular = names[0];
-      }
-
-      names.forEach(name => {
-        const chip = el('button', 'vest-chip' + (state.selectedVestibular === name ? ' active' : ''));
-        chip.type = 'button';
-        chip.appendChild(el('span', '', name));
-        chip.appendChild(el('span', 'badge', String(counts[name])));
-        chip.onclick = function() {
-          state.selectedVestibular = name;
-          renderVestibularesView();
-        };
-        chipsContainer.appendChild(chip);
+      const matching = vestibularQuestions.filter(q => {
+        const src = (q.source || '').trim();
+        if (selectedSource && src !== selectedSource) return false;
+        if (selectedYear && (q.year || '').trim() !== selectedYear) return false;
+        if (!isQuestionObjectiveOrDiscursive(q, selectedType)) return false;
+        return true;
       });
 
-      const matching = state.questions.filter(q => (q.source || '').trim() === state.selectedVestibular);
+      if (!matching.length) {
+        listContainer.appendChild(
+          el('p', 'muted', 'Nenhuma questão encontrada para a combinação de Vestibular, Ano e Tipo selecionada.')
+        );
+        return;
+      }
+
       matching.forEach(q => {
         listContainer.appendChild(createQuestionCardElement(q, false));
       });
     }
 
-    /* =====================================================================
-       LISTAS & EXPORTAÇÃO WORD / PDF
-       ===================================================================== */
+    /* LISTAS & EXPORTAÇÃO WORD / PDF */
     function toggleQuestionInList(qId) {
       const idx = state.workingList.questionIds.indexOf(qId);
       if (idx >= 0) {
@@ -1622,7 +1813,7 @@
       const h1 = el('h1', '', title);
       h1.style.fontSize = '20pt';
       h1.style.marginBottom = '6px';
-      h1.style.borderBottom = '2px solid #222';
+      h1.style.borderBottom = '2px solid #1D2D3D';
       h1.style.paddingBottom = '6px';
       wrapper.appendChild(h1);
 
@@ -1715,14 +1906,10 @@
       window.print();
     }
 
-    /* =====================================================================
-       MODAL: ADICIONAR / EDITAR QUESTÃO
-       ===================================================================== */
+    /* MODAL: ADICIONAR / CLASSIFICAR / EDITAR QUESTÃO */
     function openAddModal() {
       document.getElementById('addModalBackdrop').classList.add('open');
-      populateFormTopics();
-      populatePdfTopics();
-      renderTopicsTree();
+      onFormQuestionTypeChange();
     }
 
     function closeAddModal() {
@@ -1739,50 +1926,26 @@
       });
     }
 
-    function populateFormTopics() {
-      const sel = document.getElementById('qTopicSelect');
-      const prev = sel.value;
-      clearElement(sel);
-      state.topics.forEach(t => addOption(sel, t.id, t.name));
-      if (prev && state.topics.some(t => t.id === prev)) sel.value = prev;
-      populateFormSubtopics();
+    function onFormQuestionTypeChange() {
+      const qType = document.getElementById('qTypeSelect').value;
+      const diffSel = document.getElementById('qDifficultySelect');
+      const hint = document.getElementById('difficultyHintText');
+
+      if (qType === 'Numérica') {
+        diffSel.disabled = false;
+        if (!diffSel.value) diffSel.value = 'Média';
+        hint.textContent = 'Selecione Fácil, Média ou Difícil para esta questão numérica.';
+      } else {
+        diffSel.value = '';
+        diffSel.disabled = true;
+        hint.textContent = 'Fácil, Média ou Difícil é habilitado apenas para questões Numéricas.';
+      }
     }
 
-    function populateFormSubtopics() {
-      const topicId = document.getElementById('qTopicSelect').value;
-      const subSel = document.getElementById('qSubtopicSelect');
-      clearElement(subSel);
-      addOption(subSel, '', 'Geral da frente');
-      const topic = state.topics.find(t => t.id === topicId);
-      if (!topic) return;
-      flattenSubtopics(topic.subtopics).forEach(sub => addOption(subSel, sub.id, sub.label));
-    }
-
-    function populatePdfTopics() {
-      const sel = document.getElementById('pdfDefaultTopicSelect');
-      const prev = sel.value;
-      clearElement(sel);
-      state.topics.forEach(t => addOption(sel, t.id, t.name));
-      if (prev && state.topics.some(t => t.id === prev)) sel.value = prev;
-      populatePdfSubtopics();
-    }
-
-    function populatePdfSubtopics() {
-      const topicId = document.getElementById('pdfDefaultTopicSelect').value;
-      const subSel = document.getElementById('pdfDefaultSubtopicSelect');
-      clearElement(subSel);
-      addOption(subSel, '', 'Geral da frente');
-      const topic = state.topics.find(t => t.id === topicId);
-      if (!topic) return;
-      flattenSubtopics(topic.subtopics).forEach(sub => addOption(subSel, sub.id, sub.label));
-    }
-
-    /* =====================================================================
-       EXTRAÇÃO DE TEXTO DE PDF E SEPARAÇÃO EM QUESTÕES
-       ===================================================================== */
+    /* EXTRAÇÃO DE TEXTO DE PDF E ENVIO DIRETO PARA NÃO CLASSIFICADAS */
     async function extractTextFromPdfFile(file) {
       if (!window.pdfjsLib) {
-        throw new Error('Biblioteca PDF.js não carregada. Verifique a conexão com a internet ou use a importação JSON.');
+        throw new Error('Biblioteca PDF.js não carregada. Verifique sua conexão ou use a importação JSON.');
       }
       const arrayBuffer = await file.arrayBuffer();
       const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
@@ -1815,7 +1978,7 @@
       return fullText.trim();
     }
 
-    function splitExtractedTextIntoQuestions(rawText, defaultTopicId, defaultSubtopicId, defaultSource) {
+    function splitExtractedTextIntoStatements(rawText) {
       const cleaned = String(rawText || '')
         .replace(/\r\n/g, '\n')
         .replace(/\n{3,}/g, '\n\n')
@@ -1846,14 +2009,7 @@
         if (!chunks.length) chunks = [cleaned];
       }
 
-      return chunks.map(statement => ({
-        topicId: defaultTopicId,
-        subtopicId: defaultSubtopicId,
-        source: defaultSource,
-        difficulty: 'Média',
-        statement: statement,
-        answer: ''
-      }));
+      return chunks;
     }
 
     async function handlePdfFileUpload(event) {
@@ -1862,14 +2018,7 @@
       if (!file) return;
 
       const statusEl = document.getElementById('pdfStatusText');
-      const previewEl = document.getElementById('pdfExtractedPreview');
-      const topicId = document.getElementById('pdfDefaultTopicSelect').value || state.topics[0].id;
-      const subtopicId = document.getElementById('pdfDefaultSubtopicSelect').value || '';
-      const sourceInput = document.getElementById('pdfDefaultSourceInput').value.trim();
-      const defaultSource = sourceInput || file.name.replace(/\.pdf$/i, '');
-
       statusEl.textContent = 'Lendo "' + file.name + '"...';
-      clearElement(previewEl);
 
       try {
         const extractedText = await extractTextFromPdfFile(file);
@@ -1878,96 +2027,45 @@
           return;
         }
 
-        const drafts = splitExtractedTextIntoQuestions(extractedText, topicId, subtopicId, defaultSource);
-        state.pendingPdfQuestions = drafts;
+        const statements = splitExtractedTextIntoStatements(extractedText);
+        statements.forEach(statement => {
+          state.unclassifiedQuestions.unshift({
+            id: uid('unclass'),
+            pdfName: file.name,
+            statement: statement,
+            answer: '',
+            createdAt: Date.now()
+          });
+        });
+
+        saveState();
+        state.pendingPanelOpen = true;
+        renderUnclassifiedQuestions();
         statusEl.textContent =
-          'PDF processado: ' + drafts.length +
-          (drafts.length === 1 ? ' bloco/questão identificado' : ' blocos/questões identificados') +
-          ' em "' + file.name + '". Revise abaixo e clique em Importar.';
-        renderPdfDraftsPreview();
+          statements.length +
+          (statements.length === 1 ? ' questão enviada' : ' questões enviadas') +
+          ' para "Questões Pendentes" sem categoria prévia.';
+        closeAddModal();
+        if (state.activeView !== 'banco') {
+          openView('banco');
+        }
+        showToast(statements.length + ' enviada(s) para Questões Pendentes!');
       } catch (err) {
         console.error(err);
         statusEl.textContent = 'Erro ao ler o PDF: ' + (err.message || 'verifique o arquivo') + '.';
       }
     }
 
-    function renderPdfDraftsPreview() {
-      const previewEl = document.getElementById('pdfExtractedPreview');
-      clearElement(previewEl);
-      const drafts = state.pendingPdfQuestions || [];
-      if (!drafts.length) return;
-
-      const box = el('div', 'pdf-preview-box');
-      const header = el('div', 'pdf-preview-header');
-      header.appendChild(el('strong', '', 'Prévia extraída do PDF (' + drafts.length + ')'));
-
-      const headerActions = el('div', 'pdf-preview-actions');
-      const discardBtn = el('button', 'btn btn-sm', 'Descartar');
-      discardBtn.type = 'button';
-      discardBtn.onclick = clearPdfDrafts;
-
-      const confirmBtn = el('button', 'btn btn-sm btn-primary', '✓ Importar ' + drafts.length + ' para o Banco');
-      confirmBtn.type = 'button';
-      confirmBtn.onclick = confirmImportPdfDrafts;
-
-      headerActions.appendChild(discardBtn);
-      headerActions.appendChild(confirmBtn);
-      header.appendChild(headerActions);
-      box.appendChild(header);
-
-      drafts.forEach((d, idx) => {
-        const card = el('div', 'pdf-draft-card');
-        const top = el('div', 'pdf-draft-top');
-        top.appendChild(el('span', 'badge', 'Trecho ' + (idx + 1)));
-
-        const rmBtn = el('button', 'btn btn-sm btn-danger', 'Remover');
-        rmBtn.type = 'button';
-        rmBtn.onclick = function() {
-          state.pendingPdfQuestions.splice(idx, 1);
-          renderPdfDraftsPreview();
-        };
-        top.appendChild(rmBtn);
-        card.appendChild(top);
-
-        const ta = document.createElement('textarea');
-        ta.style.minHeight = '85px';
-        ta.value = d.statement;
-        ta.onchange = function() {
-          if (state.pendingPdfQuestions[idx]) {
-            state.pendingPdfQuestions[idx].statement = ta.value;
-          }
-        };
-        card.appendChild(ta);
-
-        box.appendChild(card);
-      });
-
-      previewEl.appendChild(box);
-    }
-
-    function clearPdfDrafts() {
-      state.pendingPdfQuestions = [];
-      document.getElementById('pdfStatusText').textContent = '';
-      renderPdfDraftsPreview();
-    }
-
-    function confirmImportPdfDrafts() {
-      const valid = (state.pendingPdfQuestions || []).filter(d => d.statement && d.statement.trim());
-      if (!valid.length) {
-        showToast('Nenhuma questão válida para importar.');
-        return;
-      }
-      mergeImportedData(valid);
-      clearPdfDrafts();
-    }
-
     function handleSaveQuestion(e) {
       e.preventDefault();
       const editId = document.getElementById('editingQuestionId').value;
-      const topicId = document.getElementById('qTopicSelect').value;
-      const subtopicId = document.getElementById('qSubtopicSelect').value;
+      const classifyId = document.getElementById('classifyingUnclassifiedId').value;
       const source = document.getElementById('qSourceInput').value.trim();
-      const difficulty = document.getElementById('qDifficultySelect').value;
+      const year = document.getElementById('qYearInput').value.trim();
+      const questionType = document.getElementById('qTypeSelect').value || 'Múltipla escolha';
+      const difficulty = questionType === 'Numérica'
+        ? (document.getElementById('qDifficultySelect').value || 'Média')
+        : '';
       const statement = document.getElementById('qStatementInput').value.trim();
       const answer = document.getElementById('qAnswerInput').value.trim();
 
@@ -1978,9 +2076,9 @@
         if (idx >= 0) {
           state.questions[idx] = {
             id: state.questions[idx].id,
-            topicId: topicId,
-            subtopicId: subtopicId,
             source: source,
+            year: year,
+            questionType: questionType,
             difficulty: difficulty,
             statement: statement,
             answer: answer,
@@ -1991,21 +2089,31 @@
       } else {
         state.questions.unshift({
           id: uid('q'),
-          topicId: topicId,
-          subtopicId: subtopicId,
           source: source,
+          year: year,
+          questionType: questionType,
           difficulty: difficulty,
           statement: statement,
           answer: answer,
           createdAt: Date.now()
         });
-        showToast('Questão salva no banco!');
+
+        if (classifyId) {
+          state.unclassifiedQuestions = state.unclassifiedQuestions.filter(item => item.id !== classifyId);
+          showToast('Questão classificada e postada!');
+        } else {
+          showToast('Questão salva no banco!');
+        }
       }
 
       saveState();
       resetQuestionForm();
       closeAddModal();
-      if (state.activeView === 'banco') renderBancoQuestions();
+      if (state.activeView === 'banco') {
+        populateFilterVestibulares();
+        renderUnclassifiedQuestions();
+        renderBancoQuestions();
+      }
       if (state.activeView === 'vestibulares') renderVestibularesView();
     }
 
@@ -2015,11 +2123,15 @@
       openAddModal();
       switchModalTab('tab-single');
       document.getElementById('editingQuestionId').value = q.id;
-      document.getElementById('qTopicSelect').value = q.topicId;
-      populateFormSubtopics();
-      document.getElementById('qSubtopicSelect').value = q.subtopicId || '';
+      document.getElementById('classifyingUnclassifiedId').value = '';
       document.getElementById('qSourceInput').value = q.source || '';
-      document.getElementById('qDifficultySelect').value = q.difficulty || 'Média';
+      document.getElementById('qYearInput').value = q.year || '';
+      const qType = q.questionType || 'Múltipla escolha';
+      document.getElementById('qTypeSelect').value = qType;
+      onFormQuestionTypeChange();
+      if (qType === 'Numérica') {
+        document.getElementById('qDifficultySelect').value = q.difficulty || 'Média';
+      }
       document.getElementById('qStatementInput').value = q.statement || '';
       document.getElementById('qAnswerInput').value = q.answer || '';
       document.getElementById('saveQuestionBtn').textContent = 'Atualizar Questão';
@@ -2030,6 +2142,7 @@
       state.workingList.questionIds = state.workingList.questionIds.filter(id => id !== qId);
       saveState();
       if (state.activeView === 'banco') {
+        populateFilterVestibulares();
         renderBancoQuestions();
         renderWorkingList();
       }
@@ -2039,28 +2152,30 @@
 
     function resetQuestionForm() {
       document.getElementById('editingQuestionId').value = '';
+      document.getElementById('classifyingUnclassifiedId').value = '';
       document.getElementById('qSourceInput').value = '';
-      document.getElementById('qDifficultySelect').value = 'Média';
+      document.getElementById('qYearInput').value = '';
+      document.getElementById('qTypeSelect').value = 'Múltipla escolha';
+      onFormQuestionTypeChange();
       document.getElementById('qStatementInput').value = '';
       document.getElementById('qAnswerInput').value = '';
       document.getElementById('saveQuestionBtn').textContent = 'Salvar Questão';
     }
 
-    /* =====================================================================
-       IMPORTAÇÃO E BACKUP JSON
-       ===================================================================== */
+    /* IMPORTAÇÃO E BACKUP JSON */
     function exportFullBackup() {
       const payload = {
+        app: 'Escalada Matemática - Banco de Questões',
         exportedAt: new Date().toISOString(),
-        topics: state.topics,
         questions: state.questions,
+        unclassifiedQuestions: state.unclassifiedQuestions,
         lists: state.lists
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'backup-banco-questoes-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.download = 'backup-escalada-matematica-' + new Date().toISOString().slice(0, 10) + '.json';
       a.click();
       URL.revokeObjectURL(url);
       showToast('Backup (.json) baixado!');
@@ -2069,10 +2184,16 @@
     function mergeImportedData(data) {
       let addedCount = 0;
 
-      if (Array.isArray(data.topics)) {
-        data.topics.forEach(impT => {
-          if (!state.topics.some(t => t.id === impT.id || t.name.toLowerCase() === impT.name.toLowerCase())) {
-            state.topics.push(impT);
+      if (Array.isArray(data.unclassifiedQuestions)) {
+        data.unclassifiedQuestions.forEach(uq => {
+          if (uq && uq.statement) {
+            state.unclassifiedQuestions.unshift({
+              id: uid('unclass'),
+              pdfName: uq.pdfName || '',
+              statement: uq.statement,
+              answer: uq.answer || '',
+              createdAt: uq.createdAt || Date.now()
+            });
           }
         });
       }
@@ -2080,34 +2201,15 @@
       const incomingQuestions = Array.isArray(data) ? data : (Array.isArray(data.questions) ? data.questions : []);
       incomingQuestions.forEach(q => {
         if (!q.statement) return;
-        let resolvedTopicId = q.topicId;
-        if (!state.topics.some(t => t.id === resolvedTopicId)) {
-          const byName = state.topics.find(t => t.name.toLowerCase() === String(q.topic || '').toLowerCase());
-          resolvedTopicId = byName ? byName.id : state.topics[0].id;
-        }
-
-        let resolvedSubId = q.subtopicId || '';
-        if (!resolvedSubId && q.subtopic) {
-          const topicObj = state.topics.find(t => t.id === resolvedTopicId);
-          if (topicObj) {
-            const flat = flattenSubtopics(topicObj.subtopics);
-            const match = flat.find(s => s.name.toLowerCase() === q.subtopic.toLowerCase());
-            if (match) {
-              resolvedSubId = match.id;
-            } else {
-              const newSub = { id: uid('sub'), name: q.subtopic, children: [] };
-              topicObj.subtopics.push(newSub);
-              resolvedSubId = newSub.id;
-            }
-          }
-        }
+        const qType = q.questionType || 'Múltipla escolha';
+        const diff = qType === 'Numérica' ? (q.difficulty || 'Média') : '';
 
         state.questions.unshift({
           id: uid('q'),
-          topicId: resolvedTopicId,
-          subtopicId: resolvedSubId,
           source: q.source || '',
-          difficulty: q.difficulty || 'Média',
+          year: q.year ? String(q.year).trim() : '',
+          questionType: qType,
+          difficulty: diff,
           statement: q.statement,
           answer: q.answer || ''
         });
@@ -2123,11 +2225,9 @@
       }
 
       saveState();
-      populateFormTopics();
-      populatePdfTopics();
-      renderTopicsTree();
       if (state.activeView === 'banco') {
-        populateFilterTopics();
+        populateFilterVestibulares();
+        renderUnclassifiedQuestions();
         renderBancoQuestions();
         renderSavedListsBar();
       }
@@ -2161,121 +2261,6 @@
       };
       reader.readAsText(file);
       event.target.value = '';
-    }
-
-    /* =====================================================================
-       GERENCIAMENTO DE TÓPICOS E SUBTÓPICOS MULTINÍVEL
-       ===================================================================== */
-    function addRootTopic() {
-      const input = document.getElementById('newRootTopicInput');
-      const name = input.value.trim();
-      if (!name) return;
-      state.topics.push({ id: uid('topic'), name: name, subtopics: [] });
-      input.value = '';
-      saveState();
-      populateFormTopics();
-      populatePdfTopics();
-      renderTopicsTree();
-      showToast('Frente adicionada!');
-    }
-
-    function addChildSubtopic(topicId, parentSubId = null) {
-      const name = prompt('Nome do novo subtópico:');
-      if (!name || !name.trim()) return;
-      const topic = state.topics.find(t => t.id === topicId);
-      if (!topic) return;
-
-      const newNode = { id: uid('sub'), name: name.trim(), children: [] };
-      if (!parentSubId) {
-        topic.subtopics.push(newNode);
-      } else {
-        const insertDeep = function(nodes) {
-          for (const n of nodes) {
-            if (n.id === parentSubId) {
-              n.children = n.children || [];
-              n.children.push(newNode);
-              return true;
-            }
-            if (n.children && insertDeep(n.children)) return true;
-          }
-          return false;
-        };
-        insertDeep(topic.subtopics);
-      }
-
-      saveState();
-      populateFormTopics();
-      populatePdfTopics();
-      renderTopicsTree();
-      showToast('Subtópico adicionado!');
-    }
-
-    function deleteSubtopicNode(topicId, subId) {
-      const topic = state.topics.find(t => t.id === topicId);
-      if (!topic) return;
-
-      const filterTree = function(nodes) {
-        return (nodes || [])
-          .filter(n => n.id !== subId)
-          .map(n => ({ id: n.id, name: n.name, children: filterTree(n.children) }));
-      };
-
-      topic.subtopics = filterTree(topic.subtopics);
-      saveState();
-      populateFormTopics();
-      populatePdfTopics();
-      renderTopicsTree();
-      showToast('Subtópico removido.');
-    }
-
-    function buildSubtopicNodesElement(topicId, nodes) {
-      const frag = document.createDocumentFragment();
-      if (!nodes || !nodes.length) return frag;
-
-      nodes.forEach(node => {
-        const wrapper = el('div', 'tree-node');
-        const row = el('div', 'tree-row');
-        row.appendChild(el('span', '', node.name));
-
-        const actions = el('div', 'tree-row-actions');
-        const addSubBtn = el('button', 'btn btn-sm', '+ Sub');
-        addSubBtn.type = 'button';
-        addSubBtn.onclick = function() { addChildSubtopic(topicId, node.id); };
-
-        const delBtn = el('button', 'btn btn-sm btn-danger', '✕');
-        delBtn.type = 'button';
-        delBtn.onclick = function() { deleteSubtopicNode(topicId, node.id); };
-
-        actions.appendChild(addSubBtn);
-        actions.appendChild(delBtn);
-        row.appendChild(actions);
-
-        wrapper.appendChild(row);
-        wrapper.appendChild(buildSubtopicNodesElement(topicId, node.children));
-        frag.appendChild(wrapper);
-      });
-
-      return frag;
-    }
-
-    function renderTopicsTree() {
-      const container = document.getElementById('topicsTreeContainer');
-      clearElement(container);
-
-      state.topics.forEach(t => {
-        const box = el('div', 'topic-group-box');
-        const header = el('div', 'topic-group-header');
-        header.appendChild(el('strong', '', t.name));
-
-        const addBtn = el('button', 'btn btn-sm btn-primary', '+ Subtópico');
-        addBtn.type = 'button';
-        addBtn.onclick = function() { addChildSubtopic(t.id, null); };
-        header.appendChild(addBtn);
-
-        box.appendChild(header);
-        box.appendChild(buildSubtopicNodesElement(t.id, t.subtopics));
-        container.appendChild(box);
-      });
     }
 
     loadState();
